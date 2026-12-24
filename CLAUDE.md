@@ -37,6 +37,7 @@
 - `docs/decisoes/erros.md`: decisões de erros e CORS (etapa 2).
 - `docs/decisoes/catalogo.md`: decisões do catálogo de provas, fontes e conferência semanal (etapa 3).
 - `docs/decisoes/analise.md`: decisões e propostas da análise, da conferência dos trechos (etapa 4), da chamada ao modelo (etapa 5) e da troca para o Gemini, com o bloqueio por país (etapa 6).
+- `evaluation/`: avaliação (etapa 7). `jobs.json` e `metas.md` (aprovados, não mudam), `schemas.py`, `records.py` e `runs.py` (execuções em `results/`, retomada), `runner.py`, `linking.py` (com `links.json` à mão), `interpret.py`, `scoring.py`, `trap.py`, `report.py` e `session.py`. `scripts/evaluate.py` é a entrada. Uso no README; decisões em `docs/decisoes/avaliacao.md`.
 - `tests/`: testes (pytest), um arquivo por assunto. O marcador `network` (`pytest -m network`) acessa o site publicado e fica de fora do `pytest` comum (`addopts` no `pyproject.toml`). `tests/fake_model.py` é o modelo falso: nenhum teste chama o modelo de verdade. `tests/settings.py` monta a configuração de teste, com chave de mentira.
 - `.env.example`: variáveis esperadas, com `ALLOWED_ORIGIN` e `GEMINI_API_KEY` (valor de mentira; `.env` fica fora do git). `README.md`, `CHANGELOG.md`, `todo.md`.
 

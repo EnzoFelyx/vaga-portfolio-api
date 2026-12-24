@@ -44,6 +44,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Rota `GET /analyses/availability`, para o site avisar antes de a pessoa colar a vaga (`b1a9672`).
 - Configuração de `ENVIRONMENT` e `ALLOW_ANY_COUNTRY`, para liberar o país só em ambiente local (`b1a9672`).
 
+- Avaliação da análise (`evaluation/` e `scripts/evaluate.py`): roda as vagas de teste contra o modelo, grava cada chamada na hora, continua de onde parou, não mistura versões e recusa repetir as vagas reservadas; pontuação pelas metas, comparação da pegadinha, ligação manual em `links.json` e relatório em Markdown. Testada só com modelo falso (`6f9b823`).
+- `DailyQuotaExhaustedError`, `check_model_text` e `THINKING_LEVEL`, peças da API reaproveitadas pela avaliação; a rota responde igual (`6f9b823`).
+
 ### Alterado
 
 - A análise usa o Gemini no plano grátis (`gemini-3.5-flash-lite`, SDK `google-genai`) no lugar do Claude Haiku 5.5. `GEMINI_API_KEY` e `GEMINI_MODEL` substituem `ANTHROPIC_API_KEY` e `ANTHROPIC_MODEL` (`b1a9672`).

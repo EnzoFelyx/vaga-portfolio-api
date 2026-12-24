@@ -92,6 +92,23 @@ A saída é estável (mesma entrada, mesmo arquivo). O script falha se achar um 
 
 **Conferência semanal:** o workflow `.github/workflows/catalog-check.yml` roda toda segunda-feira (e à mão, em *Actions > Catalog check > Run workflow*), compara o catálogo com o site e falha listando as provas que `sumiu`, `mudou` ou são `novo`. Fora dos PRs. Localmente: `uv run pytest -m network` (precisa de internet; o `pytest` comum não roda esse teste).
 
+## Avaliação da análise
+
+`scripts/evaluate.py` roda as 12 vagas de teste (`evaluation/jobs.json`: 8 de ajuste, `tuning`, e 4 reservadas, `held_out`) contra o modelo e compara com o gabarito. As metas estão em `evaluation/metas.md`. Usa o mesmo pedido e o mesmo cliente da API. A chave vem da variável de ambiente `GEMINI_API_KEY`; o script não lê o `.env` sozinho, por isso os comandos usam `--env-file .env`, que também traz o `GEMINI_MODEL`, se houver. Sem a chave, só a simulação e o relatório funcionam.
+
+```sh
+uv run --env-file .env python -m scripts.evaluate --simular        # quantas chamadas, e o tempo só de espera
+uv run --env-file .env python -m scripts.evaluate                   # grupo de ajuste, 3 rodadas, 5 s entre chamadas
+uv run python -m scripts.evaluate --so-relatorio    # só o relatório, sem chamar o modelo
+uv run --env-file .env python -m scripts.evaluate --vaga <id>       # uma vaga só (opções: --rodadas, --espera)
+uv run --env-file .env python -m scripts.evaluate --grupo held_out --rodar-reservadas   # uma única vez
+```
+
+- Cada chamada é gravada na hora em `evaluation/results/<grupo>-<execução>.jsonl`. Rodar de novo continua de onde parou. Se o modelo, o raciocínio, as instruções, o catálogo, o `jobs.json` ou as rodadas mudarem, começa uma execução nova, e as duas nunca se misturam.
+- As reservadas rodam inteiras e uma única vez: o script recusa repetir. Só continua a mesma execução interrompida.
+- O relatório sai em `evaluation/results/report-<grupo>.md`. Requisito que o modelo escreveu com outras palavras é ligado ao do gabarito à mão em `evaluation/links.json` (o script acrescenta os textos pendentes como `null`; preencha com a lista de requisitos do gabarito, ou `[]` para "requisito a mais"). Enquanto houver ligação ou chamada pendente, o relatório fica aberto e nenhuma meta aparece como atingida.
+- Códigos de saída: 0 pronto; 1 erro; 3 cota do dia esgotada; 4 relatório aberto; 5 três falhas seguidas.
+
 ## Verificar
 
 Também rodam em cada PR, pelo GitHub Actions (`.github/workflows/ci.yml`).
