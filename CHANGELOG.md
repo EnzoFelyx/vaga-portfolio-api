@@ -13,3 +13,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - `GET /health`, com testes (`1e4bc17`).
 - `.env.example` com as variáveis esperadas, liberado no `.gitignore`; `.env` continua ignorado (`1e4bc17`).
 - README curto com instalação, execução e verificação (`1e4bc17`).
+- Módulo de erros em `app/errors/`, com códigos fixos (`not_found`, `method_not_allowed`, `invalid_request`, `request_failed`, `internal_error`) e mensagens em pt-BR; o site traduz pelo `code` (`0b8c2c7`).
+- Formato único de erro `{code, message}` para 404, 405, 422, 500 e os demais erros HTTP (`0b8c2c7`).
+- 422 sem `input` nem `ctx`: a resposta não repete o texto enviado (`0b8c2c7`).
+- 500 sem detalhe interno, por middleware ASGI puro dentro do CORS (sem relançar a exceção): o log registra só o tipo do erro, o método e o caminho, sem mensagem, traceback nem corpo do pedido; se a resposta já tinha começado, levanta um erro genérico sem a mensagem original (`0b8c2c7`).
+- Teste com o uvicorn de verdade em subprocesso, que confere que a mensagem do erro e o traceback não aparecem no log (`0b8c2c7`).
+- CORS liberado só para a origem de `ALLOWED_ORIGIN` (`0b8c2c7`).
+- Workflow `.github/workflows/ci.yml`, que roda `ruff format --check`, `ruff check`, `mypy` e `pytest` em cada PR, com cache do `uv` e Python 3.15 instalado pelo próprio `uv` (`0b8c2c7`).
+- README com a seção de erros e de CORS (`0b8c2c7`).

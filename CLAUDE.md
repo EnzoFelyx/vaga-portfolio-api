@@ -24,6 +24,9 @@
 - `app/main.py`: `create_app`, monta a API e guarda a configuração em `app.state`.
 - `app/config.py`: `Settings` (pydantic-settings), `load_settings` e a dependência `SettingsDep`. Configuração só aqui.
 - `app/health/`: `router.py` e `schemas.py` de `GET /health`. Funcionalidade nova = pasta nova em `app/`.
+- `app/errors/`: códigos fixos de erro e mensagens em pt-BR (`messages.py`), handlers (404, 405, 422, HTTP), middleware do 500 (`middleware.py`) e schema `{code, message}`.
+- `.github/workflows/ci.yml`: CI no GitHub, com ruff, mypy e pytest em cada PR.
+- `docs/decisoes/erros.md`: decisões de erros e CORS (etapa 2).
 - `tests/`: testes (pytest), um arquivo por assunto.
 - `.env.example`: variáveis esperadas (`.env` fica fora do git). `README.md`, `CHANGELOG.md`, `todo.md`.
 
