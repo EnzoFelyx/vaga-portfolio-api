@@ -3,7 +3,7 @@
 | Etapa | Status |
 | --- | --- |
 | 1. Projeto e rota de saúde | concluída |
-| 2. Erros e testes no GitHub | pendente |
+| 2. Erros e testes no GitHub | em andamento (falta conferir o workflow no PR) |
 | 3. Catálogo de provas | pendente |
 | 4. Análise da vaga: contrato e conferência dos trechos | pendente |
 | 5. Análise da vaga: chamada ao modelo e rota | pendente |
@@ -24,13 +24,13 @@ Pronto quando: as quatro verificações passam, `GET /health` responde 200 com a
 
 ## Etapa 2 — Erros e testes no GitHub
 Branch: `feat/error-format`
-- [ ] Criar o módulo com as mensagens de erro em pt-BR e os `code` fixos (sem i18n, sem tema), usado por todos os handlers. O site traduz pelo `code`.
-- [ ] Criar o schema do erro único (`code` e `message`) e o handler de rota inexistente (404) e de método não permitido (405), com testes.
-- [ ] Criar o handler do 422 que devolve só `code` e `message`, sem repetir o texto enviado (nem `input`, nem `ctx`), com teste que envia um texto reconhecível e confere que ele não volta na resposta.
-- [ ] Criar o handler de falha inesperada (500) sem detalhe interno, registrando só o tipo do erro (sem corpo do pedido), com teste.
-- [ ] Configurar o CORS só para a origem de `ALLOWED_ORIGIN` (em produção, `https://enzofelyx-dev.vercel.app`), com testes de pré-voo para essa origem (permitida) e para outra (negada).
-- [ ] Criar o workflow do GitHub Actions que roda `ruff format --check`, `ruff check`, `mypy` e `pytest` em cada PR, com cache do `uv` e o Python 3.15 instalado pelo próprio `uv`.
-- [ ] Rodar as quatro verificações, atualizar o README, o `CHANGELOG.md` e o `todo.md`, e conferir o workflow verde no PR.
+- [x] Criar o módulo com as mensagens de erro em pt-BR e os `code` fixos (sem i18n, sem tema), usado por todos os handlers. O site traduz pelo `code`.
+- [x] Criar o schema do erro único (`code` e `message`) e o handler de rota inexistente (404) e de método não permitido (405), com testes.
+- [x] Criar o handler do 422 que devolve só `code` e `message`, sem repetir o texto enviado (nem `input`, nem `ctx`), com teste que envia um texto reconhecível e confere que ele não volta na resposta.
+- [x] Criar o handler de falha inesperada (500) sem detalhe interno, registrando só o tipo do erro (sem corpo do pedido), com teste.
+- [x] Configurar o CORS só para a origem de `ALLOWED_ORIGIN` (em produção, `https://enzofelyx-dev.vercel.app`), com testes de pré-voo para essa origem (permitida) e para outra (negada).
+- [x] Criar o workflow do GitHub Actions que roda `ruff format --check`, `ruff check`, `mypy` e `pytest` em cada PR, com cache do `uv` e o Python 3.15 instalado pelo próprio `uv`.
+- [ ] Rodar as quatro verificações, atualizar o README, o `CHANGELOG.md` e o `todo.md`, e conferir o workflow verde no PR. (depois de abrir o PR)
 Pronto quando: todo erro da API sai no formato único em pt-BR, o 422 não devolve o texto enviado, só a origem do site passa no CORS e as quatro verificações passam no GitHub.
 
 ## Etapa 3 — Catálogo de provas
