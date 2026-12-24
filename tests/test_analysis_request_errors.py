@@ -2,17 +2,17 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.analysis.schemas import AnalysisRequest
-from app.config import Settings
 from app.errors.messages import ERROR_MESSAGES, ErrorCode
 from app.limits import MAX_JOB_TEXT_LENGTH, MIN_JOB_TEXT_LENGTH
 from app.main import create_app
+from tests.settings import fake_settings
 
 MARKER = "MARCADOR-UNICO-DA-VAGA-9731"
 JOB_TEXT = f"{MARKER}: vaga de desenvolvimento em Python com FastAPI."
 
 
 def _client() -> TestClient:
-    app = create_app(Settings(allowed_origin="https://site.example"))
+    app = create_app(fake_settings())
 
     @app.post("/test/analyses")
     async def analyses(payload: AnalysisRequest) -> dict[str, int]:

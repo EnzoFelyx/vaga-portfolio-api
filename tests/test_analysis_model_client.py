@@ -4,21 +4,23 @@ from collections.abc import Iterator
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from starlette.requests import Request
 
 from app.analysis.model_client import (
-    InvalidModelResponseError,
     ModelClient,
     ModelClientDep,
     ModelClientNotConfiguredError,
+    ModelRequest,
     ModelRequirement,
     ModelResponse,
     get_model_client,
     parse_model_response,
 )
 from app.analysis.schemas import AnalysisRequest
-from app.config import Settings
+from app.errors.exceptions import InvalidModelResponseError
 from app.main import create_app
 from tests.fake_model import FakeModelClient
+from tests.settings import fake_settings
 
 LEAK_MARKER = "CONTEUDO-SECRETO-DO-MODELO-42"
 JOB_TEXT = "Vaga de desenvolvimento em Python com FastAPI, testes e boa documentação."
@@ -100,24 +102,32 @@ def test_mensagem_do_erro_nao_traz_o_conteudo_recebido(raw: str) -> None:
     assert info.value.__cause__ is None
 
 
+def test_erro_de_resposta_invalida_nao_guarda_a_excecao_original() -> None:
+    with pytest.raises(InvalidModelResponseError) as info:
+        parse_model_response(f"{LEAK_MARKER} sem json")
+
+    assert info.value.__context__ is None
+
+
 def test_modelo_nao_tem_campo_de_link() -> None:
     assert "url" not in ModelRequirement.model_fields
     assert "link" not in ModelRequirement.model_fields
 
 
-def test_cliente_nao_configurado_levanta_erro() -> None:
-    with pytest.raises(ModelClientNotConfiguredError):
-        get_model_client()
-
-
 @pytest.fixture
 def app() -> Iterator[FastAPI]:
-    application = create_app(Settings(allowed_origin="https://site.example"))
+    application = create_app(fake_settings())
 
     @application.post("/test/analyses")
     async def analyses(payload: AnalysisRequest, client: ModelClientDep) -> dict[str, str]:
-        raw = await client.analyze(job_text=payload.text, language=payload.language)
-        return {"raw": raw}
+        request = ModelRequest(
+            instructions="instrucoes",
+            catalog="catalogo",
+            job_message=payload.text,
+            response_schema={},
+        )
+        output = await client.analyze(request)
+        return {"raw": output.text}
 
     yield application
     application.dependency_overrides.clear()
@@ -132,7 +142,7 @@ def test_modelo_falso_e_entregue_pela_dependencia(app: FastAPI) -> None:
 
     assert response.status_code == 200
     assert parse_model_response(response.json()["raw"]).requirements[0].requirement == "Python"
-    assert fake.calls == [(JOB_TEXT, "en")]
+    assert [request.job_message for request in fake.requests] == [JOB_TEXT]
 
 
 def test_sem_override_a_rota_devolve_erro_interno(app: FastAPI) -> None:
@@ -142,3 +152,12 @@ def test_sem_override_a_rota_devolve_erro_interno(app: FastAPI) -> None:
 
     assert response.status_code == 500
     assert response.json()["code"] == "internal_error"
+
+
+def test_dependencia_sem_cliente_na_partida_levanta_erro_de_nao_configurado(
+    app: FastAPI,
+) -> None:
+    request = Request({"type": "http", "app": app})
+
+    with pytest.raises(ModelClientNotConfiguredError):
+        get_model_client(request)

@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.errors.exceptions import ApiError
 from app.errors.messages import ERROR_MESSAGES, ErrorCode
 from app.errors.schemas import ErrorResponse
 from app.limits import TEXT_TOO_LONG_ERROR_TYPE, TEXT_TOO_SHORT_ERROR_TYPE
@@ -50,7 +51,18 @@ async def _validation_error(_request: Request, exc: Exception) -> JSONResponse:
     return error_response(HTTPStatus.UNPROCESSABLE_CONTENT, code)
 
 
+async def _api_error(_request: Request, exc: Exception) -> JSONResponse:
+    # Só `status_code` e `code` saem; a mensagem da exceção nunca é lida.
+    if not isinstance(exc, ApiError):
+        raise exc
+    return error_response(exc.status_code, exc.code)
+
+
 def register_error_handlers(app: FastAPI) -> None:
-    """Registra 404/405/422. A falha inesperada (500) fica no `UnexpectedErrorMiddleware`."""
+    """Registra 404/405/422 e os erros de domínio (`ApiError`).
+
+    A falha inesperada (500) fica no `UnexpectedErrorMiddleware`.
+    """
     app.add_exception_handler(StarletteHTTPException, _http_error)
+    app.add_exception_handler(ApiError, _api_error)
     app.add_exception_handler(RequestValidationError, _validation_error)
