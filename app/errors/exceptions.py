@@ -37,6 +37,11 @@ class ModelUnavailableError(ApiError):
     code = ErrorCode.MODEL_UNAVAILABLE
 
 
+class DailyQuotaExhaustedError(ModelUnavailableError):
+    """A cota do dia do provedor acabou: tentar de novo hoje não adianta. A API responde como
+    `ModelUnavailableError`; a avaliação usa este tipo para parar com uma mensagem clara."""
+
+
 class RegionNotAvailableError(ApiError):
     """A análise não pode ser oferecida no país da pessoa (termos do plano grátis do Gemini)."""
 

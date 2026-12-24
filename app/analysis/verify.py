@@ -37,8 +37,9 @@ def _contains_whole_words(haystack: str, needle: str) -> bool:
     return False
 
 
-def _excerpt_is_in_proof(excerpt: str, item: CatalogItem, language: Language) -> bool:
+def excerpt_is_in_proof(excerpt: str, item: CatalogItem, language: Language) -> bool:
     """O trecho está no título ou no texto da prova, nunca atravessando os dois."""
+    excerpt = _normalize(excerpt)
     localized = item.pt if language == "pt" else item.en
     if localized is None:
         return False
@@ -62,7 +63,7 @@ def _verify_one(
     # Trecho sem nenhuma letra ou número (vazio, ou só pontuação) não prova nada.
     if item is None or not any(char.isalnum() for char in excerpt):
         return _not_found(requirement)
-    if not _excerpt_is_in_proof(excerpt, item, language):
+    if not excerpt_is_in_proof(excerpt, item, language):
         return _not_found(requirement)
     # O link vem sempre do catálogo, nunca do modelo.
     return RequirementResult(

@@ -5,6 +5,7 @@ import logging
 import httpx2
 import pytest
 
+from app.analysis.gemini_client import THINKING_LEVEL
 from app.analysis.model_client import TokenUsage
 from tests.gemini_fakes import (
     MODEL,
@@ -89,6 +90,13 @@ def test_pedido_usa_raciocinio_medio_e_limite_de_saida() -> None:
     assert thinking == {"thinking_level": "MEDIUM"}
     assert isinstance(config["maxOutputTokens"], int)
     assert config["maxOutputTokens"] > 0
+
+
+def test_nivel_de_raciocinio_exportado_e_o_mesmo_enviado_ao_provedor() -> None:
+    config = _generation_config(_capture()[0])
+
+    assert THINKING_LEVEL.value == "MEDIUM"
+    assert config["thinkingConfig"] == {"thinking_level": THINKING_LEVEL.value}
 
 
 @pytest.mark.parametrize("field", FORBIDDEN_FIELDS)
