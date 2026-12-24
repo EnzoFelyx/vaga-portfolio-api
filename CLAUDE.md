@@ -20,7 +20,15 @@
 ## Mapa dos arquivos
 
 - `docs/briefing.md`: contexto do cliente.
+- `docs/decisoes/configuracao.md`: decisões de configuração, dependências e `create_app` (etapa 1).
+- `app/main.py`: `create_app`, monta a API e guarda a configuração em `app.state`.
+- `app/config.py`: `Settings` (pydantic-settings), `load_settings` e a dependência `SettingsDep`. Configuração só aqui.
+- `app/health/`: `router.py` e `schemas.py` de `GET /health`. Funcionalidade nova = pasta nova em `app/`.
+- `tests/`: testes (pytest), um arquivo por assunto.
+- `.env.example`: variáveis esperadas (`.env` fica fora do git). `README.md`, `CHANGELOG.md`, `todo.md`.
 
 ## Verificações
 
-- Antes de dizer que está pronto: lint, typecheck e testes (comandos definidos na etapa 1 do `todo.md`).
+- Antes de dizer que está pronto, rode (todos sem argumentos, configurados no `pyproject.toml`):
+  `uv run ruff format --check`, `uv run ruff check`, `uv run mypy` e `uv run pytest`.
+- Rodar a API: `uv run uvicorn app.main:create_app --factory --reload` (precisa de `ALLOWED_ORIGIN` no ambiente ou no `.env`).
