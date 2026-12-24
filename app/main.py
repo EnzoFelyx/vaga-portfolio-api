@@ -9,12 +9,15 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.analysis.gemini_client import GeminiModelClient
 from app.analysis.router import router as analysis_router
+from app.body_limit import BodySizeLimitMiddleware
 from app.catalog.loader import DEFAULT_CATALOG_PATH, load_catalog
 from app.config import Settings, load_settings
 from app.errors.handlers import register_error_handlers
 from app.errors.middleware import UnexpectedErrorMiddleware
 from app.health.router import router as health_router
 from app.logging_setup import configure_app_logging
+from app.usage.service import UsageCounter
+from app.usage.store import UpstashUsageStore
 
 # Métodos e cabeçalhos que o site pode usar; o resto não passa no pré-voo.
 CORS_METHODS = ["GET", "POST"]
@@ -29,10 +32,18 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
         api_key=settings.gemini_api_key.get_secret_value(), model=settings.gemini_model
     )
     app.state.model_client = client
+    store: UpstashUsageStore | None = None
     try:
+        credentials = settings.usage_credentials()
+        if credentials is not None:
+            url, token, secret = credentials
+            store = UpstashUsageStore(url, token)
+            app.state.usage_counter = UsageCounter(store, secret.get_secret_value())
         yield
     finally:
         await client.aclose()
+        if store is not None:
+            await store.aclose()
 
 
 def create_app(
@@ -47,6 +58,8 @@ def create_app(
     app.state.catalog = catalog
     # O último middleware adicionado fica por fora: o de erro precisa ficar dentro do CORS,
     # para o 500 sair com os cabeçalhos CORS e o `Vary`.
+    # O limite do corpo fica dentro dos dois, para o 413 e uma falha dele saírem no formato único.
+    app.add_middleware(BodySizeLimitMiddleware)
     app.add_middleware(UnexpectedErrorMiddleware)
     app.add_middleware(
         CORSMiddleware,

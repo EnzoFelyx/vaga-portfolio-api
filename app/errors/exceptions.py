@@ -38,8 +38,25 @@ class ModelUnavailableError(ApiError):
 
 
 class DailyQuotaExhaustedError(ModelUnavailableError):
-    """A cota do dia do provedor acabou: tentar de novo hoje não adianta. A API responde como
-    `ModelUnavailableError`; a avaliação usa este tipo para parar com uma mensagem clara."""
+    """A cota do dia do provedor acabou: tentar de novo hoje não adianta. Responde 503 com o
+    código `daily_limit_reached`, o mesmo do teto do dia da API; a avaliação usa este tipo
+    para parar com uma mensagem clara."""
+
+    code = ErrorCode.DAILY_LIMIT_REACHED
+
+
+class DailyLimitReachedError(ApiError):
+    """O teto de análises do dia, de todos os visitantes, foi atingido."""
+
+    status_code = HTTPStatus.SERVICE_UNAVAILABLE
+    code = ErrorCode.DAILY_LIMIT_REACHED
+
+
+class VisitorLimitError(ApiError):
+    """O visitante usou todas as análises do dia."""
+
+    status_code = HTTPStatus.TOO_MANY_REQUESTS
+    code = ErrorCode.RATE_LIMITED
 
 
 class RegionNotAvailableError(ApiError):

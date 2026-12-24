@@ -5,7 +5,13 @@ from fastapi.testclient import TestClient
 
 from app.config import ConfigError, SettingsDep, load_settings
 from app.main import create_app
-from tests.settings import FAKE_API_KEY, fake_settings
+from tests.settings import (
+    FAKE_API_KEY,
+    FAKE_HMAC_SECRET,
+    FAKE_REDIS_TOKEN,
+    FAKE_REDIS_URL,
+    fake_settings,
+)
 
 ORIGIN = "https://site.example"
 
@@ -18,6 +24,9 @@ def clean_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> pytest.MonkeyP
     for name in ("GEMINI_MODEL", "ENVIRONMENT", "ALLOW_ANY_COUNTRY"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", FAKE_API_KEY)
+    monkeypatch.setenv("UPSTASH_REDIS_REST_URL", FAKE_REDIS_URL)
+    monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", FAKE_REDIS_TOKEN)
+    monkeypatch.setenv("USAGE_HMAC_SECRET", FAKE_HMAC_SECRET)
     return monkeypatch
 
 

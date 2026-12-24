@@ -5,7 +5,7 @@ O site traduz pelo `code`; a `message` é só um texto padrão em português.
 
 from enum import StrEnum
 
-from app.limits import MAX_JOB_TEXT_LENGTH, MIN_JOB_TEXT_LENGTH
+from app.limits import MAX_JOB_TEXT_LENGTH, MIN_JOB_TEXT_LENGTH, VISITOR_DAILY_LIMIT
 
 # Limite com ponto de milhar, no padrão pt-BR (10.000).
 _LIMIT_LABEL = f"{MAX_JOB_TEXT_LENGTH:,}".replace(",", ".")
@@ -25,6 +25,9 @@ class ErrorCode(StrEnum):
     MODEL_INVALID_RESPONSE = "model_invalid_response"
     MODEL_UNAVAILABLE = "model_unavailable"
     REGION_NOT_AVAILABLE = "region_not_available"
+    RATE_LIMITED = "rate_limited"
+    DAILY_LIMIT_REACHED = "daily_limit_reached"
+    BODY_TOO_LARGE = "body_too_large"
 
 
 ERROR_MESSAGES: dict[ErrorCode, str] = {
@@ -50,4 +53,9 @@ ERROR_MESSAGES: dict[ErrorCode, str] = {
         "Esta análise ainda não está disponível no seu país. "
         "O resto do portfólio funciona normalmente."
     ),
+    ErrorCode.RATE_LIMITED: (
+        f"Você chegou ao limite de {VISITOR_DAILY_LIMIT} análises por hoje. Tente de novo amanhã."
+    ),
+    ErrorCode.DAILY_LIMIT_REACHED: "As análises de hoje acabaram. Tente de novo amanhã.",
+    ErrorCode.BODY_TOO_LARGE: "O pedido é grande demais. Envie um texto menor.",
 }

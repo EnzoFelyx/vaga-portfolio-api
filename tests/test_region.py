@@ -153,7 +153,7 @@ def test_availability_reflete_o_pais(
     response = client.get("/analyses/availability", headers=headers)
 
     assert response.status_code == 200
-    assert response.json() == {"available": expected}
+    assert response.json() == {"available": expected, "reason": None if expected else "region"}
     assert response.headers["Cache-Control"] == "no-store"
 
 
@@ -162,7 +162,7 @@ def test_availability_com_allow_any_country_e_sempre_true(tmp_path: Path) -> Non
 
     response = client.get("/analyses/availability")
 
-    assert response.json() == {"available": True}
+    assert response.json() == {"available": True, "reason": None}
     assert response.headers["Cache-Control"] == "no-store"
 
 
