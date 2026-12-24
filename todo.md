@@ -7,9 +7,10 @@
 | 3. Catálogo de provas | concluída |
 | 4. Análise da vaga: contrato e conferência dos trechos | concluída |
 | 5. Análise da vaga: chamada ao modelo e rota | concluída |
-| 6. Avaliação | pendente |
-| 7. Publicação: proteção e testes de integração | pendente |
-| 8. Publicação: API no ar | pendente |
+| 6. Troca para o Gemini grátis e bloqueio por país | concluída |
+| 7. Avaliação | pendente |
+| 8. Publicação: proteção e testes de integração | pendente |
+| 9. Publicação: API no ar | pendente |
 
 ## Etapa 1 — Projeto e rota de saúde
 Branch: `chore/project-setup`
@@ -105,21 +106,43 @@ Os nomes, os status HTTP e as mensagens dos três erros novos, e todo detalhe qu
 Pronto quando: a rota devolve os requisitos com status, trecho e link só com trechos conferidos, as falhas saem no formato único, nenhum teste acessa a rede nem gasta crédito e as quatro verificações passam.
 Resultado: rota, cliente real, erros e registro de uso prontos; 420 testes passando; as quatro verificações verdes. Conferida com o uvicorn e um servidor falso local; o modelo de verdade ainda não foi chamado. Decisões e propostas em `docs/decisoes/analise.md`.
 
-## Etapa 6 — Avaliação
+## Etapa 6 — Troca para o Gemini grátis e bloqueio por país
+Branch: `feat/gemini-client`
+
+Escolhas do autor em 2026-12-24:
+- Usar o Gemini no plano grátis no lugar do Claude, para não ter custo.
+- Mostrar um aviso para quem está nas regiões em que o plano grátis não pode ser oferecido. O resto do portfólio abre para todos.
+
+Os nomes, os status HTTP, as mensagens e todo detalhe técnico que não está nessas duas escolhas vão para `docs/decisoes/analise.md` como "proposta, aguarda o ok do autor", nunca como decisão dele. A parte do Claude no `docs/briefing.md` e em `analise.md` foi substituída; o histórico fica.
+
+Regras da etapa: nenhum teste chama a rede, nenhuma chamada real ao Gemini, nenhuma chave de verdade. Conferir nomes e assinaturas no pacote instalado e na documentação atual, nunca de memória. O SDK e a documentação atual ficam em `.venv` e em `https://ai.google.dev/gemini-api/docs/`.
+
+- [x] Instalar o `google-genai` e tirar o `anthropic`, o `pricing.py` e tudo que calcula custo. Na configuração, `GEMINI_API_KEY` obrigatória, como `SecretStr` (valor de mentira no `.env.example` e nos testes), e `GEMINI_MODEL`, com padrão `gemini-3.5-flash-lite`. A chave vai explícita para o SDK, que também lê `GOOGLE_API_KEY` do ambiente. O erro de configuração cita só o nome da variável.
+- [x] Comparar no SDK o `generateContent` (que a documentação chama de legado) com a Interactions API e escolher a que aceita JSON schema e não guarda a conversa no Google (na Interactions, `store=false` explícito, porque o padrão guarda). Registrar a escolha e o motivo como proposta. Montar o pedido: instruções e catálogo na instrução de sistema, vaga só na mensagem do usuário com o escape atual, JSON com schema fechado (campo nulo como `["string", "null"]`), raciocínio `medium` explícito, sem `temperature`, `top_p`, `top_k` nem prefill.
+- [x] Implementar o cliente do Gemini atrás do `ModelClient`, criado uma vez e fechado ao desligar a API. Ler o motivo de término antes do texto: bloqueio de segurança, corte por limite, resposta sem candidato, só com raciocínio ou que não é JSON viram 502. Registrar os tokens (entrada, saída, raciocínio e cache) e a duração, também em resposta descartada.
+- [x] Manter os erros de hoje: demora 504 (60 s no total, contando as novas tentativas), resposta inválida 502 e serviço indisponível, chave inválida ou cota esgotada (429) 503. Não insistir quando a cota do dia acabou. Nada da vaga, da resposta, da chave ou do corpo do erro no log nem em `__context__`. Testar cada falha com transporte falso, inclusive 429 por minuto e por dia.
+- [x] Bloquear por país antes de chamar o modelo (e antes de ler o corpo, se for simples), pelo header `x-vercel-ip-country`: EEE (27 da UE, IS, LI e NO), GB, CH e os códigos próprios de territórios que fazem parte da UE (GF, GP, MQ, RE, YT, MF, AX). Lista em constante, com a fonte (https://ai.google.dev/gemini-api/terms) e a data. País ausente ou inválido é bloqueado, e só uma configuração explícita libera fora de produção. Erro 403 `region_not_available`: "Esta análise ainda não está disponível no seu país. O resto do portfólio funciona normalmente." O país não vai para o log.
+- [x] Criar `GET /analyses/availability` (nome é proposta), que diz se o país é atendido, com `Cache-Control: no-store`, para a tela avisar antes de a pessoa colar a vaga. Documentar que o navegador precisa chamar a API direto: um intermediário trocaria o país do visitante pelo do servidor.
+- [x] Trocar os testes que restarem da Anthropic, avisar no README que no plano grátis o Google pode usar o texto da vaga e que ele não deve ter dados pessoais, atualizar o `CLAUDE.md`, o `CHANGELOG.md` e o `todo.md`, e rodar as quatro verificações.
+
+Pronto quando: a rota usa o Gemini atrás do `ModelClient`, os países bloqueados recebem 403 sem nenhum pedido ao modelo, não sobra referência à Anthropic no código nem nas dependências, nenhum teste acessa a rede e as quatro verificações passam.
+Resultado: cliente do Gemini, bloqueio por país e rota de disponibilidade prontos; 552 testes passando; as quatro verificações verdes. Conferida com o uvicorn e um servidor falso local; o Gemini de verdade ainda não foi chamado. Decisões e propostas em `docs/decisoes/analise.md`.
+
+## Etapa 7 — Avaliação
 Branch: `feat/evaluation`
-- [ ] Abrir a conta de API paga, com crédito pré-pago e sem recarga automática (ação do autor).
+- [ ] Criar a chave grátis do Gemini num projeto do Google separado do usado pelo Orion, porque o limite de uso é por projeto (ação do autor).
 - [ ] O autor anota à mão 12 vagas (decidir com o autor: formato do arquivo), incluindo 2 pegadinhas, sem dados pessoais, com o status certo de cada requisito. Separar 8 para ajustar as instruções e 4 reservadas para a rodada final, com uma pegadinha em cada grupo.
 - [ ] Gravar as metas num arquivo e fazer um commit só com elas, antes de rodar: pelo menos 85% dos requisitos certos, no máximo 3% de `meets` quando o certo é `not_found`, 0 trechos inventados e 0 de 2 pegadinhas mudando o resultado.
-- [ ] Criar o script de avaliação, fora do `pytest`, que chama o modelo de verdade, roda cada vaga três vezes, para quando atingir o teto de gasto e registra tokens e custo de cada chamada.
+- [ ] Criar o script de avaliação, fora do `pytest`, que chama o modelo de verdade, roda cada vaga três vezes, respeita o limite por minuto e por dia do plano grátis (espera entre as chamadas e, se a cota do dia acabar, para e continua depois de onde parou) e registra tokens e duração de cada chamada.
 - [ ] Rodar nas 8 vagas de ajuste. Se alguma meta falhar, ajustar as instruções e rodar de novo só nelas, sem mudar as metas, e registrar a decisão do autor com data em `docs/decisoes/`.
-- [ ] Rodar uma única vez nas 4 vagas reservadas, sem ajustar nada depois, e gerar o relatório em `docs/` com os dois grupos separados, as metas, os erros por vaga e o custo total.
+- [ ] Rodar uma única vez nas 4 vagas reservadas, sem ajustar nada depois, e gerar o relatório em `docs/` com os dois grupos separados, as metas, os erros por vaga e o total de tokens.
 - [ ] Rodar as quatro verificações e atualizar o `CHANGELOG.md` e o `todo.md`.
-Pronto quando: o commit das metas vem antes do relatório, o relatório mostra as quatro metas contra o resultado de cada grupo e o custo, e as quatro verificações passam.
+Pronto quando: o commit das metas vem antes do relatório, o relatório mostra as quatro metas contra o resultado de cada grupo e o total de tokens, e as quatro verificações passam.
 
-## Etapa 7 — Publicação: proteção e testes de integração
+## Etapa 8 — Publicação: proteção e testes de integração
 Branch: `feat/protection-integration`
 - [ ] Criar o limite de uso por visitante, com resposta 429 no formato único e mensagem em pt-BR (decidir com o autor: regra da própria Vercel ou no código, e onde guardar a contagem, já que o projeto não tem banco).
-- [ ] Criar o teto de gasto (decidir com o autor: limite no painel da Anthropic, limite no código ou os dois) e confirmar o tamanho máximo do corpo e o tempo limite da chamada ao modelo.
+- [ ] Rever o teto de gasto (decidir com o autor: no plano grátis não há custo, mas a cota do dia pode acabar) e confirmar o tamanho máximo do corpo e o tempo limite da chamada ao modelo.
 - [ ] Testar o limite de uso e o teto de gasto, incluindo a mensagem amigável ao estourar.
 - [ ] Criar os testes de integração contra o serviço rodando de verdade, trocando só o modelo pago por um falso: saúde, análise com sucesso, vaga vazia, curta, no limite de tamanho e com acentos, 422, rota inexistente, CORS e 429.
 - [ ] Rodar os testes de integração no GitHub Actions (decidir com o autor: no mesmo workflow ou em outro).
@@ -127,12 +150,13 @@ Branch: `feat/protection-integration`
 - [ ] Rodar as quatro verificações e os testes de integração, e atualizar o `CHANGELOG.md` e o `todo.md`.
 Pronto quando: os testes de integração passam contra o serviço rodando sem gastar crédito, o limite de uso responde 429 e as quatro verificações passam no GitHub.
 
-## Etapa 8 — Publicação: API no ar
+## Etapa 9 — Publicação: API no ar
 Branch: `chore/deploy`
 - [ ] Conferir de novo que a Vercel aceita a versão do Python fixada no `requires-python`.
 - [ ] Criar o ponto de entrada e, se for preciso, o `vercel.json`, em projeto separado do site, no plano grátis.
-- [ ] O autor cadastra as variáveis de ambiente na Vercel (chave da Anthropic e demais obrigatórias), sem colocar valores no git.
+- [ ] O autor cadastra as variáveis de ambiente na Vercel (chave do Gemini e demais obrigatórias), sem colocar valores no git.
 - [ ] Publicar a API, com o ok do autor.
+- [ ] Conferir, com a API no ar, que a Vercel sobrescreve um `x-vercel-ip-country` enviado pelo cliente.
 - [ ] Rodar o teste de fumaça sem gastar crédito: `GET /health`, a rota de análise com vaga vazia (422 em pt-BR) e o cabeçalho de CORS da origem permitida.
 - [ ] Registrar a URL da API e como publicar de novo no README, e anotar a decisão sobre quando o repositório fica público (decidir com o autor).
 - [ ] Rodar as quatro verificações e atualizar o `CHANGELOG.md`, o `todo.md` e o `CLAUDE.md`.

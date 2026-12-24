@@ -10,7 +10,7 @@ API que compara uma vaga com o portfólio e mostra a prova de cada requisito.
 
 ```sh
 uv sync
-cp .env.example .env   # preencha ALLOWED_ORIGIN e ANTHROPIC_API_KEY
+cp .env.example .env   # preencha ALLOWED_ORIGIN e GEMINI_API_KEY
 ```
 
 ## Configuração
@@ -18,8 +18,10 @@ cp .env.example .env   # preencha ALLOWED_ORIGIN e ANTHROPIC_API_KEY
 | Variável | Obrigatória | Para quê |
 | --- | --- | --- |
 | `ALLOWED_ORIGIN` | sim | Endereço do site que pode chamar a API. Sem ela, a API não liga. |
-| `ANTHROPIC_API_KEY` | sim | Chave da API da Anthropic. Sem ela (ou vazia), a API não liga. O erro cita só o nome da variável. Nunca a commite. |
-| `ANTHROPIC_MODEL` | não | Modelo usado na análise. Padrão: `claude-haiku-5-5`. As opções do pedido foram escolhidas para ele. |
+| `GEMINI_API_KEY` | sim | Chave da API do Gemini. Sem ela (ou vazia), a API não liga. O erro cita só o nome da variável. Nunca a commite. |
+| `GEMINI_MODEL` | não | Modelo usado na análise. Padrão: `gemini-3.5-flash-lite`. As opções do pedido foram escolhidas para ele. |
+| `ENVIRONMENT` | não | `production` (padrão), `development` ou `test`. |
+| `ALLOW_ANY_COUNTRY` | não | `true` libera a análise sem checar o país. Só vale com `ENVIRONMENT` igual a `development` ou `test`; com qualquer outro valor, a API não liga. |
 
 ## Rodar
 
@@ -42,7 +44,8 @@ Todo erro sai em JSON no formato único `{"code": "...", "message": "..."}`, com
 | `text_too_short` | 422 | Texto da vaga com menos de 50 caracteres, sem contar espaços nas pontas nem caracteres invisíveis |
 | `model_timeout` | 504 | A chamada ao modelo passou de 60 s (contando as novas tentativas) |
 | `model_invalid_response` | 502 | O modelo recusou, cortou a resposta ou devolveu fora do formato |
-| `model_unavailable` | 503 | Provedor fora do ar, sem crédito, com limite estourado ou chave inválida |
+| `model_unavailable` | 503 | Provedor fora do ar, com cota esgotada (por minuto ou por dia) ou chave inválida |
+| `region_not_available` | 403 | Análise não oferecida no país da pessoa |
 | `request_failed` | outros 4xx/5xx do framework | Pedido que não pôde ser atendido |
 | `internal_error` | 500 | Falha inesperada (sem detalhe interno) |
 
@@ -52,11 +55,21 @@ Na falha inesperada, a API grava uma linha só: `Falha inesperada: <TipoDoErro> 
 
 `POST /analyses` com `{"text": "<vaga>", "language": "pt" | "en"}` (texto de 50 a 10.000 caracteres) devolve `{"requirements": [{"requirement", "status", "excerpt", "url"}]}`. `status` é `meets`, `partial` ou `not_found`; `excerpt` e `url` só saem com trecho conferido na prova do catálogo (em `not_found` são `null`).
 
-O modelo é o `claude-haiku-5-5`, pelo SDK oficial `anthropic`, com resposta em JSON schema. O cliente é criado ao ligar a API e fechado ao desligar. A vaga vai no fim do pedido, entre tags, e é tratada como dado, nunca como ordem.
+O modelo é o Gemini no plano grátis (padrão `gemini-3.5-flash-lite`), pelo SDK `google-genai`, com resposta em JSON schema. O pedido vai com `store=False`, para não ficar guardado no Google. O cliente é criado ao ligar a API e fechado ao desligar. A vaga vai no fim do pedido, entre tags, e é tratada como dado, nunca como ordem.
 
-Cada chamada grava uma linha: `Chamada ao modelo: entrada=… saída=… cache_leitura=… cache_gravação=… custo_estimado_usd=… duração_s=…`. O custo é uma estimativa (preço em `app/analysis/pricing.py`). O log nunca leva o texto da vaga, a resposta do modelo, a chave nem o corpo do erro do provedor. Não ligue o log de depuração do SDK (`ANTHROPIC_LOG=debug`): ele mostra o corpo dos pedidos.
+**Privacidade:** no plano grátis, o Google pode usar o texto enviado e a resposta para melhorar os produtos dele, com revisão humana. **Não cole na vaga dados pessoais** (seus nem de outras pessoas). O site deve avisar isso antes do envio.
+
+Cada chamada grava uma linha: `Chamada ao modelo: entrada=… saída=… raciocínio=… cache=… duração_s=…`. O log nunca leva o texto da vaga, a resposta do modelo, a chave nem o corpo do erro do provedor.
 
 Os testes nunca chamam o modelo: usam um modelo falso ou um transporte HTTP falso, com chave de mentira.
+
+### Bloqueio por país
+
+Os termos do plano grátis não permitem oferecê-lo no Espaço Econômico Europeu, na Suíça e no Reino Unido. Nesses países, `POST /analyses` responde 403 `region_not_available` antes de qualquer pedido ao modelo; o resto do portfólio abre para todos. O país vem do cabeçalho `x-vercel-ip-country` (a API precisa estar na Vercel, que o preenche). País ausente ou inválido também é bloqueado. A lista e a fonte estão em `app/region/countries.py`.
+
+`GET /analyses/availability` responde `{"available": true | false}` com `Cache-Control: no-store`, para o site avisar antes de a pessoa colar a vaga. **O navegador precisa chamar a API direto**: se o pedido passar por um intermediário (como uma rota do próprio site), a Vercel enxerga o país do servidor, não o do visitante.
+
+Em testes locais, fora da Vercel, use `ENVIRONMENT=development` e `ALLOW_ANY_COUNTRY=true`. Em produção essa liberação é recusada.
 
 ## CORS
 

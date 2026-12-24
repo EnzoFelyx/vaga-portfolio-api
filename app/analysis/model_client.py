@@ -1,6 +1,6 @@
 """Contrato com o modelo de IA: pedido, resposta esperada e interface do cliente.
 
-O cliente real fica em `anthropic_client.py`; os testes usam o modelo falso.
+O cliente real fica em `gemini_client.py`; os testes usam o modelo falso.
 """
 
 from dataclasses import dataclass
@@ -46,8 +46,8 @@ def parse_model_response(raw: str) -> ModelResponse:
 class ModelRequest:
     """Tudo que o pedido ao modelo precisa, já montado.
 
-    `instructions` e `catalog` formam o prefixo estável (vai para o cache); a vaga só aparece
-    em `job_message`, no fim.
+    `instructions` e `catalog` formam o prefixo estável (instrução de sistema, que o provedor
+    pode reaproveitar do cache); a vaga só aparece em `job_message`, no fim.
     """
 
     instructions: str
@@ -58,12 +58,13 @@ class ModelRequest:
 
 @dataclass(frozen=True)
 class TokenUsage:
-    """Tokens de uma chamada. `input_tokens` não inclui os tokens de cache."""
+    """Tokens de uma chamada. `input_tokens` não inclui os lidos do cache; `output_tokens` não
+    inclui o raciocínio."""
 
     input_tokens: int
     output_tokens: int
+    reasoning_tokens: int = 0
     cache_read_tokens: int = 0
-    cache_write_tokens: int = 0
 
 
 @dataclass(frozen=True)

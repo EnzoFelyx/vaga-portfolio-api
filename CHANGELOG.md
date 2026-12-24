@@ -40,3 +40,17 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Erros `model_timeout` (504), `model_invalid_response` (502) e `model_unavailable` (503), no formato único e com mensagem em pt-BR (`8e7f5c8`).
 - Log de cada chamada ao modelo com tokens, custo estimado e duração, também quando a resposta é descartada, sem texto da vaga, resposta, chave nem corpo do erro do provedor. Preços em `app/analysis/pricing.py` (`8e7f5c8`).
 - Testes da análise sem rede e sem chave de verdade, com modelo falso e transporte falso (`httpx2.MockTransport`) (`8e7f5c8`).
+- Bloqueio por país (`app/region/`): quem está no Espaço Econômico Europeu, na Suíça ou no Reino Unido recebe 403 `region_not_available`, sem nenhum pedido ao modelo. País ausente ou inválido também é bloqueado (`b1a9672`).
+- Rota `GET /analyses/availability`, para o site avisar antes de a pessoa colar a vaga (`b1a9672`).
+- Configuração de `ENVIRONMENT` e `ALLOW_ANY_COUNTRY`, para liberar o país só em ambiente local (`b1a9672`).
+
+### Alterado
+
+- A análise usa o Gemini no plano grátis (`gemini-3.5-flash-lite`, SDK `google-genai`) no lugar do Claude Haiku 5.5. `GEMINI_API_KEY` e `GEMINI_MODEL` substituem `ANTHROPIC_API_KEY` e `ANTHROPIC_MODEL` (`b1a9672`).
+- O pedido vai com `store=False`, e a API não insiste quando a cota do dia acabou (`b1a9672`).
+- O log de cada chamada mostra os tokens de raciocínio e não tem mais custo (`b1a9672`).
+- README com o aviso de que o Google pode usar o texto da vaga no plano grátis (`b1a9672`).
+
+### Removido
+
+- Dependência `anthropic` e `app/analysis/pricing.py` (`b1a9672`).

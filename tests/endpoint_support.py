@@ -8,6 +8,7 @@ from httpx2 import Response
 
 from app.analysis.model_client import ModelClient, get_model_client
 from app.catalog.schemas import Catalog, CatalogItem, LocalizedText
+from app.config import Settings
 from app.main import create_app
 from tests.fake_model import FakeModelClient
 from tests.settings import fake_settings
@@ -55,18 +56,29 @@ def raw_response(*requirements: dict[str, object]) -> str:
     return json.dumps({"requirements": list(requirements)})
 
 
+def make_client(
+    tmp_path: Path, fake: FakeModelClient, *, settings: Settings | None = None
+) -> TestClient:
+    """Sobe a API com o catálogo de teste e o modelo falso."""
+    catalog_path = tmp_path / "catalog.json"
+    catalog_path.write_text(CATALOG.model_dump_json(), encoding="utf-8")
+    app = create_app(
+        settings if settings is not None else fake_settings(), catalog_path=catalog_path
+    )
+    as_client: ModelClient = fake
+    app.dependency_overrides[get_model_client] = lambda: as_client
+    return TestClient(app, raise_server_exceptions=False)
+
+
 def post_analysis(
     tmp_path: Path,
     fake: FakeModelClient,
     *,
     text: str = JOB_TEXT,
     language: str = "pt",
+    headers: dict[str, str] | None = None,
+    settings: Settings | None = None,
 ) -> Response:
     """Sobe a API com o catálogo de teste e o modelo falso e chama `POST /analyses`."""
-    catalog_path = tmp_path / "catalog.json"
-    catalog_path.write_text(CATALOG.model_dump_json(), encoding="utf-8")
-    app = create_app(fake_settings(), catalog_path=catalog_path)
-    as_client: ModelClient = fake
-    app.dependency_overrides[get_model_client] = lambda: as_client
-    client = TestClient(app, raise_server_exceptions=False)
-    return client.post("/analyses", json={"text": text, "language": language})
+    client = make_client(tmp_path, fake, settings=settings)
+    return client.post("/analyses", json={"text": text, "language": language}, headers=headers)
