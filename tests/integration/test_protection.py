@@ -141,7 +141,9 @@ def test_corpo_grande_sem_content_length_responde_413_sem_contar(service: Servic
 
 
 def test_corpo_normal_em_pedacos_passa(service: Service) -> None:
-    body = b'{"text": "' + VALID_TEXT.encode() + b'", "language": "pt"}'
+    token = service.new_token().encode()
+    body = b'{"text": "' + VALID_TEXT.encode() + b'", "language": "pt", "captcha_token": "' + token
+    body += b'"}'
 
     response = httpx2.post(
         f"{service.base_url}/analyses",

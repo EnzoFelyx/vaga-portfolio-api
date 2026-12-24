@@ -5,7 +5,7 @@
 ## 2026-12-23 — Python 3.15 fixado no `requires-python` (decisão do autor)
 
 - `requires-python = "==3.15.*"`, com `uv` e `uv.lock` no git.
-- Motivo: a Vercel aceita essa versão. Conferir de novo na etapa 10.
+- Motivo: a Vercel aceita essa versão. Conferir de novo na etapa 11.
 
 ## 2026-12-23 — Configuração num módulo só, com `ALLOWED_ORIGIN` obrigatória (decisão do autor)
 
@@ -36,4 +36,4 @@
 
 - `httpx` foi trocado por `httpx2`, que o `TestClient` do Starlette pede (o `httpx` gerava aviso de depreciação).
 - `httpx2` e `uvicorn` ficam no grupo `dev`: a API em produção não usa nenhum dos dois. O `uvicorn` serve só para rodar localmente.
-- Na etapa 10 (Vercel), conferir como a hospedagem inicia a API.
+- Na etapa 11 (Vercel), conferir como a hospedagem inicia a API.

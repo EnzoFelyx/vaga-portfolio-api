@@ -3,7 +3,13 @@ from pathlib import Path
 import pytest
 
 from app.config import ConfigError, load_settings
-from tests.settings import FAKE_API_KEY, FAKE_HMAC_SECRET, FAKE_REDIS_TOKEN, FAKE_REDIS_URL
+from tests.settings import (
+    FAKE_API_KEY,
+    FAKE_HMAC_SECRET,
+    FAKE_REDIS_TOKEN,
+    FAKE_REDIS_URL,
+    FAKE_TURNSTILE_KEY,
+)
 
 URL = "UPSTASH_REDIS_REST_URL"
 TOKEN = "UPSTASH_REDIS_REST_TOKEN"  # noqa: S105
@@ -19,6 +25,7 @@ def env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> pytest.MonkeyPatch:
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("ALLOWED_ORIGIN", "https://site.example")
     monkeypatch.setenv("GEMINI_API_KEY", FAKE_API_KEY)
+    monkeypatch.setenv("TURNSTILE_SECRET_KEY", FAKE_TURNSTILE_KEY)
     return monkeypatch
 
 

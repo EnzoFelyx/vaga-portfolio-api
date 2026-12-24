@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.analysis.gemini_client import GeminiModelClient
 from app.analysis.router import router as analysis_router
 from app.body_limit import BodySizeLimitMiddleware
+from app.captcha.verifier import CaptchaVerifier, TurnstileVerifier, expected_hostname
 from app.catalog.loader import DEFAULT_CATALOG_PATH, load_catalog
 from app.config import Settings, load_settings
 from app.errors.handlers import register_error_handlers
@@ -42,6 +43,9 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
         yield
     finally:
         await client.aclose()
+        captcha: CaptchaVerifier | None = app.state.captcha_verifier
+        if captcha is not None:
+            await captcha.aclose()
         if store is not None:
             await store.aclose()
 
@@ -56,6 +60,14 @@ def create_app(
     app = FastAPI(title="vaga-portfolio-api", lifespan=_lifespan)
     app.state.settings = resolved
     app.state.catalog = catalog
+    # Criado aqui, e não na partida: a falta do verificador com a chave configurada não pode
+    # virar "captcha desligado" em silêncio. Só a configuração decide se ele está desligado.
+    captcha_secret = resolved.captcha_secret()
+    app.state.captcha_verifier = (
+        None
+        if captcha_secret is None
+        else TurnstileVerifier(captcha_secret, expected_hostname(resolved.allowed_origin))
+    )
     # O último middleware adicionado fica por fora: o de erro precisa ficar dentro do CORS,
     # para o 500 sair com os cabeçalhos CORS e o `Vary`.
     # O limite do corpo fica dentro dos dois, para o 413 e uma falha dele saírem no formato único.

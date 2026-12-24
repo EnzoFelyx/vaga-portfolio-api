@@ -163,4 +163,4 @@
 
 - Nada foi testado com o Gemini de verdade: nem o schema, nem a qualidade das respostas, nem o corpo do 429, que a documentação não descreve para o `generateContent`. Se o formato for outro, a API só insiste até 3 vezes.
 - Os termos pedem para não enviar dados pessoais no plano grátis, e uma vaga colada pode ter nome ou e-mail do recrutador. Hoje a proteção é só o aviso.
-- O país vem do IP: VPN engana, e a localização pode errar. A documentação da Vercel não diz se ela sobrescreve um `x-vercel-ip-country` enviado pelo cliente. Conferir na etapa 10, com a API no ar.
+- O país vem do IP: VPN engana, e a localização pode errar. A documentação da Vercel não diz se ela sobrescreve um `x-vercel-ip-country` enviado pelo cliente. Conferir na etapa 12, com a API no ar.

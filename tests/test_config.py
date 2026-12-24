@@ -10,6 +10,7 @@ from tests.settings import (
     FAKE_HMAC_SECRET,
     FAKE_REDIS_TOKEN,
     FAKE_REDIS_URL,
+    FAKE_TURNSTILE_KEY,
     fake_settings,
 )
 
@@ -27,6 +28,7 @@ def clean_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> pytest.MonkeyP
     monkeypatch.setenv("UPSTASH_REDIS_REST_URL", FAKE_REDIS_URL)
     monkeypatch.setenv("UPSTASH_REDIS_REST_TOKEN", FAKE_REDIS_TOKEN)
     monkeypatch.setenv("USAGE_HMAC_SECRET", FAKE_HMAC_SECRET)
+    monkeypatch.setenv("TURNSTILE_SECRET_KEY", FAKE_TURNSTILE_KEY)
     return monkeypatch
 
 
