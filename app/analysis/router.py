@@ -7,6 +7,7 @@ from fastapi import APIRouter, Request, Response
 from app.analysis.model_client import ModelClientDep
 from app.analysis.schemas import AnalysisRequest, AnalysisResponse, AvailabilityResponse
 from app.analysis.service import analyze_job
+from app.captcha.verifier import CaptchaVerifierDep
 from app.catalog.loader import CatalogDep
 from app.config import SettingsDep
 from app.errors.schemas import ErrorResponse
@@ -36,7 +37,7 @@ async def get_availability(
     responses={
         status: {"model": ErrorResponse, "description": description}
         for status, description in {
-            HTTPStatus.FORBIDDEN: "Análise não disponível no país da pessoa",
+            HTTPStatus.FORBIDDEN: "País não atendido ou captcha não confirmado",
             HTTPStatus.CONTENT_TOO_LARGE: "Corpo do pedido acima do limite",
             HTTPStatus.UNPROCESSABLE_CONTENT: "Texto da vaga ou idioma inválido",
             HTTPStatus.TOO_MANY_REQUESTS: "O visitante usou as análises do dia",
@@ -52,8 +53,13 @@ async def create_analysis(
     catalog: CatalogDep,
     client: ModelClientDep,
     usage: UsageCounterDep,
+    captcha: CaptchaVerifierDep,
     _: ServedRegionDep,
 ) -> AnalysisResponse:
+    # Ordem: tamanho do corpo, país e texto (antes daqui), captcha, contagem, IA. Pedido recusado
+    # no captcha não gasta o limite do visitante nem chama a IA.
+    if captcha is not None:
+        await captcha.verify(payload.captcha_token)
     # Conta aqui, logo antes da IA, e não num `Depends`: a dependência roda antes de o corpo
     # ser validado, e texto inválido ou país bloqueado não podem gastar a cota. Falha do Gemini
     # conta, porque a chamada já gastou cota do provedor.

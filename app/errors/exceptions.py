@@ -59,6 +59,13 @@ class VisitorLimitError(ApiError):
     code = ErrorCode.RATE_LIMITED
 
 
+class CaptchaFailedError(ApiError):
+    """O código do captcha falta, venceu, já foi usado ou foi recusado pela Cloudflare."""
+
+    status_code = HTTPStatus.FORBIDDEN
+    code = ErrorCode.CAPTCHA_FAILED
+
+
 class RegionNotAvailableError(ApiError):
     """A análise não pode ser oferecida no país da pessoa (termos do plano grátis do Gemini)."""
 

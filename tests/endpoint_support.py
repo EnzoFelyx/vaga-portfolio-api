@@ -67,6 +67,9 @@ def make_client(
     )
     as_client: ModelClient = fake
     app.dependency_overrides[get_model_client] = lambda: as_client
+    # Estes testes não são do captcha: sem verificador, mesmo com `production` e a chave de
+    # mentira. Os testes do captcha põem o verificador falso depois.
+    app.state.captcha_verifier = None
     return TestClient(app, raise_server_exceptions=False)
 
 

@@ -85,8 +85,10 @@ def _handler_for(redis: FakeRedis) -> type[BaseHTTPRequestHandler]:
     return Handler
 
 
-class _Server(ThreadingHTTPServer):
-    # O padrão (5) recusaria conexões no teste de pedidos simultâneos, e a contagem falharia.
+class FakeHttpServer(ThreadingHTTPServer):
+    """Servidor dos serviços falsos (Redis e Cloudflare)."""
+
+    # O padrão (5) recusaria conexões no teste de pedidos simultâneos.
     request_queue_size = 128
 
 
@@ -94,7 +96,7 @@ class _Server(ThreadingHTTPServer):
 def run_fake_redis(token: str) -> Iterator[tuple[FakeRedis, str]]:
     """Sobe o Redis falso numa porta livre e entrega o estado e o endereço."""
     redis = FakeRedis(token)
-    server = _Server(("127.0.0.1", 0), _handler_for(redis))
+    server = FakeHttpServer(("127.0.0.1", 0), _handler_for(redis))
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:

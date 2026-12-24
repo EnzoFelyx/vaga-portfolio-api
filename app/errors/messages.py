@@ -28,6 +28,7 @@ class ErrorCode(StrEnum):
     RATE_LIMITED = "rate_limited"
     DAILY_LIMIT_REACHED = "daily_limit_reached"
     BODY_TOO_LARGE = "body_too_large"
+    CAPTCHA_FAILED = "captcha_failed"
 
 
 ERROR_MESSAGES: dict[ErrorCode, str] = {
@@ -58,4 +59,7 @@ ERROR_MESSAGES: dict[ErrorCode, str] = {
     ),
     ErrorCode.DAILY_LIMIT_REACHED: "As análises de hoje acabaram. Tente de novo amanhã.",
     ErrorCode.BODY_TOO_LARGE: "O pedido é grande demais. Envie um texto menor.",
+    ErrorCode.CAPTCHA_FAILED: (
+        "Não consegui confirmar que você é uma pessoa. Recarregue a página e tente de novo."
+    ),
 }

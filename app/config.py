@@ -13,11 +13,11 @@ PRODUCTION = "production"
 LOCAL_ENVIRONMENTS = frozenset({"development", "test"})
 
 
-class UsageSettingsError(ValueError):
-    """Variáveis da contagem ausentes ou vazias. Guarda só os nomes, nunca valores."""
+class MissingSettingsError(ValueError):
+    """Variáveis obrigatórias ausentes ou vazias. Guarda só os nomes, nunca valores."""
 
     def __init__(self, names: list[str]) -> None:
-        super().__init__("variáveis da contagem ausentes")
+        super().__init__("variáveis obrigatórias ausentes")
         self.names = names
 
 
@@ -45,6 +45,14 @@ class Settings(BaseSettings):
     upstash_redis_rest_url: str | None = None
     upstash_redis_rest_token: SecretStr | None = None
     usage_hmac_secret: SecretStr | None = None
+    # Chave secreta do Turnstile (captcha da Cloudflare). Obrigatória fora de `LOCAL_ENVIRONMENTS`;
+    # em ambiente local, a falta desliga o captcha.
+    turnstile_secret_key: SecretStr | None = None
+
+    def captcha_secret(self) -> SecretStr | None:
+        """A chave do captcha, ou `None` se ele está desligado (só em ambiente local)."""
+        key = self.turnstile_secret_key
+        return key if key is not None and key.get_secret_value() else None
 
     def usage_credentials(self) -> tuple[str, SecretStr, SecretStr] | None:
         """URL, token e segredo da contagem, ou `None` se ela está desligada."""
@@ -68,12 +76,17 @@ class Settings(BaseSettings):
         return [name for name, value in self._usage_values().items() if not (value or "").strip()]
 
     @model_validator(mode="after")
-    def _check_usage_settings(self) -> Self:
-        missing = self._missing_usage_names()
+    def _check_required_settings(self) -> Self:
         is_local = self.environment in LOCAL_ENVIRONMENTS
+        missing = self._missing_usage_names()
         # Local: tudo ausente é válido (contagem desligada); só parte delas é erro.
-        if missing and not (is_local and len(missing) == len(self._usage_values())):
-            raise UsageSettingsError(missing)
+        if is_local and len(missing) == len(self._usage_values()):
+            missing = []
+        # Local: sem a chave, o captcha fica desligado. Fora dele, a chave é obrigatória.
+        if not is_local and self.captcha_secret() is None:
+            missing.append("TURNSTILE_SECRET_KEY")
+        if missing:
+            raise MissingSettingsError(missing)
         return self
 
     @field_validator("upstash_redis_rest_url")
@@ -92,10 +105,11 @@ class Settings(BaseSettings):
             raise ValueError("endereço inválido")
         return url
 
-    @field_validator("upstash_redis_rest_token")
+    @field_validator("upstash_redis_rest_token", "turnstile_secret_key")
     @classmethod
-    def _strip_redis_token(cls, value: SecretStr | None) -> SecretStr | None:
-        # Uma quebra de linha colada junto invalidaria o cabeçalho em toda chamada.
+    def _strip_secret(cls, value: SecretStr | None) -> SecretStr | None:
+        # Uma quebra de linha colada junto invalidaria o cabeçalho (Redis) ou a chave (Turnstile)
+        # em toda chamada.
         return None if value is None else SecretStr(value.get_secret_value().strip())
 
     @field_validator("gemini_api_key")
@@ -146,9 +160,9 @@ def load_settings() -> Settings:
         for item in error.errors():
             if item["loc"]:
                 names.add(str(item["loc"][0]).upper())
-            usage_error = item.get("ctx", {}).get("error")
-            if isinstance(usage_error, UsageSettingsError):
-                names.update(usage_error.names)
+            missing_error = item.get("ctx", {}).get("error")
+            if isinstance(missing_error, MissingSettingsError):
+                names.update(missing_error.names)
         names_sorted = sorted(names)
         raise ConfigError(f"Configuração inválida: {', '.join(names_sorted)}") from None
 

@@ -3,11 +3,12 @@
 import unicodedata
 from typing import Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator, model_validator
 from pydantic_core import PydanticCustomError
 
 from app.catalog.schemas import Language
 from app.limits import (
+    MAX_CAPTCHA_TOKEN_LENGTH,
     MAX_JOB_TEXT_LENGTH,
     MIN_JOB_TEXT_LENGTH,
     TEXT_TOO_LONG_ERROR_TYPE,
@@ -47,6 +48,9 @@ class AnalysisRequest(BaseModel):
 
     text: str
     language: Language
+    # Código do captcha. `SecretStr`: nunca aparece em `repr`, log nem erro. Opcional no
+    # contrato; a rota o exige quando o captcha está ligado.
+    captcha_token: SecretStr | None = Field(default=None, max_length=MAX_CAPTCHA_TOKEN_LENGTH)
 
     @field_validator("text")
     @classmethod
