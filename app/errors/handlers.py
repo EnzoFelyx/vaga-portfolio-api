@@ -10,10 +10,17 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.errors.messages import ERROR_MESSAGES, ErrorCode
 from app.errors.schemas import ErrorResponse
+from app.limits import TEXT_TOO_LONG_ERROR_TYPE, TEXT_TOO_SHORT_ERROR_TYPE
 
 _HTTP_STATUS_CODES: dict[int, ErrorCode] = {
     HTTPStatus.NOT_FOUND: ErrorCode.NOT_FOUND,
     HTTPStatus.METHOD_NOT_ALLOWED: ErrorCode.METHOD_NOT_ALLOWED,
+}
+
+# Tipos de erro de validação com código próprio; os outros viram `invalid_request`.
+_VALIDATION_CODES: dict[str, ErrorCode] = {
+    TEXT_TOO_LONG_ERROR_TYPE: ErrorCode.TEXT_TOO_LONG,
+    TEXT_TOO_SHORT_ERROR_TYPE: ErrorCode.TEXT_TOO_SHORT,
 }
 
 
@@ -34,9 +41,13 @@ async def _http_error(_request: Request, exc: Exception) -> JSONResponse:
     return error_response(exc.status_code, code, headers=exc.headers)
 
 
-async def _validation_error(_request: Request, _exc: Exception) -> JSONResponse:
-    # Descarta `input`, `ctx` e `loc`: o texto enviado pode ter dado pessoal.
-    return error_response(HTTPStatus.UNPROCESSABLE_CONTENT, ErrorCode.INVALID_REQUEST)
+async def _validation_error(_request: Request, exc: Exception) -> JSONResponse:
+    # Só o tipo do erro é lido; `input`, `ctx` e `loc` nunca saem, porque o texto
+    # enviado pode ter dado pessoal.
+    problems = exc.errors() if isinstance(exc, RequestValidationError) else []
+    codes = (_VALIDATION_CODES.get(problem["type"]) for problem in problems)
+    code = next((found for found in codes if found is not None), ErrorCode.INVALID_REQUEST)
+    return error_response(HTTPStatus.UNPROCESSABLE_CONTENT, code)
 
 
 def register_error_handlers(app: FastAPI) -> None:
