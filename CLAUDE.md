@@ -26,12 +26,15 @@
 - `app/health/`: `router.py` e `schemas.py` de `GET /health`. Funcionalidade nova = pasta nova em `app/`.
 - `app/errors/`: códigos fixos de erro e mensagens em pt-BR (`messages.py`), handlers (404, 405, 422, HTTP), middleware do 500 (`middleware.py`) e schema `{code, message}`.
 - `app/catalog/`: catálogo de provas (etapa 3). `schemas.py` (`evidence.json` e catálogo), `resume.py` (divide o currículo em provas), `builder.py` (monta o catálogo), `loader.py` (carrega e valida ao ligar a API), `compare.py` (conferência por `id`) e `catalog.json` (gerado, versionado).
+- `app/analysis/`: análise da vaga (etapa 4; a rota vem na etapa 5). `schemas.py` (entrada e saída), `model_client.py` (resposta do modelo, `Protocol` do cliente e a dependência `ModelClientDep`) e `verify.py` (função pura que confere o trecho na prova e põe o link do catálogo).
+- `app/limits.py`: mínimo e máximo do texto da vaga, usados pela análise e pelos erros.
 - `scripts/`: `generate_catalog.py` (regera o `catalog.json` com `--sources <pasta>` ou baixando do site) e `sources.py` (leitura das fontes).
 - `.github/workflows/ci.yml`: CI no GitHub, com ruff, mypy e pytest em cada PR.
 - `.github/workflows/catalog-check.yml`: conferência semanal do catálogo (segunda, 12h UTC) e à mão, com `pytest -m network`.
 - `docs/decisoes/erros.md`: decisões de erros e CORS (etapa 2).
 - `docs/decisoes/catalogo.md`: decisões do catálogo de provas, fontes e conferência semanal (etapa 3).
-- `tests/`: testes (pytest), um arquivo por assunto. O marcador `network` (`pytest -m network`) acessa o site publicado e fica de fora do `pytest` comum (`addopts` no `pyproject.toml`).
+- `docs/decisoes/analise.md`: decisões e propostas da análise e da conferência dos trechos (etapa 4).
+- `tests/`: testes (pytest), um arquivo por assunto. O marcador `network` (`pytest -m network`) acessa o site publicado e fica de fora do `pytest` comum (`addopts` no `pyproject.toml`). `tests/fake_model.py` é o modelo falso: nenhum teste chama o modelo de verdade.
 - `.env.example`: variáveis esperadas (`.env` fica fora do git). `README.md`, `CHANGELOG.md`, `todo.md`.
 
 ## Verificações

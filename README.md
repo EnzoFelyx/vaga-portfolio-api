@@ -36,6 +36,8 @@ Todo erro sai em JSON no formato único `{"code": "...", "message": "..."}`, com
 | `not_found` | 404 | Rota inexistente |
 | `method_not_allowed` | 405 | Método não permitido na rota |
 | `invalid_request` | 422 | Dados enviados inválidos |
+| `text_too_long` | 422 | Texto da vaga acima de 10.000 caracteres |
+| `text_too_short` | 422 | Texto da vaga com menos de 50 caracteres, sem contar espaços nas pontas nem caracteres invisíveis |
 | `request_failed` | outros 4xx/5xx do framework | Pedido que não pôde ser atendido |
 | `internal_error` | 500 | Falha inesperada (sem detalhe interno) |
 
