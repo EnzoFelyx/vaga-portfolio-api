@@ -7,9 +7,9 @@ from fastapi.responses import StreamingResponse
 from fastapi.testclient import TestClient
 from pydantic import BaseModel, Field
 
-from app.config import Settings
 from app.errors.messages import ERROR_MESSAGES, ErrorCode
 from app.main import create_app
+from tests.settings import fake_settings
 
 LEAK_TEXT = "SEGREDO-ABC-123"
 LEAK_ERROR = "detalhe-interno-secreto"
@@ -21,7 +21,7 @@ class _Payload(BaseModel):
 
 
 def _build_app() -> FastAPI:
-    app = create_app(Settings(allowed_origin="https://site.example"))
+    app = create_app(fake_settings())
 
     @app.post("/test/validate")
     async def validate(payload: _Payload) -> dict[str, str]:

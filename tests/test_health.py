@@ -1,11 +1,11 @@
 from fastapi.testclient import TestClient
 
-from app.config import Settings
 from app.main import create_app
+from tests.settings import fake_settings
 
 
 def test_health_returns_200_with_status_ok() -> None:
-    client = TestClient(create_app(Settings(allowed_origin="https://site.example")))
+    client = TestClient(create_app(fake_settings()))
 
     response = client.get("/health")
 

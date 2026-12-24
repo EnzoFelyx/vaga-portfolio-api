@@ -33,3 +33,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Erros `text_too_long` e `text_too_short` no formato único, com o limite na mensagem e sem repetir o texto enviado (`93beb1a`).
 - Schema fechado da resposta do modelo, `Protocol` do cliente entregue por `Depends` e modelo falso para os testes (`93beb1a`).
 - Conferência dos trechos (`app/analysis/verify.py`): trecho que não está na prova citada vira `not_found`, e o link vem sempre do catálogo (`93beb1a`).
+- Rota `POST /analyses` (`app/analysis/router.py`): recebe a vaga e o `language`, monta o pedido com o catálogo do idioma e devolve os requisitos com status, trecho e link, só com trechos conferidos (`8e7f5c8`).
+- Chamada real ao modelo `claude-haiku-5-5` pelo SDK oficial `anthropic`, dependência de produção: cliente assíncrono criado ao ligar a API e fechado ao desligar, saída em JSON schema validada de novo e limite de 60 s no total, contando as novas tentativas (`8e7f5c8`).
+- Pedido ao modelo (`app/analysis/prompt.py`): instruções fixas e catálogo do idioma em ordem estável, com cache; a vaga vai no fim, delimitada, escapada e tratada como dado (`8e7f5c8`).
+- Configuração de `ANTHROPIC_API_KEY` (obrigatória, e o erro cita só o nome da variável) e `ANTHROPIC_MODEL` (padrão `claude-haiku-5-5`) (`8e7f5c8`).
+- Erros `model_timeout` (504), `model_invalid_response` (502) e `model_unavailable` (503), no formato único e com mensagem em pt-BR (`8e7f5c8`).
+- Log de cada chamada ao modelo com tokens, custo estimado e duração, também quando a resposta é descartada, sem texto da vaga, resposta, chave nem corpo do erro do provedor. Preços em `app/analysis/pricing.py` (`8e7f5c8`).
+- Testes da análise sem rede e sem chave de verdade, com modelo falso e transporte falso (`httpx2.MockTransport`) (`8e7f5c8`).

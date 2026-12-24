@@ -9,11 +9,11 @@ from fastapi.testclient import TestClient
 from app.catalog.builder import has_email_like_at_sign
 from app.catalog.loader import DEFAULT_CATALOG_PATH, CatalogDep, CatalogError, load_catalog
 from app.catalog.schemas import Catalog
-from app.config import Settings
 from app.main import create_app
+from tests.settings import fake_settings
 
 TEXT = {"title": "Título", "text": "Texto"}
-SETTINGS = Settings(allowed_origin="https://site.example")
+SETTINGS = fake_settings()
 
 
 def _item(item_id: str = "a", **changes: Any) -> dict[str, Any]:

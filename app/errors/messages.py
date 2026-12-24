@@ -21,6 +21,9 @@ class ErrorCode(StrEnum):
     TEXT_TOO_SHORT = "text_too_short"
     REQUEST_FAILED = "request_failed"
     INTERNAL_ERROR = "internal_error"
+    MODEL_TIMEOUT = "model_timeout"
+    MODEL_INVALID_RESPONSE = "model_invalid_response"
+    MODEL_UNAVAILABLE = "model_unavailable"
 
 
 ERROR_MESSAGES: dict[ErrorCode, str] = {
@@ -35,4 +38,11 @@ ERROR_MESSAGES: dict[ErrorCode, str] = {
     ),
     ErrorCode.REQUEST_FAILED: "Não foi possível atender o pedido.",
     ErrorCode.INTERNAL_ERROR: "Algo deu errado do nosso lado. Tente de novo em instantes.",
+    ErrorCode.MODEL_TIMEOUT: "A análise demorou demais. Tente de novo em instantes.",
+    ErrorCode.MODEL_INVALID_RESPONSE: (
+        "Não consegui montar uma resposta confiável para esta vaga. Tente de novo."
+    ),
+    ErrorCode.MODEL_UNAVAILABLE: (
+        "O serviço de análise está indisponível no momento. Tente de novo mais tarde."
+    ),
 }

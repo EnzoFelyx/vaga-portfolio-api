@@ -4,8 +4,10 @@ from typing import Annotated
 from urllib.parse import urlsplit
 
 from fastapi import Depends, Request
-from pydantic import ValidationError, field_validator
+from pydantic import SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+DEFAULT_MODEL = "claude-haiku-5-5"
 
 
 class Settings(BaseSettings):
@@ -15,6 +17,17 @@ class Settings(BaseSettings):
 
     # Endereço do site que pode chamar a API (usado no CORS).
     allowed_origin: str
+    # Chave da API da Anthropic. `SecretStr` impede que ela apareça em `repr` e em logs.
+    anthropic_api_key: SecretStr
+    # Modelo fixado na configuração; as opções do pedido foram escolhidas para ele.
+    anthropic_model: str = DEFAULT_MODEL
+
+    @field_validator("anthropic_api_key")
+    @classmethod
+    def _check_api_key(cls, value: SecretStr) -> SecretStr:
+        if not value.get_secret_value().strip():
+            raise ValueError("chave vazia")
+        return value
 
     @field_validator("allowed_origin")
     @classmethod

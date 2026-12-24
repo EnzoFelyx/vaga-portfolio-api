@@ -22,20 +22,21 @@
 - `docs/briefing.md`: contexto do cliente.
 - `docs/decisoes/configuracao.md`: decisões de configuração, dependências e `create_app` (etapa 1).
 - `app/main.py`: `create_app`, monta a API e guarda a configuração em `app.state`.
-- `app/config.py`: `Settings` (pydantic-settings), `load_settings` e a dependência `SettingsDep`. Configuração só aqui.
+- `app/config.py`: `Settings` (pydantic-settings), `load_settings` e a dependência `SettingsDep`, com `ALLOWED_ORIGIN`, `ANTHROPIC_API_KEY` e `ANTHROPIC_MODEL`. Configuração só aqui.
 - `app/health/`: `router.py` e `schemas.py` de `GET /health`. Funcionalidade nova = pasta nova em `app/`.
-- `app/errors/`: códigos fixos de erro e mensagens em pt-BR (`messages.py`), handlers (404, 405, 422, HTTP), middleware do 500 (`middleware.py`) e schema `{code, message}`.
+- `app/logging_setup.py`: liga o nível INFO só para o código de `app`.
+- `app/errors/`: códigos fixos de erro e mensagens em pt-BR (`messages.py`), erros de domínio (`exceptions.py`), handlers (404, 405, 422, HTTP), middleware do 500 (`middleware.py`) e schema `{code, message}`.
 - `app/catalog/`: catálogo de provas (etapa 3). `schemas.py` (`evidence.json` e catálogo), `resume.py` (divide o currículo em provas), `builder.py` (monta o catálogo), `loader.py` (carrega e valida ao ligar a API), `compare.py` (conferência por `id`) e `catalog.json` (gerado, versionado).
-- `app/analysis/`: análise da vaga (etapa 4; a rota vem na etapa 5). `schemas.py` (entrada e saída), `model_client.py` (resposta do modelo, `Protocol` do cliente e a dependência `ModelClientDep`) e `verify.py` (função pura que confere o trecho na prova e põe o link do catálogo).
+- `app/analysis/`: análise da vaga (etapas 4 e 5). `schemas.py` (entrada e saída), `model_client.py` (resposta do modelo, `Protocol` do cliente e a dependência `ModelClientDep`), `verify.py` (função pura que confere o trecho na prova e põe o link do catálogo), `prompt.py` (função pura que monta o pedido), `anthropic_client.py` (cliente real do SDK `anthropic`, atrás do `Protocol`), `service.py` (junta catálogo, modelo, validação e conferência), `router.py` (`POST /analyses`) e `pricing.py` (custo estimado do log).
 - `app/limits.py`: mínimo e máximo do texto da vaga, usados pela análise e pelos erros.
 - `scripts/`: `generate_catalog.py` (regera o `catalog.json` com `--sources <pasta>` ou baixando do site) e `sources.py` (leitura das fontes).
 - `.github/workflows/ci.yml`: CI no GitHub, com ruff, mypy e pytest em cada PR.
 - `.github/workflows/catalog-check.yml`: conferência semanal do catálogo (segunda, 12h UTC) e à mão, com `pytest -m network`.
 - `docs/decisoes/erros.md`: decisões de erros e CORS (etapa 2).
 - `docs/decisoes/catalogo.md`: decisões do catálogo de provas, fontes e conferência semanal (etapa 3).
-- `docs/decisoes/analise.md`: decisões e propostas da análise e da conferência dos trechos (etapa 4).
-- `tests/`: testes (pytest), um arquivo por assunto. O marcador `network` (`pytest -m network`) acessa o site publicado e fica de fora do `pytest` comum (`addopts` no `pyproject.toml`). `tests/fake_model.py` é o modelo falso: nenhum teste chama o modelo de verdade.
-- `.env.example`: variáveis esperadas (`.env` fica fora do git). `README.md`, `CHANGELOG.md`, `todo.md`.
+- `docs/decisoes/analise.md`: decisões e propostas da análise, da conferência dos trechos (etapa 4) e da chamada ao modelo (etapa 5).
+- `tests/`: testes (pytest), um arquivo por assunto. O marcador `network` (`pytest -m network`) acessa o site publicado e fica de fora do `pytest` comum (`addopts` no `pyproject.toml`). `tests/fake_model.py` é o modelo falso: nenhum teste chama o modelo de verdade. `tests/settings.py` monta a configuração de teste, com chave de mentira.
+- `.env.example`: variáveis esperadas, com `ALLOWED_ORIGIN` e `ANTHROPIC_API_KEY` (valor de mentira; `.env` fica fora do git). `README.md`, `CHANGELOG.md`, `todo.md`.
 
 ## Verificações
 

@@ -1,14 +1,14 @@
 from fastapi.testclient import TestClient
 
-from app.config import Settings
 from app.main import create_app
+from tests.settings import fake_settings
 
 ALLOWED_ORIGIN = "https://site.example"
 OTHER_ORIGIN = "https://outro.example"
 
 
 def _client() -> TestClient:
-    return TestClient(create_app(Settings(allowed_origin=ALLOWED_ORIGIN)))
+    return TestClient(create_app(fake_settings(ALLOWED_ORIGIN)))
 
 
 def _preflight(client: TestClient, origin: str) -> tuple[int, str | None]:
@@ -41,7 +41,7 @@ def test_get_com_origem_permitida_devolve_o_cabecalho_cors() -> None:
 
 
 def test_erro_500_com_origem_permitida_devolve_o_cabecalho_cors() -> None:
-    app = create_app(Settings(allowed_origin=ALLOWED_ORIGIN))
+    app = create_app(fake_settings(ALLOWED_ORIGIN))
 
     @app.get("/test/boom")
     async def boom() -> None:

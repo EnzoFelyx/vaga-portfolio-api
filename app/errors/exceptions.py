@@ -1,0 +1,37 @@
+"""Exceções de domínio que viram resposta de erro no formato único.
+
+As mensagens destas exceções são fixas: nunca carregam o texto da vaga, a resposta do modelo,
+a chave nem o corpo do erro do provedor.
+"""
+
+from http import HTTPStatus
+
+from app.errors.messages import ErrorCode
+
+
+class ApiError(Exception):
+    """Erro esperado com status HTTP e `code` próprios. O handler lê só esses dois campos."""
+
+    status_code: int
+    code: ErrorCode
+
+
+class ModelTimeoutError(ApiError):
+    """A chamada ao modelo passou do tempo limite."""
+
+    status_code = HTTPStatus.GATEWAY_TIMEOUT
+    code = ErrorCode.MODEL_TIMEOUT
+
+
+class InvalidModelResponseError(ApiError, ValueError):
+    """O modelo recusou, cortou a resposta ou devolveu algo fora do schema."""
+
+    status_code = HTTPStatus.BAD_GATEWAY
+    code = ErrorCode.MODEL_INVALID_RESPONSE
+
+
+class ModelUnavailableError(ApiError):
+    """O provedor está fora do ar, sem crédito, com limite estourado ou com chave inválida."""
+
+    status_code = HTTPStatus.SERVICE_UNAVAILABLE
+    code = ErrorCode.MODEL_UNAVAILABLE
