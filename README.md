@@ -10,8 +10,10 @@ API que compara uma vaga com o portfólio e mostra a prova de cada requisito.
 
 ```sh
 uv sync
-cp .env.example .env   # preencha ALLOWED_ORIGIN e GEMINI_API_KEY
+cp .env.example .env   # preencha ALLOWED_ORIGIN e GEMINI_API_KEY; fora de produção, também ENVIRONMENT
 ```
+
+Em `development` e `test`, as três variáveis da contagem (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` e `USAGE_HMAC_SECRET`) podem faltar: a contagem fica desligada. Só parte delas é erro.
 
 ## Configuração
 
@@ -21,6 +23,9 @@ cp .env.example .env   # preencha ALLOWED_ORIGIN e GEMINI_API_KEY
 | `GEMINI_API_KEY` | sim | Chave da API do Gemini. Sem ela (ou vazia), a API não liga. O erro cita só o nome da variável. Nunca a commite. |
 | `GEMINI_MODEL` | não | Modelo usado na análise. Padrão: `gemini-3.5-flash-lite`. As opções do pedido foram escolhidas para ele. |
 | `ENVIRONMENT` | não | `production` (padrão), `development` ou `test`. |
+| `UPSTASH_REDIS_REST_URL` | sim, fora de `development` e `test` | Endereço REST do Redis da Upstash, da contagem de uso. Sem ele (ou vazio), a API não liga. |
+| `UPSTASH_REDIS_REST_TOKEN` | sim, fora de `development` e `test` | Token do Redis. Nunca o commite. |
+| `USAGE_HMAC_SECRET` | sim, fora de `development` e `test` | Segredo do HMAC que transforma dia + IP na chave do visitante. Nunca o commite. |
 | `ALLOW_ANY_COUNTRY` | não | `true` libera a análise sem checar o país. Só vale com `ENVIRONMENT` igual a `development` ou `test`; com qualquer outro valor, a API não liga. |
 
 ## Rodar
@@ -44,8 +49,11 @@ Todo erro sai em JSON no formato único `{"code": "...", "message": "..."}`, com
 | `text_too_short` | 422 | Texto da vaga com menos de 50 caracteres, sem contar espaços nas pontas nem caracteres invisíveis |
 | `model_timeout` | 504 | A chamada ao modelo passou de 60 s (contando as novas tentativas) |
 | `model_invalid_response` | 502 | O modelo recusou, cortou a resposta ou devolveu fora do formato |
-| `model_unavailable` | 503 | Provedor fora do ar, com cota esgotada (por minuto ou por dia) ou chave inválida |
+| `model_unavailable` | 503 | Provedor fora do ar, com cota por minuto esgotada ou chave inválida (a cota do dia sai como `daily_limit_reached`) |
 | `region_not_available` | 403 | Análise não oferecida no país da pessoa |
+| `rate_limited` | 429 | O visitante usou as 10 análises do dia |
+| `daily_limit_reached` | 503 | Teto de 150 análises do dia (ou cota do dia do Gemini) esgotado |
+| `body_too_large` | 413 | Corpo do pedido acima de 128 KB |
 | `request_failed` | outros 4xx/5xx do framework | Pedido que não pôde ser atendido |
 | `internal_error` | 500 | Falha inesperada (sem detalhe interno) |
 
@@ -67,9 +75,31 @@ Os testes nunca chamam o modelo: usam um modelo falso ou um transporte HTTP fals
 
 Os termos do plano grátis não permitem oferecê-lo no Espaço Econômico Europeu, na Suíça e no Reino Unido. Nesses países, `POST /analyses` responde 403 `region_not_available` antes de qualquer pedido ao modelo; o resto do portfólio abre para todos. O país vem do cabeçalho `x-vercel-ip-country` (a API precisa estar na Vercel, que o preenche). País ausente ou inválido também é bloqueado. A lista e a fonte estão em `app/region/countries.py`.
 
-`GET /analyses/availability` responde `{"available": true | false}` com `Cache-Control: no-store`, para o site avisar antes de a pessoa colar a vaga. **O navegador precisa chamar a API direto**: se o pedido passar por um intermediário (como uma rota do próprio site), a Vercel enxerga o país do servidor, não o do visitante.
+`GET /analyses/availability` responde `{"available": true | false, "reason": "region" | "daily_limit" | null}` com `Cache-Control: no-store`, para o site avisar antes de a pessoa colar a vaga. O país vem primeiro: bloqueado, nem lê a contagem. O teto do dia é lido sem incrementar; se a leitura falhar, a análise aparece como disponível. **O navegador precisa chamar a API direto**: se o pedido passar por um intermediário (como uma rota do próprio site), a Vercel enxerga o país do servidor, não o do visitante.
 
 Em testes locais, fora da Vercel, use `ENVIRONMENT=development` e `ALLOW_ANY_COUNTRY=true`. Em produção essa liberação é recusada.
+
+### Limites de uso
+
+Para não estourar a cota do plano grátis do Gemini, a API conta as análises por dia (o dia vira à meia-noite de America/Los_Angeles, quando a cota do Gemini zera):
+
+| Limite | Valor | Resposta ao passar |
+| --- | --- | --- |
+| Por visitante | 10 análises por dia (`VISITOR_DAILY_LIMIT`) | 429 `rate_limited` |
+| No total | 150 análises por dia (`DAILY_LIMIT`) | 503 `daily_limit_reached` |
+| Corpo do pedido | 128 KB (`MAX_BODY_BYTES`) | 413 `body_too_large` |
+
+O teto de 150 vem de até 3 tentativas ao Gemini por análise: 150 x 3 = 450, abaixo de 500 chamadas por dia (número relatado por usuário, não oficial; confira no AI Studio). Os limites estão em `app/limits.py`.
+
+- **Visitante:** o IP de `x-vercel-forwarded-for` (depois `x-real-ip`), com IPv6 agrupado em /64; sem IP válido, um balde comum. No Redis só entra o HMAC-SHA256 de dia + IP com `USAGE_HMAC_SECRET`; o IP nunca vai para log, erro nem chave.
+- **O que conta:** a análise que chega à IA, mesmo que o Gemini falhe. Texto inválido (422), país bloqueado (403) e corpo grande (413) não contam.
+- **Falha da contagem:** se o Redis estiver fora do ar, lento (mais de 1 s) ou responder erro, a análise continua e o log ganha um aviso só com o tipo do erro.
+- **Corpo grande:** recusado pelo `Content-Length` ou, sem ele, contando os bytes que chegam.
+- O erro `daily_limit_reached` também sai quando o Gemini avisa que a cota do dia dele acabou.
+
+## Testes de integração
+
+`uv run pytest` já roda `tests/integration/`: sobe o uvicorn de verdade, com IA falsa e um Redis falso local por HTTP (`tests/fake_redis.py`). Não gasta cota nem usa o `.env`.
 
 ## CORS
 
