@@ -32,6 +32,12 @@ def _visible_length(text: str) -> int:
     return len(visible.strip())
 
 
+class AvailabilityResponse(BaseModel):
+    """Diz se a análise é oferecida no país da pessoa (`GET /analyses/availability`)."""
+
+    available: bool
+
+
 class AnalysisRequest(BaseModel):
     """Entrada da análise: o texto da vaga e o idioma do catálogo."""
 

@@ -1,84 +1,105 @@
-"""Resposta 200 do provedor que não serve: vira 502 sem vazar, e o uso ainda vai para o log."""
+"""Resposta 200 do provedor que não serve: vira 502 sem vazar, e o uso ainda é preservado."""
 
 import logging
 
-import httpx2
 import pytest
 
 from app.analysis.model_client import DiscardedResponseError, TokenUsage
-from app.errors.exceptions import InvalidModelResponseError
-from tests.anthropic_fakes import (
+from tests.gemini_fakes import (
+    MODEL,
     PROVIDER_MARKER,
     call,
-    message_body,
+    reply_body,
     respond_ok,
-    respond_with,
-    text_block,
+    text_part,
+    thought_part,
 )
 from tests.settings import FAKE_API_KEY
 
-THINKING: dict[str, object] = {"type": "thinking", "thinking": PROVIDER_MARKER, "signature": "x"}
-JSON_HEADERS = {"content-type": "application/json"}
+EXPECTED_USAGE = TokenUsage(10, 5, 3, 7)
+
+
+def _no_candidates() -> dict[str, object]:
+    body = reply_body([])
+    body["candidates"] = []
+    return body
+
+
+def _blocked() -> dict[str, object]:
+    body = _no_candidates()
+    body["promptFeedback"] = {"blockReason": "SAFETY"}
+    return body
+
+
+def _blocked_with_candidate() -> dict[str, object]:
+    body = reply_body([text_part(PROVIDER_MARKER)])
+    body["promptFeedback"] = {"blockReason": "PROHIBITED_CONTENT"}
+    return body
 
 
 @pytest.mark.parametrize(
     "body",
     [
-        message_body([text_block(PROVIDER_MARKER)], stop_reason="refusal"),
-        message_body([text_block(PROVIDER_MARKER)], stop_reason="max_tokens"),
-        message_body([THINKING]),
-        message_body([]),
+        reply_body([text_part(PROVIDER_MARKER)], finish_reason="SAFETY"),
+        reply_body([text_part(PROVIDER_MARKER)], finish_reason="MAX_TOKENS"),
+        reply_body([text_part(PROVIDER_MARKER)], finish_reason="RECITATION"),
+        reply_body([text_part(PROVIDER_MARKER)], finish_reason="OTHER"),
+        reply_body([text_part(PROVIDER_MARKER)], finish_reason=None),
+        _blocked(),
+        _blocked_with_candidate(),
+        _no_candidates(),
+        reply_body([thought_part(PROVIDER_MARKER)]),
+        reply_body([]),
+        reply_body([text_part("")]),
+        {"usageMetadata": reply_body([])["usageMetadata"], "modelVersion": MODEL},
     ],
-    ids=["recusa", "max_tokens", "só raciocínio", "vazia"],
+    ids=[
+        "segurança",
+        "max_tokens",
+        "recitação",
+        "outro",
+        "sem finish_reason",
+        "bloqueada",
+        "bloqueada com candidato",
+        "sem candidatos",
+        "só raciocínio",
+        "sem partes",
+        "texto vazio",
+        "sem lista de candidatos",
+    ],
 )
-def test_resposta_descartada_carrega_so_o_uso(
+def test_resposta_descartada_preserva_o_uso_e_nao_vaza(
     body: dict[str, object], caplog: pytest.LogCaptureFixture
 ) -> None:
-    caplog.set_level(logging.INFO)
+    caplog.set_level(logging.DEBUG)
 
     with pytest.raises(DiscardedResponseError) as info:
         call(respond_ok(body))
 
-    assert info.value.usage == TokenUsage(10, 5, 7, 3)
-    assert PROVIDER_MARKER not in caplog.text
-    assert PROVIDER_MARKER not in repr(info.value)
+    assert info.value.usage == EXPECTED_USAGE
+    for secret in (PROVIDER_MARKER, FAKE_API_KEY):
+        assert secret not in caplog.text
+        assert secret not in repr(info.value)
+        assert secret not in str(info.value)
 
 
-@pytest.mark.parametrize(
-    "response",
-    [
-        httpx2.Response(200, text=PROVIDER_MARKER, headers=JSON_HEADERS),
-        httpx2.Response(200, content=b"\xff\xfe" + PROVIDER_MARKER.encode(), headers=JSON_HEADERS),
-        httpx2.Response(200, text=f"<html>{PROVIDER_MARKER}</html>"),
-        httpx2.Response(200, json=[PROVIDER_MARKER]),
-        httpx2.Response(200, json=None),
-        httpx2.Response(200, json={"erro": PROVIDER_MARKER}),
-        httpx2.Response(200, json={**message_body([]), "content": PROVIDER_MARKER}),
-        httpx2.Response(200, json={**message_body([]), "content": None}),
-        httpx2.Response(200, json={**message_body([text_block("{}")]), "usage": None}),
-    ],
-    ids=[
-        "json quebrado",
-        "bytes inválidos",
-        "html",
-        "lista",
-        "null",
-        "objeto estranho",
-        "conteúdo em texto",
-        "sem conteúdo",
-        "sem uso",
-    ],
-)
-def test_200_fora_do_formato_vira_resposta_invalida_sem_vazar(
-    response: httpx2.Response, caplog: pytest.LogCaptureFixture
+def test_resposta_descartada_sem_metadados_de_uso_tem_uso_zerado() -> None:
+    body = reply_body([text_part("x")], finish_reason="MAX_TOKENS")
+    del body["usageMetadata"]
+
+    with pytest.raises(DiscardedResponseError) as info:
+        call(respond_ok(body))
+
+    assert info.value.usage == TokenUsage(0, 0, 0, 0)
+
+
+def test_resposta_descartada_deixa_aviso_no_log_sem_o_conteudo(
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     caplog.set_level(logging.INFO)
 
-    with pytest.raises(InvalidModelResponseError) as info:
-        call(respond_with(response))
+    with pytest.raises(DiscardedResponseError):
+        call(respond_ok(reply_body([text_part(PROVIDER_MARKER)], finish_reason="SAFETY")))
 
-    assert info.value.__cause__ is None
-    assert info.value.__context__ is None
-    for secret in (PROVIDER_MARKER, FAKE_API_KEY):
-        assert secret not in repr(info.value)
-        assert secret not in caplog.text
+    assert "descartada" in caplog.text
+    assert PROVIDER_MARKER not in caplog.text

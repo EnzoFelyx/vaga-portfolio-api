@@ -35,3 +35,10 @@ class ModelUnavailableError(ApiError):
 
     status_code = HTTPStatus.SERVICE_UNAVAILABLE
     code = ErrorCode.MODEL_UNAVAILABLE
+
+
+class RegionNotAvailableError(ApiError):
+    """A análise não pode ser oferecida no país da pessoa (termos do plano grátis do Gemini)."""
+
+    status_code = HTTPStatus.FORBIDDEN
+    code = ErrorCode.REGION_NOT_AVAILABLE
