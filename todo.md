@@ -11,7 +11,9 @@
 | 7. Avaliação: script | concluída |
 | 8. Avaliação: rodada com o Gemini | concluída |
 | 9. Publicação: proteção e testes de integração | concluída |
-| 10. Publicação: API no ar | pendente |
+| 10. Captcha na API | pendente |
+| 11. Publicação: preparação | pendente |
+| 12. Publicação: API no ar | pendente |
 
 ## Etapa 1 — Projeto e rota de saúde
 Branch: `chore/project-setup`
@@ -180,15 +182,39 @@ Escolhas aprovadas pelo autor em 2026-12-24; registrar em `docs/decisoes/proteca
 
 Pronto quando: os testes de integração passam contra o serviço rodando sem gastar cota, a 11ª análise do visitante responde 429, a 151ª do dia responde 503 e as quatro verificações passam.
 
-## Etapa 10 — Publicação: API no ar
-Branch: `chore/deploy`
+## Etapa 10 — Captcha na API
+Branch: `feat/captcha`
+
+Escolhas aprovadas pelo autor em 2026-12-24; registrar em `docs/decisoes/captcha.md`. Sem dependência nova. Nunca abrir o `.env` nem chamar a Cloudflare de verdade. Seguir os padrões de `app/usage/` (Protocol, `httpx2`, limite com `asyncio.timeout`, erro levantado fora do `except`).
+
+- [ ] Configuração: `TURNSTILE_SECRET_KEY` (`SecretStr`) em `app/config.py`, sem espaços nas pontas. Obrigatória fora de `LOCAL_ENVIRONMENTS` (sem ela ou vazia a API não liga, e o erro cita o nome, inclusive quando a variável falta); opcional em `development` e `test`, onde a falta desliga o captcha. Ajustar `tests/settings.py` e `.env.example` (comentada).
+- [ ] Entrada: campo opcional `captcha_token` (até 2048 caracteres) em `AnalysisRequest`, sem cabeçalho novo no CORS. Nunca aparece em `repr`, log ou erro.
+- [ ] Conferência em `app/captcha/`: `Protocol` e cliente do Turnstile, `POST https://challenges.cloudflare.com/turnstile/v0/siteverify` em JSON, só com `secret` e `response` (sem `remoteip`), limite de 2 s. O endereço é constante no código, trocável só pelo construtor, para os testes. Resultados:
+  - `success` verdadeiro e `hostname` igual ao host de `ALLOWED_ORIGIN`: segue.
+  - Código ausente ou vazio (nem chama a Cloudflare), vencido, repetido, recusado ou de outro site: 403 `captcha_failed`, "Não consegui confirmar que você é uma pessoa. Recarregue a página e tente de novo."
+  - Cloudflare fora do ar (rede, tempo limite, 5xx, 429, resposta fora do formato ou `internal-error`): a análise continua, com um aviso no log só com o tipo do problema; os limites por dia seguem valendo.
+  - Chave nossa errada (`missing-input-secret` ou `invalid-input-secret`, com qualquer status HTTP): não libera; 503 `model_unavailable` e log de erro sem a chave. Proposta do Claude, aguarda o ok do autor.
+- [ ] Ligar em `create_analysis`, logo antes da contagem: tamanho do corpo, texto e país (como já estão), captcha, contagem, IA. Pedido recusado no captcha não conta nem chama a IA.
+- [ ] Testes unitários e de integração (uvicorn de verdade, Cloudflare falsa local por HTTP em `tests/`, no mesmo CI): válido, ausente em produção, vencido, repetido, outro hostname, fora do ar, chave errada, desligado em desenvolvimento, CORS no 403, sem contagem nem IA quando recusado, e nem chave nem código no log. O script de avaliação não muda.
+- [ ] README (variável, erro, limites), `docs/decisoes/captcha.md`, quatro verificações, `CHANGELOG.md`, `todo.md` e mapa do `CLAUDE.md`.
+
+Para a tela do site (outro projeto): avisar que a Cloudflare recebe dados técnicos do navegador; liberar `https://challenges.cloudflare.com` em `script-src` e `frame-src` da CSP; pedir um código novo a cada envio (vale 5 minutos e uma vez só); mostrar uma mensagem para quem usa bloqueador.
+
+Pronto quando: em produção um pedido sem captcha válido responde 403 sem gastar o limite nem a IA, a queda da Cloudflare não derruba a análise e as quatro verificações passam.
+
+## Etapa 11 — Publicação: preparação
+Branch: `chore/deploy-setup`
 - [ ] Conferir de novo que a Vercel aceita a versão do Python fixada no `requires-python`.
 - [ ] Criar o ponto de entrada e, se for preciso, o `vercel.json`, em projeto separado do site, no plano grátis.
 - [ ] O autor cria o banco Redis grátis na Upstash e cadastra as variáveis de ambiente na Vercel (chave do Gemini, as três da contagem e demais obrigatórias), sem colocar valores no git.
 - [ ] O autor confere no AI Studio o limite diário real do Gemini; se for menor que 450 chamadas, baixar o teto de 150 análises.
+- [ ] Lembrete, antes de publicar: o autor cria a conta grátis na Cloudflare e o widget do Turnstile com o domínio do site, e cadastra `TURNSTILE_SECRET_KEY` na Vercel (pedido do autor, 2026-12-24).
 - [ ] Avaliar um toque semanal no banco da Upstash: o grátis é apagado após cerca de 30 dias sem uso.
 - [ ] Avaliar uma regra extra de limite no firewall da Vercel.
-- [ ] Lembrete, antes de publicar: o autor cria a conta grátis na Cloudflare, para o captcha Turnstile. É só a conta; o captcha terá etapa própria, com outro ok (pedido do autor, 2026-12-24).
+Pronto quando: as contas e as variáveis existem na Vercel, o ponto de entrada está no repositório e as conferências estão registradas.
+
+## Etapa 12 — Publicação: API no ar
+Branch: `chore/deploy`
 - [ ] Publicar a API, com o ok do autor.
 - [ ] Conferir, com a API no ar, que a Vercel sobrescreve `x-vercel-ip-country`, `x-vercel-forwarded-for` e `x-real-ip` enviados pelo cliente.
 - [ ] Rodar o teste de fumaça sem gastar crédito: `GET /health`, a rota de análise com vaga vazia (422 em pt-BR) e o cabeçalho de CORS da origem permitida.

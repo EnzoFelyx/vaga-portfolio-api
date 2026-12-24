@@ -17,5 +17,5 @@ MAX_BODY_BYTES = 128 * 1024
 VISITOR_DAILY_LIMIT = 10
 # Análises no total, por dia. Cada análise faz até 3 tentativas no Gemini (a chamada tenta de novo
 # em falha passageira): 150 x 3 = 450, abaixo de 500 chamadas por dia, o limite do plano grátis
-# relatado por usuário (número não oficial; o autor confere no AI Studio, etapa 10).
+# relatado por usuário (número não oficial; o autor confere no AI Studio, etapa 11).
 DAILY_LIMIT = 150
