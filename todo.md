@@ -11,7 +11,7 @@
 | 7. Avaliação: script | concluída |
 | 8. Avaliação: rodada com o Gemini | concluída |
 | 9. Publicação: proteção e testes de integração | concluída |
-| 10. Captcha na API | pendente |
+| 10. Captcha na API | concluída |
 | 11. Publicação: preparação | pendente |
 | 12. Publicação: API no ar | pendente |
 
@@ -187,16 +187,16 @@ Branch: `feat/captcha`
 
 Escolhas aprovadas pelo autor em 2026-12-24; registrar em `docs/decisoes/captcha.md`. Sem dependência nova. Nunca abrir o `.env` nem chamar a Cloudflare de verdade. Seguir os padrões de `app/usage/` (Protocol, `httpx2`, limite com `asyncio.timeout`, erro levantado fora do `except`).
 
-- [ ] Configuração: `TURNSTILE_SECRET_KEY` (`SecretStr`) em `app/config.py`, sem espaços nas pontas. Obrigatória fora de `LOCAL_ENVIRONMENTS` (sem ela ou vazia a API não liga, e o erro cita o nome, inclusive quando a variável falta); opcional em `development` e `test`, onde a falta desliga o captcha. Ajustar `tests/settings.py` e `.env.example` (comentada).
-- [ ] Entrada: campo opcional `captcha_token` (até 2048 caracteres) em `AnalysisRequest`, sem cabeçalho novo no CORS. Nunca aparece em `repr`, log ou erro.
-- [ ] Conferência em `app/captcha/`: `Protocol` e cliente do Turnstile, `POST https://challenges.cloudflare.com/turnstile/v0/siteverify` em JSON, só com `secret` e `response` (sem `remoteip`), limite de 2 s. O endereço é constante no código, trocável só pelo construtor, para os testes. Resultados:
+- [x] Configuração: `TURNSTILE_SECRET_KEY` (`SecretStr`) em `app/config.py`, sem espaços nas pontas. Obrigatória fora de `LOCAL_ENVIRONMENTS` (sem ela ou vazia a API não liga, e o erro cita o nome, inclusive quando a variável falta); opcional em `development` e `test`, onde a falta desliga o captcha. Ajustar `tests/settings.py` e `.env.example` (comentada).
+- [x] Entrada: campo opcional `captcha_token` (até 2048 caracteres) em `AnalysisRequest`, sem cabeçalho novo no CORS. Nunca aparece em `repr`, log ou erro.
+- [x] Conferência em `app/captcha/`: `Protocol` e cliente do Turnstile, `POST https://challenges.cloudflare.com/turnstile/v0/siteverify` em JSON, só com `secret` e `response` (sem `remoteip`), limite de 2 s. O endereço é constante no código, trocável só pelo construtor, para os testes. Resultados:
   - `success` verdadeiro e `hostname` igual ao host de `ALLOWED_ORIGIN`: segue.
   - Código ausente ou vazio (nem chama a Cloudflare), vencido, repetido, recusado ou de outro site: 403 `captcha_failed`, "Não consegui confirmar que você é uma pessoa. Recarregue a página e tente de novo."
   - Cloudflare fora do ar (rede, tempo limite, 5xx, 429, resposta fora do formato ou `internal-error`): a análise continua, com um aviso no log só com o tipo do problema; os limites por dia seguem valendo.
-  - Chave nossa errada (`missing-input-secret` ou `invalid-input-secret`, com qualquer status HTTP): não libera; 503 `model_unavailable` e log de erro sem a chave. Proposta do Claude, aguarda o ok do autor.
-- [ ] Ligar em `create_analysis`, logo antes da contagem: tamanho do corpo, texto e país (como já estão), captcha, contagem, IA. Pedido recusado no captcha não conta nem chama a IA.
-- [ ] Testes unitários e de integração (uvicorn de verdade, Cloudflare falsa local por HTTP em `tests/`, no mesmo CI): válido, ausente em produção, vencido, repetido, outro hostname, fora do ar, chave errada, desligado em desenvolvimento, CORS no 403, sem contagem nem IA quando recusado, e nem chave nem código no log. O script de avaliação não muda.
-- [ ] README (variável, erro, limites), `docs/decisoes/captcha.md`, quatro verificações, `CHANGELOG.md`, `todo.md` e mapa do `CLAUDE.md`.
+  - Chave nossa errada (`missing-input-secret` ou `invalid-input-secret`, com qualquer status HTTP): não libera; 503 `model_unavailable` e log de erro sem a chave (aprovado pelo autor em 2026-12-24).
+- [x] Ligar em `create_analysis`, logo antes da contagem: tamanho do corpo, texto e país (como já estão), captcha, contagem, IA. Pedido recusado no captcha não conta nem chama a IA.
+- [x] Testes unitários e de integração (uvicorn de verdade, Cloudflare falsa local por HTTP em `tests/`, no mesmo CI): válido, ausente em produção, vencido, repetido, outro hostname, fora do ar, chave errada, desligado em desenvolvimento, CORS no 403, sem contagem nem IA quando recusado, e nem chave nem código no log. O script de avaliação não muda.
+- [x] README (variável, erro, limites), `docs/decisoes/captcha.md`, quatro verificações, `CHANGELOG.md`, `todo.md` e mapa do `CLAUDE.md`.
 
 Para a tela do site (outro projeto): avisar que a Cloudflare recebe dados técnicos do navegador; liberar `https://challenges.cloudflare.com` em `script-src` e `frame-src` da CSP; pedir um código novo a cada envio (vale 5 minutos e uma vez só); mostrar uma mensagem para quem usa bloqueador.
 

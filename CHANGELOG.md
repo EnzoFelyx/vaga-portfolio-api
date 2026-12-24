@@ -52,6 +52,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Corpo acima de 128 KB recebe 413 `body_too_large`, por middleware ASGI puro dentro do CORS (`3a113a4`).
 - Variáveis `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` e `USAGE_HMAC_SECRET`, obrigatórias fora de ambiente local (`3a113a4`).
 - Testes de integração em `tests/integration/`, com o uvicorn de verdade, IA falsa e Redis falso por HTTP, no `pytest` comum (`3a113a4`).
+- Captcha Cloudflare Turnstile em `POST /analyses` (`app/captcha/`): campo opcional `captcha_token` (até 2048 caracteres), conferido no `siteverify` só com `secret` e `response`, com limite de 2 s e com o hostname igual ao host de `ALLOWED_ORIGIN` (`52b6500`).
+- Variável `TURNSTILE_SECRET_KEY`, obrigatória fora de `development` e `test`; em `development` e `test`, sem ela o captcha fica desligado (`52b6500`).
+- Erro `captcha_failed` (403), com a mensagem em pt-BR para recarregar a página (`52b6500`).
+- Falha da Cloudflare (rede, tempo limite, 5xx, 429 ou resposta fora do formato) não derruba a análise: fica um aviso no log só com o tipo do problema, e os limites por dia seguem valendo (`52b6500`).
+- Testes do captcha com a Cloudflare falsa por HTTP (`tests/fake_turnstile.py`), unitários e de integração com o uvicorn (`52b6500`).
 
 ### Alterado
 
@@ -62,6 +67,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Análise acima do limite do visitante ou do dia: 429 `rate_limited` e 503 `daily_limit_reached`. `DailyQuotaExhaustedError` ganhou o mesmo código (`3a113a4`).
 - `GET /analyses/availability` ganhou o campo `reason` (`"region"`, `"daily_limit"` ou nulo) (`3a113a4`).
 - Falha da contagem não derruba a análise: fica um aviso no log só com o tipo do erro (`3a113a4`).
+- `MissingSettingsError` substitui `UsageSettingsError` e junta os nomes faltantes da contagem e do captcha no erro de configuração (`52b6500`).
+- Ordem em `create_analysis`: corpo, país, texto, captcha, contagem e IA. Pedido recusado no captcha não conta nem chama a IA (`52b6500`).
 
 ### Removido
 

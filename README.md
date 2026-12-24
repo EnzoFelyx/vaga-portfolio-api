@@ -26,6 +26,7 @@ Em `development` e `test`, as três variáveis da contagem (`UPSTASH_REDIS_REST_
 | `UPSTASH_REDIS_REST_URL` | sim, fora de `development` e `test` | Endereço REST do Redis da Upstash, da contagem de uso. Sem ele (ou vazio), a API não liga. |
 | `UPSTASH_REDIS_REST_TOKEN` | sim, fora de `development` e `test` | Token do Redis. Nunca o commite. |
 | `USAGE_HMAC_SECRET` | sim, fora de `development` e `test` | Segredo do HMAC que transforma dia + IP na chave do visitante. Nunca o commite. |
+| `TURNSTILE_SECRET_KEY` | sim, fora de `development` e `test` | Chave secreta do captcha (Cloudflare Turnstile). Sem ela (ou vazia), a API não liga, e o erro cita o nome. Em `development` e `test`, a falta desliga o captcha. Nunca a commite. |
 | `ALLOW_ANY_COUNTRY` | não | `true` libera a análise sem checar o país. Só vale com `ENVIRONMENT` igual a `development` ou `test`; com qualquer outro valor, a API não liga. |
 
 ## Rodar
@@ -51,6 +52,7 @@ Todo erro sai em JSON no formato único `{"code": "...", "message": "..."}`, com
 | `model_invalid_response` | 502 | O modelo recusou, cortou a resposta ou devolveu fora do formato |
 | `model_unavailable` | 503 | Provedor fora do ar, com cota por minuto esgotada ou chave inválida (a cota do dia sai como `daily_limit_reached`) |
 | `region_not_available` | 403 | Análise não oferecida no país da pessoa |
+| `captcha_failed` | 403 | Código do captcha ausente, vencido, já usado, recusado ou de outro site |
 | `rate_limited` | 429 | O visitante usou as 10 análises do dia |
 | `daily_limit_reached` | 503 | Teto de 150 análises do dia (ou cota do dia do Gemini) esgotado |
 | `body_too_large` | 413 | Corpo do pedido acima de 128 KB |
@@ -79,6 +81,19 @@ Os termos do plano grátis não permitem oferecê-lo no Espaço Econômico Europ
 
 Em testes locais, fora da Vercel, use `ENVIRONMENT=development` e `ALLOW_ANY_COUNTRY=true`. Em produção essa liberação é recusada.
 
+### Captcha
+
+Com `TURNSTILE_SECRET_KEY`, `POST /analyses` exige o campo `captcha_token` (até 2.048 caracteres), o código do widget Turnstile da Cloudflare. A API o confere em `https://challenges.cloudflare.com/turnstile/v0/siteverify`, só com `secret` e `response` (o IP não vai), com limite de 2 s. A ordem é: tamanho do corpo, país, texto, captcha, contagem, IA. Pedido recusado no captcha não conta no limite nem chama a IA.
+
+| Resultado da conferência | Resposta |
+| --- | --- |
+| Válido e do nosso site (`hostname` igual ao de `ALLOWED_ORIGIN`) | Segue |
+| Ausente, vazio, malformado, vencido, repetido, recusado (com status 200 ou 4xx) ou de outro site | 403 `captcha_failed` |
+| Cloudflare fora do ar (rede, tempo limite, 5xx, 429, resposta fora do formato, `internal-error`) | Segue, com um aviso no log só com o tipo do problema; os limites por dia seguem valendo |
+| Nossa chave recusada (`missing-input-secret`, `invalid-input-secret`) | 503 `model_unavailable` e um erro no log, sem a chave |
+
+O código vale 5 minutos e uma vez só: o site pede um novo a cada envio. O código e a chave nunca aparecem em log, erro nem `repr`. Em `development` e `test`, sem a chave, o captcha fica desligado. O script de avaliação não passa pela rota e não muda.
+
 ### Limites de uso
 
 Para não estourar a cota do plano grátis do Gemini, a API conta as análises por dia (o dia vira à meia-noite de America/Los_Angeles, quando a cota do Gemini zera):
@@ -99,7 +114,7 @@ O teto de 150 vem de até 3 tentativas ao Gemini por análise: 150 x 3 = 450, ab
 
 ## Testes de integração
 
-`uv run pytest` já roda `tests/integration/`: sobe o uvicorn de verdade, com IA falsa e um Redis falso local por HTTP (`tests/fake_redis.py`). Não gasta cota nem usa o `.env`.
+`uv run pytest` já roda `tests/integration/`: sobe o uvicorn de verdade, com IA falsa, um Redis falso local por HTTP (`tests/fake_redis.py`) e uma Cloudflare falsa (`tests/fake_turnstile.py`). Não gasta cota nem usa o `.env`.
 
 ## CORS
 
