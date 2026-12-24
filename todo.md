@@ -3,7 +3,7 @@
 | Etapa | Status |
 | --- | --- |
 | 1. Projeto e rota de saúde | concluída |
-| 2. Erros e testes no GitHub | em andamento (falta conferir o workflow no PR) |
+| 2. Erros e testes no GitHub | concluída |
 | 3. Catálogo de provas | pendente |
 | 4. Análise da vaga: contrato e conferência dos trechos | pendente |
 | 5. Análise da vaga: chamada ao modelo e rota | pendente |
@@ -30,7 +30,7 @@ Branch: `feat/error-format`
 - [x] Criar o handler de falha inesperada (500) sem detalhe interno, registrando só o tipo do erro (sem corpo do pedido), com teste.
 - [x] Configurar o CORS só para a origem de `ALLOWED_ORIGIN` (em produção, `https://enzofelyx-dev.vercel.app`), com testes de pré-voo para essa origem (permitida) e para outra (negada).
 - [x] Criar o workflow do GitHub Actions que roda `ruff format --check`, `ruff check`, `mypy` e `pytest` em cada PR, com cache do `uv` e o Python 3.15 instalado pelo próprio `uv`.
-- [ ] Rodar as quatro verificações, atualizar o README, o `CHANGELOG.md` e o `todo.md`, e conferir o workflow verde no PR. (depois de abrir o PR)
+- [x] Rodar as quatro verificações, atualizar o README, o `CHANGELOG.md` e o `todo.md`, e conferir o workflow verde no PR.
 Pronto quando: todo erro da API sai no formato único em pt-BR, o 422 não devolve o texto enviado, só a origem do site passa no CORS e as quatro verificações passam no GitHub.
 
 ## Etapa 3 — Catálogo de provas
