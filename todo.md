@@ -35,14 +35,25 @@ Pronto quando: todo erro da API sai no formato único em pt-BR, o 422 não devol
 
 ## Etapa 3 — Catálogo de provas
 Branch: `feat/proof-catalog`
-- [ ] Definir o formato do arquivo do catálogo (decidir com o autor: JSON ou outro), com código estável, trecho, link e fonte de cada prova, e o schema Pydantic que o valida.
-- [ ] Instalar só as bibliotecas que o script usar e criar o script que lê o site publicado e os estudos de caso (decidir com o autor: como obter o conteúdo, páginas publicadas ou arquivos do repositório do site, e qual biblioteca de leitura).
-- [ ] Fazer o script ler o currículo (decidir com o autor: formato de origem, PDF ou texto) e gerar o arquivo único do catálogo, com cerca de 45 mil caracteres, que cabe inteiro no pedido.
-- [ ] Criar o carregador do catálogo na API (validado por Pydantic, lido uma vez na partida), com teste de arquivo válido e de arquivo corrompido.
-- [ ] Criar o teste que avisa se um link ou um trecho deixou de existir, separado dos testes comuns por um marcador, para não depender de rede nos PRs (decidir com o autor: onde e quando ele roda, por exemplo agendado no GitHub Actions).
-- [ ] Documentar no README como regerar o catálogo, e conferir que o arquivo gerado só tem conteúdo já publicado.
-- [ ] Rodar as quatro verificações e atualizar o `CHANGELOG.md` e o `todo.md`.
-Pronto quando: o script gera o catálogo, o carregador o valida, o teste de links e trechos roda e aponta o que sumiu, e as quatro verificações passam.
+
+Escolhas aprovadas pelo autor em 2026-12-24:
+- Fontes: `https://enzofelyx-dev.vercel.app/evidence.json` (gerado pelo site) e os dois currículos publicados, `/curriculo-enzo-felix.pdf` (pt) e `/resume-enzo-felix.pdf` (en). As páginas do site não servem: o HTML vem sem o texto, e endereço que não existe também responde 200.
+- Formato do `evidence.json`: `{"version": 1, "items": [{"id", "path", "pt": {"title", "text"}, "en": {"title", "text"}}]}`. O `path` é o caminho da página (`/sobre`).
+- Catálogo: um JSON só, em português e inglês, guardado no repositório. O pedido ao modelo levará só um idioma.
+- Leitura do PDF com `pypdf`, dependência de desenvolvimento: a API no ar não lê PDF nem acessa o site.
+- Aviso de prova que sumiu: uma vez por semana no GitHub Actions e à mão, fora dos PRs.
+
+Nesta etapa os agentes não têm acesso ao site. As três fontes já estão baixadas em `.fontes/` (fora do git): use essa pasta para gerar o catálogo de verdade.
+
+- [ ] Criar os schemas Pydantic do `evidence.json` (recusa versão desconhecida) e do catálogo: `id` único, `source` (`site` ou `resume`), `url` completa e, por idioma, `title` e `text`, com `pt` ou `en` opcional, porque os itens do currículo existem num idioma só. Um item sem nenhum dos dois idiomas é inválido.
+- [ ] Criar a função pura que divide o texto do currículo em provas: junta as linhas quebradas, usa a seção (e o cargo, na experiência) como título e deixa de fora o cabeçalho com nome, cidade e contatos. Testar com um currículo inventado, nos dois idiomas.
+- [ ] Criar o script que gera `app/catalog/catalog.json` a partir das fontes, com saída estável (mesma entrada, mesmo arquivo). Por padrão baixa do site; com `--sources <pasta>` lê os arquivos da pasta. Nenhum e-mail pode sair no catálogo: se achar um, o script falha.
+- [ ] Gerar o catálogo com `--sources .fontes` e conferir que os 153 itens do site e as provas dos dois currículos estão nele.
+- [ ] Criar o carregador na API: valida uma vez ao ligar e recusa ligar com arquivo ausente, corrompido ou com `id` repetido, dizendo qual é o problema. Testar cada caso.
+- [ ] Criar a conferência semanal: compara o catálogo com as fontes atuais e lista o que sumiu ou mudou, pelo `id`. A comparação é uma função pura, testada com uma prova retirada de propósito; o acesso à rede fica num teste com o marcador `network`, fora do `pytest` comum. Criar o workflow agendado, que também roda à mão, com as mesmas versões de actions do `ci.yml`.
+- [ ] Documentar no README como regerar o catálogo, rodar as quatro verificações e atualizar o `CHANGELOG.md` e o `todo.md`.
+
+Pronto quando: o script gera o catálogo, a API recusa ligar com um arquivo corrompido, a comparação aponta uma prova retirada de propósito e as quatro verificações passam.
 
 ## Etapa 4 — Análise da vaga: contrato e conferência dos trechos
 Branch: `feat/analysis-contract`
