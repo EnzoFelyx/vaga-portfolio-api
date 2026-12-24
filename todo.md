@@ -4,7 +4,7 @@
 | --- | --- |
 | 1. Projeto e rota de saúde | concluída |
 | 2. Erros e testes no GitHub | concluída |
-| 3. Catálogo de provas | pendente |
+| 3. Catálogo de provas | concluída |
 | 4. Análise da vaga: contrato e conferência dos trechos | pendente |
 | 5. Análise da vaga: chamada ao modelo e rota | pendente |
 | 6. Avaliação | pendente |
@@ -45,15 +45,16 @@ Escolhas aprovadas pelo autor em 2026-12-24:
 
 Nesta etapa os agentes não têm acesso ao site. As três fontes já estão baixadas em `.fontes/` (fora do git): use essa pasta para gerar o catálogo de verdade.
 
-- [ ] Criar os schemas Pydantic do `evidence.json` (recusa versão desconhecida) e do catálogo: `id` único, `source` (`site` ou `resume`), `url` completa e, por idioma, `title` e `text`, com `pt` ou `en` opcional, porque os itens do currículo existem num idioma só. Um item sem nenhum dos dois idiomas é inválido.
-- [ ] Criar a função pura que divide o texto do currículo em provas: junta as linhas quebradas, usa a seção (e o cargo, na experiência) como título e deixa de fora o cabeçalho com nome, cidade e contatos. Testar com um currículo inventado, nos dois idiomas.
-- [ ] Criar o script que gera `app/catalog/catalog.json` a partir das fontes, com saída estável (mesma entrada, mesmo arquivo). Por padrão baixa do site; com `--sources <pasta>` lê os arquivos da pasta. Nenhum e-mail pode sair no catálogo: se achar um, o script falha.
-- [ ] Gerar o catálogo com `--sources .fontes` e conferir que os 153 itens do site e as provas dos dois currículos estão nele.
-- [ ] Criar o carregador na API: valida uma vez ao ligar e recusa ligar com arquivo ausente, corrompido ou com `id` repetido, dizendo qual é o problema. Testar cada caso.
-- [ ] Criar a conferência semanal: compara o catálogo com as fontes atuais e lista o que sumiu ou mudou, pelo `id`. A comparação é uma função pura, testada com uma prova retirada de propósito; o acesso à rede fica num teste com o marcador `network`, fora do `pytest` comum. Criar o workflow agendado, que também roda à mão, com as mesmas versões de actions do `ci.yml`.
-- [ ] Documentar no README como regerar o catálogo, rodar as quatro verificações e atualizar o `CHANGELOG.md` e o `todo.md`.
+- [x] Criar os schemas Pydantic do `evidence.json` (recusa versão desconhecida) e do catálogo: `id` único, `source` (`site` ou `resume`), `url` completa e, por idioma, `title` e `text`, com `pt` ou `en` opcional, porque os itens do currículo existem num idioma só. Um item sem nenhum dos dois idiomas é inválido.
+- [x] Criar a função pura que divide o texto do currículo em provas: junta as linhas quebradas, usa a seção (e o cargo, na experiência) como título e deixa de fora o cabeçalho com nome, cidade e contatos. Testar com um currículo inventado, nos dois idiomas.
+- [x] Criar o script que gera `app/catalog/catalog.json` a partir das fontes, com saída estável (mesma entrada, mesmo arquivo). Por padrão baixa do site; com `--sources <pasta>` lê os arquivos da pasta. Nenhum e-mail pode sair no catálogo: se achar um, o script falha.
+- [x] Gerar o catálogo com `--sources .fontes` e conferir que os 153 itens do site e as provas dos dois currículos estão nele.
+- [x] Criar o carregador na API: valida uma vez ao ligar e recusa ligar com arquivo ausente, corrompido ou com `id` repetido, dizendo qual é o problema. Testar cada caso.
+- [x] Criar a conferência semanal: compara o catálogo com as fontes atuais e lista o que sumiu ou mudou, pelo `id`. A comparação é uma função pura, testada com uma prova retirada de propósito; o acesso à rede fica num teste com o marcador `network`, fora do `pytest` comum. Criar o workflow agendado, que também roda à mão, com as mesmas versões de actions do `ci.yml`.
+- [x] Documentar no README como regerar o catálogo, rodar as quatro verificações e atualizar o `CHANGELOG.md` e o `todo.md`.
 
 Pronto quando: o script gera o catálogo, a API recusa ligar com um arquivo corrompido, a comparação aponta uma prova retirada de propósito e as quatro verificações passam.
+Resultado: 189 provas no catálogo gerado (153 do site e 36 de currículo, 18 por idioma); 165 testes passando; as quatro verificações verdes.
 
 ## Etapa 4 — Análise da vaga: contrato e conferência dos trechos
 Branch: `feat/analysis-contract`

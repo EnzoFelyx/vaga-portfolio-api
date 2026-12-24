@@ -25,9 +25,13 @@
 - `app/config.py`: `Settings` (pydantic-settings), `load_settings` e a dependência `SettingsDep`. Configuração só aqui.
 - `app/health/`: `router.py` e `schemas.py` de `GET /health`. Funcionalidade nova = pasta nova em `app/`.
 - `app/errors/`: códigos fixos de erro e mensagens em pt-BR (`messages.py`), handlers (404, 405, 422, HTTP), middleware do 500 (`middleware.py`) e schema `{code, message}`.
+- `app/catalog/`: catálogo de provas (etapa 3). `schemas.py` (`evidence.json` e catálogo), `resume.py` (divide o currículo em provas), `builder.py` (monta o catálogo), `loader.py` (carrega e valida ao ligar a API), `compare.py` (conferência por `id`) e `catalog.json` (gerado, versionado).
+- `scripts/`: `generate_catalog.py` (regera o `catalog.json` com `--sources <pasta>` ou baixando do site) e `sources.py` (leitura das fontes).
 - `.github/workflows/ci.yml`: CI no GitHub, com ruff, mypy e pytest em cada PR.
+- `.github/workflows/catalog-check.yml`: conferência semanal do catálogo (segunda, 12h UTC) e à mão, com `pytest -m network`.
 - `docs/decisoes/erros.md`: decisões de erros e CORS (etapa 2).
-- `tests/`: testes (pytest), um arquivo por assunto.
+- `docs/decisoes/catalogo.md`: decisões do catálogo de provas, fontes e conferência semanal (etapa 3).
+- `tests/`: testes (pytest), um arquivo por assunto. O marcador `network` (`pytest -m network`) acessa o site publicado e fica de fora do `pytest` comum (`addopts` no `pyproject.toml`).
 - `.env.example`: variáveis esperadas (`.env` fica fora do git). `README.md`, `CHANGELOG.md`, `todo.md`.
 
 ## Verificações
