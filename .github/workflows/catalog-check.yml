@@ -1,0 +1,30 @@
+name: Catalog check
+
+# Confere uma vez por semana (segunda, 12h UTC) se o catálogo ainda bate com o site, e à mão.
+# Fora dos PRs: uma prova que mudou no site não deve barrar o código de ninguém.
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # Falha (e o GitHub avisa por e-mail) se alguma prova sumiu, mudou ou apareceu no site.
+      # A lista aparece na mensagem do teste. Para atualizar: `uv run python -m scripts.generate_catalog`.
+      - name: Compare catalog with the site
+        run: uv run pytest -m network

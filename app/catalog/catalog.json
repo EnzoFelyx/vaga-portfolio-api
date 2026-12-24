@@ -1,0 +1,2318 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "about.bio",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Enzo Felix, engenheiro de software com foco em IA",
+        "text": "Crio soluções para web, mobile e desktop, do protótipo à produção, com base forte em React Native e TypeScript. Uso agentes de IA no centro do meu fluxo de desenvolvimento, com o Claude Code, e estudo como levar IA para produção."
+      },
+      "en": {
+        "title": "Enzo Felix, software engineer focused on AI",
+        "text": "I build web, mobile and desktop solutions, from prototype to production, with a strong background in React Native and TypeScript. AI agents sit at the center of my development workflow, with Claude Code, and I am learning how to take AI to production."
+      }
+    },
+    {
+      "id": "about.education.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "ETEC · 2017–2019",
+        "text": "Técnico em Eletrônica. Onde comecei a mexer com circuitos e lógica."
+      },
+      "en": {
+        "title": "ETEC · 2017–2019",
+        "text": "Electronics Technician. Where I started tinkering with circuits and logic."
+      }
+    },
+    {
+      "id": "about.education.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "FATEC Rubens Lara · 2020–2023",
+        "text": "Tecnólogo em Análise e Desenvolvimento de Sistemas. A base de engenharia de software."
+      },
+      "en": {
+        "title": "FATEC Rubens Lara · 2020–2023",
+        "text": "Associate Degree in Systems Analysis and Development. My software engineering foundation."
+      }
+    },
+    {
+      "id": "about.education.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Hoje",
+        "text": "Estudos em IA. LLMs, agentes e como levar IA para produção."
+      },
+      "en": {
+        "title": "Today",
+        "text": "AI studies. LLMs, agents and how to take AI to production."
+      }
+    },
+    {
+      "id": "about.experience.0.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Desenvolvedor Mobile · Vendd · SaaS B2B de gestão de vendas · mai/2025 – jun/2026",
+        "text": "Construí a primeira versão do board kanban de funil de vendas, o produto principal da empresa, ainda no processo seletivo, e segui responsável por ele em iOS e Android."
+      },
+      "en": {
+        "title": "Mobile Developer · Vendd · B2B sales management SaaS · May 2025 – Jun 2026",
+        "text": "Built the first version of the sales-funnel Kanban board, the company’s core product, during the hiring process, then owned it on iOS and Android."
+      }
+    },
+    {
+      "id": "about.experience.0.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Desenvolvedor Mobile · Vendd · SaaS B2B de gestão de vendas · mai/2025 – jun/2026",
+        "text": "Otimizei o board com Reanimated e Gesture Handler: de menos de 20 para 60 FPS, e a reorganização após mover um card caiu de 5 s para imediata."
+      },
+      "en": {
+        "title": "Mobile Developer · Vendd · B2B sales management SaaS · May 2025 – Jun 2026",
+        "text": "Optimized the board with Reanimated and Gesture Handler: from under 20 to 60 FPS, with reordering after moving a card going from 5 s to instant."
+      }
+    },
+    {
+      "id": "about.experience.0.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Desenvolvedor Mobile · Vendd · SaaS B2B de gestão de vendas · mai/2025 – jun/2026",
+        "text": "Desenvolvi implementações nativas em iOS e Android integradas ao app React Native."
+      },
+      "en": {
+        "title": "Mobile Developer · Vendd · B2B sales management SaaS · May 2025 – Jun 2026",
+        "text": "Delivered native iOS and Android implementations integrated with the React Native app."
+      }
+    },
+    {
+      "id": "about.experience.0.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Desenvolvedor Mobile · Vendd · SaaS B2B de gestão de vendas · mai/2025 – jun/2026",
+        "text": "Defini contratos de API REST com o back-end, implementei autenticação com OAuth e Keychain e participei de code reviews e decisões técnicas."
+      },
+      "en": {
+        "title": "Mobile Developer · Vendd · B2B sales management SaaS · May 2025 – Jun 2026",
+        "text": "Defined REST API contracts with the back end, implemented OAuth and Keychain authentication, and took part in code reviews and technical decisions."
+      }
+    },
+    {
+      "id": "about.experience.1.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Desenvolvedor Mobile · Freelancer · set/2024 – jun/2025",
+        "text": "Apps em React Native, do planejamento e das regras de negócio à prototipação no Figma e à implementação, incluindo o Voluntary.app e o ExpressReading."
+      },
+      "en": {
+        "title": "Mobile Developer · Freelance · Sep 2024 – Jun 2025",
+        "text": "React Native apps, from planning and business rules to Figma prototyping and implementation, including Voluntary.app and ExpressReading."
+      }
+    },
+    {
+      "id": "about.experience.2.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Desenvolvedor Full-Stack (estágio) · SEDUC · Secretaria da Educação de SP · jul/2022 – jun/2023",
+        "text": "Sistemas web internos para a gestão de escolas públicas, com PHP, SQL Server e APIs REST, do levantamento de requisitos ao deploy."
+      },
+      "en": {
+        "title": "Full-Stack Developer (intern) · SEDUC · São Paulo State Department of Education · Jul 2022 – Jun 2023",
+        "text": "Internal web systems for public school management, with PHP, SQL Server and REST APIs, from requirements to deployment."
+      }
+    },
+    {
+      "id": "about.languages.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Idiomas",
+        "text": "Português: Nativo"
+      },
+      "en": {
+        "title": "Languages",
+        "text": "Portuguese: Native"
+      }
+    },
+    {
+      "id": "about.languages.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Idiomas",
+        "text": "Inglês: C1 · avançado"
+      },
+      "en": {
+        "title": "Languages",
+        "text": "English: C1 · advanced"
+      }
+    },
+    {
+      "id": "about.skills.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Habilidades · IA",
+        "text": "Claude Code, Agentes de IA, Engenharia de contexto, LLM no aparelho (Apple), IA em produção (estudando)"
+      },
+      "en": {
+        "title": "Skills · AI",
+        "text": "Claude Code, AI agents, Context engineering, On-device LLM (Apple), AI in production (learning)"
+      }
+    },
+    {
+      "id": "about.skills.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Habilidades · Mobile",
+        "text": "React Native, Expo e Expo Router, Reanimated, Gesture Handler, FlashList"
+      },
+      "en": {
+        "title": "Skills · Mobile",
+        "text": "React Native, Expo and Expo Router, Reanimated, Gesture Handler, FlashList"
+      }
+    },
+    {
+      "id": "about.skills.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Habilidades · Back-end e dados",
+        "text": "TypeScript, Node.js, Supabase, SQLite e Drizzle, SQL"
+      },
+      "en": {
+        "title": "Skills · Back end and data",
+        "text": "TypeScript, Node.js, Supabase, SQLite and Drizzle, SQL"
+      }
+    },
+    {
+      "id": "about.skills.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Habilidades · Arquitetura e qualidade",
+        "text": "MVVM e Clean Architecture, Zustand e React Query, Jest e Testing Library, GitHub Actions, Acessibilidade (WCAG AA)"
+      },
+      "en": {
+        "title": "Skills · Architecture and quality",
+        "text": "MVVM and Clean Architecture, Zustand and React Query, Jest and Testing Library, GitHub Actions, Accessibility (WCAG AA)"
+      }
+    },
+    {
+      "id": "home.availability",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/",
+      "pt": {
+        "title": "Aberto a vagas e freelances:",
+        "text": "Baixada Santista, São Paulo e remoto"
+      },
+      "en": {
+        "title": "Open to jobs and freelance:",
+        "text": "Santos area, São Paulo and remote"
+      }
+    },
+    {
+      "id": "home.how.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/",
+      "pt": {
+        "title": "Agentes no meu fluxo de dev",
+        "text": "Uso o Claude Code com regras, agentes e aprendizado contínuo próprios para planejar, revisar e testar cada mudança."
+      },
+      "en": {
+        "title": "Agents in my dev workflow",
+        "text": "I use Claude Code with my own rules, agents and continuous learning to plan, review and test every change."
+      }
+    },
+    {
+      "id": "home.how.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/",
+      "pt": {
+        "title": "Arquitetura sob medida",
+        "text": "Escolho a arquitetura pelo projeto ou sigo a que o time já usa, sempre com camadas separadas, tipagem e testes."
+      },
+      "en": {
+        "title": "Architecture that fits",
+        "text": "I pick the architecture to suit the project or follow the one the team already uses, always with separate layers, typing and tests."
+      }
+    },
+    {
+      "id": "home.how.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/",
+      "pt": {
+        "title": "Código aberto e documentado",
+        "text": "Testes, tipagem estrita e decisões registradas valem também para o código que a IA me ajuda a escrever."
+      },
+      "en": {
+        "title": "Open, documented code",
+        "text": "Tests, strict typing and recorded decisions apply to the code AI helps me write, too."
+      }
+    },
+    {
+      "id": "lexi.about",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi",
+        "text": "O Lexi lista 370 mil palavras e mostra significados, fonética e pronúncia de cada uma. Favoritos, histórico e palavras já abertas ficam no aparelho e abrem offline; a conta é opcional e sincroniza os dados. São 425 testes, rodando no CI a cada push."
+      },
+      "en": {
+        "title": "Lexi",
+        "text": "Lexi lists 370k words and shows the meanings, phonetics and pronunciation of each one. Favorites, history and words you have already opened live on the device and open offline; the account is optional and syncs your data. It has 425 tests, running in CI on every push."
+      }
+    },
+    {
+      "id": "lexi.decisions.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Clean Architecture com injeção de dependência",
+        "text": "Cada feature tem domain, data, hooks e components. A tela só conhece as interfaces do domain, e o container do tsyringe escolhe a implementação."
+      },
+      "en": {
+        "title": "Lexi · Clean Architecture with dependency injection",
+        "text": "Each feature has domain, data, hooks and components. The screen only knows the domain interfaces, and the tsyringe container picks the implementation."
+      }
+    },
+    {
+      "id": "lexi.decisions.0.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Clean Architecture com injeção de dependência",
+        "text": "São mais arquivos por feature. Em troca, os testes substituem qualquer serviço por um mock registrado no container."
+      },
+      "en": {
+        "title": "Lexi · Clean Architecture with dependency injection",
+        "text": "It takes more files per feature. In return, tests replace any service with a mock registered in the container."
+      }
+    },
+    {
+      "id": "lexi.decisions.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Local-first com fila de sincronização",
+        "text": "Favoritos e histórico sempre passam pelo SQLite. Cada mudança entra numa fila e vai para o Supabase quando houver conexão."
+      },
+      "en": {
+        "title": "Lexi · Local-first with a sync queue",
+        "text": "Favorites and history always go through SQLite. Every change enters a queue and reaches Supabase when there is a connection."
+      }
+    },
+    {
+      "id": "lexi.decisions.1.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Local-first com fila de sincronização",
+        "text": "Gravar direto no Supabase seria mais simples, mas prenderia o app à conexão. O custo é a mesclagem: favoritos por união e, no histórico, vale a visita mais recente."
+      },
+      "en": {
+        "title": "Lexi · Local-first with a sync queue",
+        "text": "Writing straight to Supabase would be simpler, but it would tie the app to the connection. The cost is merging: favorites by union and, for history, the most recent view wins."
+      }
+    },
+    {
+      "id": "lexi.decisions.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Palavras comuns primeiro",
+        "text": "Em ordem alfabética, a lista abriria com \"a\", \"aa\", \"aaa\". Ela começa pelas palavras mais usadas do inglês, em ordem variada, mas igual entre as sessões."
+      },
+      "en": {
+        "title": "Lexi · Common words first",
+        "text": "In alphabetical order, the list would open with \"a\", \"aa\", \"aaa\". It starts with the most used English words, in a varied order that stays the same between sessions."
+      }
+    },
+    {
+      "id": "lexi.decisions.2.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Palavras comuns primeiro",
+        "text": "A ordem alfabética sairia de graça. Esta exigiu montar grupos de palavras comuns e gravar uma chave de ordenação para cada palavra."
+      },
+      "en": {
+        "title": "Lexi · Common words first",
+        "text": "Alphabetical order would come for free. This one took building groups of common words and storing a sort key for each word."
+      }
+    },
+    {
+      "id": "lexi.decisions.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · \"Não encontrada\" tem prazo de validade",
+        "text": "O 404 da API nem sempre é definitivo. A resposta fica guardada por 7 dias, e a palavra continua na lista, só mais apagada."
+      },
+      "en": {
+        "title": "Lexi · \"Not found\" has an expiry date",
+        "text": "A 404 from the API is not always final. The answer is stored for 7 days, and the word stays on the list, just dimmed."
+      }
+    },
+    {
+      "id": "lexi.decisions.3.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · \"Não encontrada\" tem prazo de validade",
+        "text": "Cheguei a esconder da lista as palavras com 404 e desfiz: até \"every\" voltou como não encontrada, por causa de um cache da API."
+      },
+      "en": {
+        "title": "Lexi · \"Not found\" has an expiry date",
+        "text": "I did hide words with a 404 from the list, then undid it: even \"every\" came back as not found, because of an API cache."
+      }
+    },
+    {
+      "id": "lexi.decisions.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Contraste conferido por teste",
+        "text": "Um teste automático verifica o contraste WCAG AA dos pares de cores nos temas claro e escuro."
+      },
+      "en": {
+        "title": "Lexi · Contrast checked by a test",
+        "text": "An automated test verifies the WCAG AA contrast of the color pairs in the light and dark themes."
+      }
+    },
+    {
+      "id": "lexi.decisions.4.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Contraste conferido por teste",
+        "text": "Uma cor do Figma não passou: o texto secundário deu 4,37:1, abaixo do mínimo de 4,5:1. Ele ficou um pouco mais escuro que no design."
+      },
+      "en": {
+        "title": "Lexi · Contrast checked by a test",
+        "text": "One Figma color failed: the secondary text measured 4.37:1, below the 4.5:1 minimum. It ended up slightly darker than in the design."
+      }
+    },
+    {
+      "id": "lexi.features.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Lista com 370 mil palavras",
+        "text": "Grade com rolagem infinita e barra de rolagem rápida."
+      },
+      "en": {
+        "title": "Lexi · A list of 370k words",
+        "text": "Grid with infinite scroll and a fast scroll bar."
+      }
+    },
+    {
+      "id": "lexi.features.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Detalhe da palavra",
+        "text": "Significados, fonética e exemplos, com anterior e próxima na lista de origem."
+      },
+      "en": {
+        "title": "Lexi · Word details",
+        "text": "Meanings, phonetics and examples, with previous and next in the original list."
+      }
+    },
+    {
+      "id": "lexi.features.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Pronúncia",
+        "text": "Áudio da API, guardado no aparelho. Sem mp3, a voz do celular assume."
+      },
+      "en": {
+        "title": "Lexi · Pronunciation",
+        "text": "Audio from the API, stored on the device. With no mp3, the phone’s voice takes over."
+      }
+    },
+    {
+      "id": "lexi.features.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Favoritos e histórico",
+        "text": "Toque duplo para favoritar e arrasto lateral para trocar de palavra."
+      },
+      "en": {
+        "title": "Lexi · Favorites and history",
+        "text": "Double tap to favorite and swipe sideways to change words."
+      }
+    },
+    {
+      "id": "lexi.features.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Conta opcional",
+        "text": "Dá para usar como visitante. Ao entrar, os dados do aparelho vão para a conta."
+      },
+      "en": {
+        "title": "Lexi · Optional account",
+        "text": "You can use it as a guest. When you sign in, the device data moves to the account."
+      }
+    },
+    {
+      "id": "lexi.features.5",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Tema e idioma",
+        "text": "Claro ou escuro, com a interface em inglês ou português."
+      },
+      "en": {
+        "title": "Lexi · Theme and language",
+        "text": "Light or dark, with the interface in English or Portuguese."
+      }
+    },
+    {
+      "id": "lexi.stack.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · App",
+        "text": "React Native, Expo, Expo Router"
+      },
+      "en": {
+        "title": "Lexi · App",
+        "text": "React Native, Expo, Expo Router"
+      }
+    },
+    {
+      "id": "lexi.stack.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Linguagem",
+        "text": "TypeScript"
+      },
+      "en": {
+        "title": "Lexi · Language",
+        "text": "TypeScript"
+      }
+    },
+    {
+      "id": "lexi.stack.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Dados locais",
+        "text": "SQLite, Drizzle ORM, Zod"
+      },
+      "en": {
+        "title": "Lexi · Local data",
+        "text": "SQLite, Drizzle ORM, Zod"
+      }
+    },
+    {
+      "id": "lexi.stack.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Estado do servidor",
+        "text": "TanStack Query"
+      },
+      "en": {
+        "title": "Lexi · Server state",
+        "text": "TanStack Query"
+      }
+    },
+    {
+      "id": "lexi.stack.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Conta e sincronização",
+        "text": "Supabase, Zustand"
+      },
+      "en": {
+        "title": "Lexi · Account and sync",
+        "text": "Supabase, Zustand"
+      }
+    },
+    {
+      "id": "lexi.stack.5",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Injeção de dependência",
+        "text": "tsyringe"
+      },
+      "en": {
+        "title": "Lexi · Dependency injection",
+        "text": "tsyringe"
+      }
+    },
+    {
+      "id": "lexi.stack.6",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Estilo",
+        "text": "NativeWind"
+      },
+      "en": {
+        "title": "Lexi · Styling",
+        "text": "NativeWind"
+      }
+    },
+    {
+      "id": "lexi.stack.7",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Listas",
+        "text": "FlashList"
+      },
+      "en": {
+        "title": "Lexi · Lists",
+        "text": "FlashList"
+      }
+    },
+    {
+      "id": "lexi.stack.8",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi · Testes",
+        "text": "Jest, React Native Testing Library, GitHub Actions"
+      },
+      "en": {
+        "title": "Lexi · Tests",
+        "text": "Jest, React Native Testing Library, GitHub Actions"
+      }
+    },
+    {
+      "id": "lexi.tagline",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
+      "pt": {
+        "title": "Lexi",
+        "text": "Dicionário de inglês para Android e iOS que continua funcionando sem internet."
+      },
+      "en": {
+        "title": "Lexi",
+        "text": "English dictionary for Android and iOS that keeps working without a connection."
+      }
+    },
+    {
+      "id": "marketplace-app.about",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace",
+        "text": "O Marketplace consome uma API REST com autenticação JWT e refresh token. Mais do que as telas, o objetivo foi exercitar arquitetura: separar apresentação de lógica, dividir o estado do app e o estado do servidor e manter as animações fora da thread de JavaScript."
+      },
+      "en": {
+        "title": "Marketplace",
+        "text": "Marketplace consumes a REST API with JWT authentication and refresh tokens. Beyond the screens, the goal was to practice architecture: separate presentation from logic, split app state from server state and keep animations off the JavaScript thread."
+      }
+    },
+    {
+      "id": "marketplace-app.decisions.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · MVVM com View tipada pelo ViewModel",
+        "text": "Cada tela tem container, View sem lógica e ViewModel. A View é tipada pelo retorno do ViewModel, então qualquer descompasso quebra o build."
+      },
+      "en": {
+        "title": "Marketplace · MVVM with the View typed by the ViewModel",
+        "text": "Each screen has a container, a logic-free View and a ViewModel. The View is typed from the ViewModel’s return value, so any mismatch breaks the build."
+      }
+    },
+    {
+      "id": "marketplace-app.decisions.0.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · MVVM com View tipada pelo ViewModel",
+        "text": "O caminho comum é uma tela só, com JSX, requisição e estado juntos. São mais arquivos por tela; em troca, mudar a origem dos dados não mexe no JSX."
+      },
+      "en": {
+        "title": "Marketplace · MVVM with the View typed by the ViewModel",
+        "text": "The usual path is a single screen file mixing JSX, requests and state. This takes more files per screen; in return, changing the data source never touches the JSX."
+      }
+    },
+    {
+      "id": "marketplace-app.decisions.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Zustand para o app, React Query para o servidor",
+        "text": "Sessão e carrinho ficam no Zustand. Produtos e pedidos ficam no React Query, com cache, paginação e invalidação."
+      },
+      "en": {
+        "title": "Marketplace · Zustand for the app, React Query for the server",
+        "text": "Session and cart live in Zustand. Products and orders live in React Query, with caching, pagination and invalidation."
+      }
+    },
+    {
+      "id": "marketplace-app.decisions.1.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Zustand para o app, React Query para o servidor",
+        "text": "Guardar produtos numa store manual obrigaria a refazer cache, paginação e revalidação. O custo é manter duas bibliotecas e uma fronteira clara entre elas."
+      },
+      "en": {
+        "title": "Marketplace · Zustand for the app, React Query for the server",
+        "text": "Keeping products in a manual store would mean rebuilding caching, pagination and revalidation. The cost is maintaining two libraries and a clear boundary between them."
+      }
+    },
+    {
+      "id": "marketplace-app.decisions.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Rascunho de filtros",
+        "text": "A folha de filtros guarda um rascunho e um estado aplicado. Só o aplicado entra na query key, então arrastar o slider não dispara requisição."
+      },
+      "en": {
+        "title": "Marketplace · Filter drafts",
+        "text": "The filter sheet keeps a draft and an applied state. Only the applied one goes into the query key, so dragging the slider fires no request."
+      }
+    },
+    {
+      "id": "marketplace-app.decisions.2.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Rascunho de filtros",
+        "text": "Dois estados dão mais código que um. Em troca, a lista só muda quando a pessoa confirma os filtros."
+      },
+      "en": {
+        "title": "Marketplace · Filter drafts",
+        "text": "Two states take more code than one. In return, the list only changes when the person confirms the filters."
+      }
+    },
+    {
+      "id": "marketplace-app.decisions.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Refresh de token transparente",
+        "text": "O interceptor do Axios renova o token expirado e repete a requisição original. Se o refresh falhar, a sessão é encerrada."
+      },
+      "en": {
+        "title": "Marketplace · Transparent token refresh",
+        "text": "The Axios interceptor renews the expired token and retries the original request. If the refresh fails, the session ends."
+      }
+    },
+    {
+      "id": "marketplace-app.decisions.3.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Refresh de token transparente",
+        "text": "Se cada requisição renovasse o token por conta própria, várias expirando juntas pediriam renovações repetidas. Por isso, todas esperam a mesma renovação."
+      },
+      "en": {
+        "title": "Marketplace · Transparent token refresh",
+        "text": "If each request renewed the token on its own, several expiring together would trigger repeated renewals. So they all wait for the same one."
+      }
+    },
+    {
+      "id": "marketplace-app.features.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Catálogo",
+        "text": "Scroll infinito, busca com debounce e filtros por categoria e faixa de preço."
+      },
+      "en": {
+        "title": "Marketplace · Catalog",
+        "text": "Infinite scroll, debounced search and filters by category and price range."
+      }
+    },
+    {
+      "id": "marketplace-app.features.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Avaliações",
+        "text": "Nota média, comentários paginados e a sua própria avaliação."
+      },
+      "en": {
+        "title": "Marketplace · Reviews",
+        "text": "Average rating, paginated comments and your own review."
+      }
+    },
+    {
+      "id": "marketplace-app.features.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Carrinho persistido",
+        "text": "Salvo no aparelho e mantido mesmo depois de fechar o app."
+      },
+      "en": {
+        "title": "Marketplace · Persisted cart",
+        "text": "Saved on the device and kept even after closing the app."
+      }
+    },
+    {
+      "id": "marketplace-app.features.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Checkout com cartão 3D",
+        "text": "A prévia do cartão gira quando o campo do CVV recebe foco."
+      },
+      "en": {
+        "title": "Marketplace · 3D card checkout",
+        "text": "The card preview flips when the CVV field gets focus."
+      }
+    },
+    {
+      "id": "marketplace-app.features.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Histórico de pedidos",
+        "text": "Atualiza sozinho depois da compra."
+      },
+      "en": {
+        "title": "Marketplace · Order history",
+        "text": "Refreshes on its own after a purchase."
+      }
+    },
+    {
+      "id": "marketplace-app.features.5",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Conta",
+        "text": "Cadastro, login com validação e foto pela câmera ou galeria."
+      },
+      "en": {
+        "title": "Marketplace · Account",
+        "text": "Sign-up, validated login and a photo from the camera or gallery."
+      }
+    },
+    {
+      "id": "marketplace-app.stack.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · App",
+        "text": "React Native, Expo, Expo Router"
+      },
+      "en": {
+        "title": "Marketplace · App",
+        "text": "React Native, Expo, Expo Router"
+      }
+    },
+    {
+      "id": "marketplace-app.stack.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Linguagem",
+        "text": "TypeScript"
+      },
+      "en": {
+        "title": "Marketplace · Language",
+        "text": "TypeScript"
+      }
+    },
+    {
+      "id": "marketplace-app.stack.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Estado do app",
+        "text": "Zustand"
+      },
+      "en": {
+        "title": "Marketplace · App state",
+        "text": "Zustand"
+      }
+    },
+    {
+      "id": "marketplace-app.stack.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Estado do servidor",
+        "text": "TanStack React Query"
+      },
+      "en": {
+        "title": "Marketplace · Server state",
+        "text": "TanStack React Query"
+      }
+    },
+    {
+      "id": "marketplace-app.stack.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Animação",
+        "text": "Reanimated 4"
+      },
+      "en": {
+        "title": "Marketplace · Animation",
+        "text": "Reanimated 4"
+      }
+    },
+    {
+      "id": "marketplace-app.stack.5",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Estilo",
+        "text": "NativeWind, tailwind-variants"
+      },
+      "en": {
+        "title": "Marketplace · Styling",
+        "text": "NativeWind, tailwind-variants"
+      }
+    },
+    {
+      "id": "marketplace-app.stack.6",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Formulários",
+        "text": "React Hook Form, Yup"
+      },
+      "en": {
+        "title": "Marketplace · Forms",
+        "text": "React Hook Form, Yup"
+      }
+    },
+    {
+      "id": "marketplace-app.stack.7",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · HTTP",
+        "text": "Axios com interceptors"
+      },
+      "en": {
+        "title": "Marketplace · HTTP",
+        "text": "Axios with interceptors"
+      }
+    },
+    {
+      "id": "marketplace-app.stack.8",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace · Testes e CI",
+        "text": "Jest, React Native Testing Library, GitHub Actions"
+      },
+      "en": {
+        "title": "Marketplace · Tests and CI",
+        "text": "Jest, React Native Testing Library, GitHub Actions"
+      }
+    },
+    {
+      "id": "marketplace-app.tagline",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
+      "pt": {
+        "title": "Marketplace",
+        "text": "App de compras que cobre o ciclo completo: catálogo, produto, carrinho, pagamento com cartão e pedidos."
+      },
+      "en": {
+        "title": "Marketplace",
+        "text": "Shopping app covering the full cycle: catalog, product, cart, card payment and orders."
+      }
+    },
+    {
+      "id": "memory-game.about",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game",
+        "text": "Cada partida combina um tema (Linguagens, Frameworks ou Ferramentas de dev) com uma dificuldade que define o tempo: 60 s, 30 s ou 15 s, sempre na mesma grade de 12 cartas. Roda 100% no aparelho, sem backend."
+      },
+      "en": {
+        "title": "Memory Game",
+        "text": "Each match pairs a theme (Languages, Frameworks or Dev tools) with a difficulty that sets the time: 60 s, 30 s or 15 s, always on the same 12-card grid. It runs 100% on the device, with no backend."
+      }
+    },
+    {
+      "id": "memory-game.decisions.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Animações como uma camada própria",
+        "text": "A pasta de animações funciona como uma biblioteca interna: configs, durações derivadas, um store de orquestração e hooks que nunca renderizam JSX."
+      },
+      "en": {
+        "title": "Memory Game · Animations as their own layer",
+        "text": "The animations folder works like an internal library: configs, derived durations, an orchestration store and hooks that never render JSX."
+      }
+    },
+    {
+      "id": "memory-game.decisions.0.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Animações como uma camada própria",
+        "text": "Um hook por animação é fácil de reutilizar, mas os cinco estilos da carta se revezam em vez de somar: no React Native, o último transform vence."
+      },
+      "en": {
+        "title": "Memory Game · Animations as their own layer",
+        "text": "One hook per animation is easy to reuse, but the five card styles take turns instead of adding up: in React Native, the last transform wins."
+      }
+    },
+    {
+      "id": "memory-game.decisions.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Lógica do jogo usa a duração das animações",
+        "text": "A duração da tremida é calculada a partir da config, e o store agenda a carta voltar com esse mesmo valor. Nada de setTimeout com números mágicos."
+      },
+      "en": {
+        "title": "Memory Game · Game logic uses the animation durations",
+        "text": "The shake duration is computed from the config, and the store schedules the card to flip back with that same value. No setTimeout with magic numbers."
+      }
+    },
+    {
+      "id": "memory-game.decisions.1.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Lógica do jogo usa a duração das animações",
+        "text": "O comum seria avisar o JavaScript no fim de cada animação. Com a duração calculada, mudar os ciclos da tremida ajusta o jogo sozinho, e o runOnJS aparece só duas vezes no projeto."
+      },
+      "en": {
+        "title": "Memory Game · Game logic uses the animation durations",
+        "text": "The usual way is to notify JavaScript at the end of each animation. With a computed duration, changing the shake cycles adjusts the game by itself, and runOnJS appears only twice in the project."
+      }
+    },
+    {
+      "id": "memory-game.decisions.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Store enxuto, GameService puro",
+        "text": "Funções puras recebem o estado e devolvem o novo estado e uma ação (virar, acertar, errar). O store só cuida do tempo."
+      },
+      "en": {
+        "title": "Memory Game · Lean store, pure GameService",
+        "text": "Pure functions take the state and return the new state plus an action (flip, match, miss). The store only handles time."
+      }
+    },
+    {
+      "id": "memory-game.decisions.2.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Store enxuto, GameService puro",
+        "text": "O preço é repetir na store a mesma casca para cada ação. O ganho é testar a regra do jogo sem renderizar nada."
+      },
+      "en": {
+        "title": "Memory Game · Lean store, pure GameService",
+        "text": "The price is repeating the same thin wrapper in the store for each action. The gain is testing the game rules without rendering anything."
+      }
+    },
+    {
+      "id": "memory-game.decisions.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Swipe para apagar em duas fases",
+        "text": "O card desliza primeiro e depois a altura colapsa, para a lista não pular."
+      },
+      "en": {
+        "title": "Memory Game · Two-phase swipe to delete",
+        "text": "The card slides out first and then its height collapses, so the list does not jump."
+      }
+    },
+    {
+      "id": "memory-game.decisions.3.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Swipe para apagar em duas fases",
+        "text": "Animar tudo junto seria mais simples, mas a lista subiria com o card ainda visível. A altura é medida, não estimada."
+      },
+      "en": {
+        "title": "Memory Game · Two-phase swipe to delete",
+        "text": "Animating everything at once would be simpler, but the list would move up with the card still visible. The height is measured, not estimated."
+      }
+    },
+    {
+      "id": "memory-game.decisions.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Saída tratada por plataforma",
+        "text": "Voltar no Android e gesto de borda no iOS abrem o mesmo modal de confirmação, que pausa o jogo."
+      },
+      "en": {
+        "title": "Memory Game · Leaving the match, per platform",
+        "text": "Android back and the iOS edge swipe open the same confirmation modal, which pauses the game."
+      }
+    },
+    {
+      "id": "memory-game.decisions.4.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Saída tratada por plataforma",
+        "text": "No iOS, a tela saía e era puxada de volta. Desliguei o gesto nativo durante a partida e pus no lugar uma faixa de 24 px na borda, que abre o modal."
+      },
+      "en": {
+        "title": "Memory Game · Leaving the match, per platform",
+        "text": "On iOS, the screen would leave and get pulled back. I turned the native gesture off during the match and added a 24 px strip on the edge that opens the modal."
+      }
+    },
+    {
+      "id": "memory-game.features.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Contagem e prévia",
+        "text": "Contagem regressiva e dois segundos para ver as cartas antes de começar."
+      },
+      "en": {
+        "title": "Memory Game · Countdown and preview",
+        "text": "A countdown and two seconds to see the cards before you start."
+      }
+    },
+    {
+      "id": "memory-game.features.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Cartas em 3D",
+        "text": "A carta gira a partir do estado do jogo, então jogadas inválidas nem começam a girar."
+      },
+      "en": {
+        "title": "Memory Game · 3D cards",
+        "text": "Cards flip from the game state, so invalid moves never start flipping."
+      }
+    },
+    {
+      "id": "memory-game.features.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Tremida no erro",
+        "text": "Sincronizada com a duração real da animação."
+      },
+      "en": {
+        "title": "Memory Game · Shake on a miss",
+        "text": "Synced with the real duration of the animation."
+      }
+    },
+    {
+      "id": "memory-game.features.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Timer vivo",
+        "text": "Muda de cor aos 30 s e pulsa nos últimos 10 s."
+      },
+      "en": {
+        "title": "Memory Game · Living timer",
+        "text": "Changes color at 30 s and pulses in the last 10 s."
+      }
+    },
+    {
+      "id": "memory-game.features.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Fim de jogo",
+        "text": "Cartas caem quando o tempo acaba e confete na vitória."
+      },
+      "en": {
+        "title": "Memory Game · Game over",
+        "text": "Cards fall when time runs out, and confetti when you win."
+      }
+    },
+    {
+      "id": "memory-game.features.5",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Histórico",
+        "text": "Pódio, média de tempo e swipe para apagar em duas fases."
+      },
+      "en": {
+        "title": "Memory Game · History",
+        "text": "Podium, average time and two-phase swipe to delete."
+      }
+    },
+    {
+      "id": "memory-game.highlight",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Todas as animações rodam na UI thread com Reanimated 4",
+        "text": "Uma camada própria de animações, com 11 hooks e springs tratadas como tokens de design, igual cores."
+      },
+      "en": {
+        "title": "Memory Game · Every animation runs on the UI thread with Reanimated 4",
+        "text": "A dedicated animation layer with 11 hooks and springs treated as design tokens, just like colors."
+      }
+    },
+    {
+      "id": "memory-game.stack.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · App",
+        "text": "React Native, Expo, Expo Router"
+      },
+      "en": {
+        "title": "Memory Game · App",
+        "text": "React Native, Expo, Expo Router"
+      }
+    },
+    {
+      "id": "memory-game.stack.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Linguagem",
+        "text": "TypeScript"
+      },
+      "en": {
+        "title": "Memory Game · Language",
+        "text": "TypeScript"
+      }
+    },
+    {
+      "id": "memory-game.stack.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Animação",
+        "text": "Reanimated 4, Worklets"
+      },
+      "en": {
+        "title": "Memory Game · Animation",
+        "text": "Reanimated 4, Worklets"
+      }
+    },
+    {
+      "id": "memory-game.stack.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Gestos",
+        "text": "Gesture Handler"
+      },
+      "en": {
+        "title": "Memory Game · Gestures",
+        "text": "Gesture Handler"
+      }
+    },
+    {
+      "id": "memory-game.stack.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Estado",
+        "text": "Zustand"
+      },
+      "en": {
+        "title": "Memory Game · State",
+        "text": "Zustand"
+      }
+    },
+    {
+      "id": "memory-game.stack.5",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Persistência",
+        "text": "AsyncStorage"
+      },
+      "en": {
+        "title": "Memory Game · Persistence",
+        "text": "AsyncStorage"
+      }
+    },
+    {
+      "id": "memory-game.tagline",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game",
+        "text": "Jogo da memória em que cada partida combina um tema com uma dificuldade que define o tempo."
+      },
+      "en": {
+        "title": "Memory Game",
+        "text": "Memory game where each match pairs a theme with a difficulty that sets the clock."
+      }
+    },
+    {
+      "id": "pinny.about",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny",
+        "text": "O Pinny organiza a vida pessoal em quadros, com cartões em estilo post-it. Não tem conta, servidor nem analytics: os dados ficam no celular. O foco foi levar o React Native ao limite, do arraste na UI thread a módulos próprios em Swift. São mais de 800 testes, rodando no CI a cada PR."
+      },
+      "en": {
+        "title": "Pinny",
+        "text": "Pinny organizes personal life in boards, with cards styled as sticky notes. There is no account, server or analytics: the data stays on the phone. The focus was pushing React Native to its limits, from dragging on the UI thread to custom Swift modules. It has over 800 tests, running in CI on every PR."
+      }
+    },
+    {
+      "id": "pinny.decisions.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · O arraste inteiro na UI thread",
+        "text": "Uma cópia do cartão segue o dedo por cima da tela. A coluna, a vaga e a rolagem nas bordas são calculadas na UI thread, e o React só recebe o resultado final."
+      },
+      "en": {
+        "title": "Pinny · The whole drag on the UI thread",
+        "text": "A copy of the card follows the finger above the screen. The column, the slot and the edge scrolling are computed on the UI thread, and React only receives the final result."
+      }
+    },
+    {
+      "id": "pinny.decisions.0.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · O arraste inteiro na UI thread",
+        "text": "Na primeira versão, a cópia voava até o destino e ficava presa se o quadro rolasse no caminho. Agora, ao soltar, o cartão verdadeiro assume do mesmo ponto."
+      },
+      "en": {
+        "title": "Pinny · The whole drag on the UI thread",
+        "text": "In the first version, the copy flew to its destination and got stuck if the board scrolled on the way. Now, on release, the real card takes over from the same point."
+      }
+    },
+    {
+      "id": "pinny.decisions.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Seleção sem redesenhar 400 cartões",
+        "text": "Num quadro de teste com 400 cartões, entrar no modo de seleção travava. Os marcados foram para a UI thread, e cada cartão muda de aparência sem passar pelo React."
+      },
+      "en": {
+        "title": "Pinny · Selection without redrawing 400 cards",
+        "text": "On a test board with 400 cards, entering selection mode froze the app. The selected cards moved to the UI thread, and each card changes its look without going through React."
+      }
+    },
+    {
+      "id": "pinny.decisions.1.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Seleção sem redesenhar 400 cartões",
+        "text": "Isso depende do React Compiler, que deixa de otimizar um arquivo sem avisar. O projeto tem um script que aponta onde isso acontece."
+      },
+      "en": {
+        "title": "Pinny · Selection without redrawing 400 cards",
+        "text": "This relies on the React Compiler, which stops optimizing a file without warning. The project has a script that points out where that happens."
+      }
+    },
+    {
+      "id": "pinny.decisions.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · IA no aparelho, com plano B",
+        "text": "Um módulo em Swift usa o modelo da Apple, e a resposta é validada com Zod. Sem Apple Intelligence, com erro ou demora, um interpretador por regras monta o cartão."
+      },
+      "en": {
+        "title": "Pinny · On-device AI, with a plan B",
+        "text": "A Swift module uses Apple’s model, and the answer is validated with Zod. Without Apple Intelligence, or on an error or delay, a rule-based interpreter builds the card."
+      }
+    },
+    {
+      "id": "pinny.decisions.2.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · IA no aparelho, com plano B",
+        "text": "O modelo é pequeno: errava contas de data e transformou \"picolé\" em \"Comprar picolé\". Por isso ele recebe um calendário pronto, e o título só aceita palavras que foram ditas."
+      },
+      "en": {
+        "title": "Pinny · On-device AI, with a plan B",
+        "text": "The model is small: it got date math wrong and turned \"popsicle\" into \"Buy popsicle\". So it receives a ready-made calendar, and the title only accepts words that were spoken."
+      }
+    },
+    {
+      "id": "pinny.decisions.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Mover grava um item só",
+        "text": "A ordem usa posição decimal: o item movido fica com o ponto médio entre os vizinhos. Os tipos e as validações saem das próprias tabelas do banco."
+      },
+      "en": {
+        "title": "Pinny · Moving writes a single item",
+        "text": "Order uses decimal positions: the moved item gets the midpoint between its neighbors. Types and validations come from the database tables themselves."
+      }
+    },
+    {
+      "id": "pinny.decisions.3.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Mover grava um item só",
+        "text": "Numerar 1, 2, 3 seria mais simples, mas cada movimento regravaria a lista. O custo é renumerar quando o vão entre dois vizinhos fica pequeno demais, o que é raro."
+      },
+      "en": {
+        "title": "Pinny · Moving writes a single item",
+        "text": "Numbering 1, 2, 3 would be simpler, but every move would rewrite the list. The cost is renumbering when the gap between two neighbors gets too small, which is rare."
+      }
+    },
+    {
+      "id": "pinny.decisions.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Live Activity em Swift, sem biblioteca",
+        "text": "A extensão é escrita em SwiftUI, e um config plugin a recria no Xcode a cada prebuild. O contador anda sozinho, sem acordar o app."
+      },
+      "en": {
+        "title": "Pinny · Live Activity in Swift, with no library",
+        "text": "The extension is written in SwiftUI, and a config plugin recreates it in Xcode on every prebuild. The countdown runs on its own, without waking the app."
+      }
+    },
+    {
+      "id": "pinny.decisions.4.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Live Activity em Swift, sem biblioteca",
+        "text": "Sem servidor, ela só começa com o app aberto e fica ativa por até 8 horas. Em troca, o app continua sem backend."
+      },
+      "en": {
+        "title": "Pinny · Live Activity in Swift, with no library",
+        "text": "With no server, it only starts while the app is open and stays active for up to 8 hours. In return, the app still needs no backend."
+      }
+    },
+    {
+      "id": "pinny.features.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Arraste fluido",
+        "text": "Cartões mudam de lugar e de coluna, um a um ou em lote. As colunas também se movem."
+      },
+      "en": {
+        "title": "Pinny · Smooth dragging",
+        "text": "Cards change position and column, one by one or in batches. Columns move too."
+      }
+    },
+    {
+      "id": "pinny.features.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Cartão por voz",
+        "text": "Você fala, e a IA do iPhone preenche título, prazo e coluna. Nada é salvo sem a sua confirmação."
+      },
+      "en": {
+        "title": "Pinny · Cards by voice",
+        "text": "You speak, and the iPhone’s AI fills in the title, due date and column. Nothing is saved until you confirm."
+      }
+    },
+    {
+      "id": "pinny.features.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Prazo na tela bloqueada",
+        "text": "Uma Live Activity mostra quanto falta para o prazo mais próximo e abre o cartão no toque."
+      },
+      "en": {
+        "title": "Pinny · Due dates on the lock screen",
+        "text": "A Live Activity shows the time left until the nearest due date and opens the card on tap."
+      }
+    },
+    {
+      "id": "pinny.features.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Agenda e lembretes",
+        "text": "Visão de mês e semana, com sincronização opcional com o calendário."
+      },
+      "en": {
+        "title": "Pinny · Calendar and reminders",
+        "text": "Month and week views, with optional sync to the iPhone calendar."
+      }
+    },
+    {
+      "id": "pinny.features.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Chacoalhar para desfazer",
+        "text": "Histórico das últimas 20 ações, com desfazer e refazer."
+      },
+      "en": {
+        "title": "Pinny · Shake to undo",
+        "text": "A history of the last 20 actions, with undo and redo."
+      }
+    },
+    {
+      "id": "pinny.features.5",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Automações e modelos",
+        "text": "Regras por coluna, como marcar o checklist ao concluir, e quadros prontos."
+      },
+      "en": {
+        "title": "Pinny · Automations and templates",
+        "text": "Rules per column, such as checking the checklist when a card is done, and ready-made boards."
+      }
+    },
+    {
+      "id": "pinny.stack.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · App",
+        "text": "React Native, Expo (dev client), Expo Router"
+      },
+      "en": {
+        "title": "Pinny · App",
+        "text": "React Native, Expo (dev client), Expo Router"
+      }
+    },
+    {
+      "id": "pinny.stack.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Linguagem",
+        "text": "TypeScript, Swift"
+      },
+      "en": {
+        "title": "Pinny · Language",
+        "text": "TypeScript, Swift"
+      }
+    },
+    {
+      "id": "pinny.stack.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Animação e gestos",
+        "text": "Reanimated 4, Gesture Handler"
+      },
+      "en": {
+        "title": "Pinny · Animation and gestures",
+        "text": "Reanimated 4, Gesture Handler"
+      }
+    },
+    {
+      "id": "pinny.stack.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Dados locais",
+        "text": "SQLite, Drizzle ORM, Zod"
+      },
+      "en": {
+        "title": "Pinny · Local data",
+        "text": "SQLite, Drizzle ORM, Zod"
+      }
+    },
+    {
+      "id": "pinny.stack.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · IA e voz",
+        "text": "Foundation Models, expo-speech-recognition"
+      },
+      "en": {
+        "title": "Pinny · AI and voice",
+        "text": "Foundation Models, expo-speech-recognition"
+      }
+    },
+    {
+      "id": "pinny.stack.5",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Tela bloqueada",
+        "text": "WidgetKit, ActivityKit, SwiftUI"
+      },
+      "en": {
+        "title": "Pinny · Lock screen",
+        "text": "WidgetKit, ActivityKit, SwiftUI"
+      }
+    },
+    {
+      "id": "pinny.stack.6",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Estilo",
+        "text": "NativeWind"
+      },
+      "en": {
+        "title": "Pinny · Styling",
+        "text": "NativeWind"
+      }
+    },
+    {
+      "id": "pinny.stack.7",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny · Testes",
+        "text": "Jest, React Native Testing Library, Maestro, GitHub Actions"
+      },
+      "en": {
+        "title": "Pinny · Tests",
+        "text": "Jest, React Native Testing Library, Maestro, GitHub Actions"
+      }
+    },
+    {
+      "id": "pinny.tagline",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
+      "pt": {
+        "title": "Pinny",
+        "text": "Quadro kanban para iPhone com arraste fluido, dados no aparelho e cartões criados por voz."
+      },
+      "en": {
+        "title": "Pinny",
+        "text": "Kanban board for iPhone with smooth dragging, on-device data and cards created by voice."
+      }
+    },
+    {
+      "id": "resume.en.education.0",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Education",
+        "text": "Associate Degree in Systems Analysis and Development — FATEC Rubens Lara (2023)"
+      }
+    },
+    {
+      "id": "resume.en.education.1",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Education",
+        "text": "Technical Degree in Electronics — ETEC Aristóteles Ferreira (2019)"
+      }
+    },
+    {
+      "id": "resume.en.languages-certifications-courses.0",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Languages, certifications & courses",
+        "text": "Languages: Portuguese — Native; English — Advanced (C1)"
+      }
+    },
+    {
+      "id": "resume.en.languages-certifications-courses.1",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Languages, certifications & courses",
+        "text": "Relevant courses: MVVM Architecture, Animations, Notifications and Deep Linking in React Native — Rocketseat"
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.0",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Software Engineer, Independent Projects (open source) (Jun 2026 – Present, Remote)",
+        "text": "Built my development workflow around agents in Claude Code: versioned core rules shared across all projects, agents, commands and continuous learning, with strict typing, tests and documented decisions."
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.1",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Software Engineer, Independent Projects (open source) (Jun 2026 – Present, Remote)",
+        "text": "Created my own installer for ECC (Everything Claude Code) with React Native and web profiles, cutting context from ~20.5k to ~11.9k tokens per message."
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.10",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Full-Stack Developer (Intern), SEDUC – São Paulo State Department of Education (Jul 2022 – Jun 2023, São Paulo, Brazil)",
+        "text": "Developed internal web systems for public school management with PHP, SQL Server and REST APIs, from requirements to deployment."
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.2",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Software Engineer, Independent Projects (open source) (Jun 2026 – Present, Remote)",
+        "text": "Shipped Lexi, an offline-first English dictionary with 370k words: feature-based Clean Architecture, SQLite and Drizzle, Supabase sync and 425 tests (87.7% coverage) running in CI."
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.3",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Software Engineer, Independent Projects (open source) (Jun 2026 – Present, Remote)",
+        "text": "Developed Marketplace, a mobile e-commerce app with catalog, cart, checkout and orders: MVVM, Zustand, React Query and JWT with transparent token refresh."
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.4",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Software Engineer, Independent Projects (open source) (Jun 2026 – Present, Remote)",
+        "text": "Created Memory Game, a memory card game with a dedicated animation layer on Reanimated 4 (11 hooks, springs as design tokens)."
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.5",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Mobile Developer, Vendd (B2B sales management SaaS) (May 2025 – Jun 2026, Remote)",
+        "text": "Built the first version of the sales-funnel Kanban board, the company's core product, as part of the hiring process, then owned its evolution, maintenance and scaling on iOS and Android."
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.6",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Mobile Developer, Vendd (B2B sales management SaaS) (May 2025 – Jun 2026, Remote)",
+        "text": "Optimized the board with Reanimated and Gesture Handler: from under 20 to 60 FPS, reordering after moving a card from 5 s to instant, and no more cards snapping back to their original position."
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.7",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Mobile Developer, Vendd (B2B sales management SaaS) (May 2025 – Jun 2026, Remote)",
+        "text": "Defined REST API contracts with the back end, implemented OAuth and Keychain authentication, and delivered native iOS and Android implementations."
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.8",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Mobile Developer, Vendd (B2B sales management SaaS) (May 2025 – Jun 2026, Remote)",
+        "text": "Managed state with Redux Toolkit and React Query, built Design System components and took part in code reviews and technical decisions."
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.9",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Mobile Developer, Freelance (Sep 2024 – Jun 2025)",
+        "text": "Built React Native and JavaScript mobile apps, from planning and business rules to Figma prototyping and implementation, including Voluntary.app and ExpressReading."
+      }
+    },
+    {
+      "id": "resume.en.professional-summary.0",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional summary",
+        "text": "Software engineer focused on AI, with a strong mobile background in React Native and TypeScript. I built the core product of a B2B SaaS, where I took a Kanban board from under 20 to 60 FPS. Today AI agents sit at the center of my development workflow with Claude Code, and I'm studying LLMs, agents and how to take AI to production. MVVM and Clean Architecture, automated testing, fluent English (C1)."
+      }
+    },
+    {
+      "id": "resume.en.skills-competencies.0",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Skills & competencies",
+        "text": "Hard Skills: TypeScript, JavaScript, Node.js, SQL, PHP, Claude Code, AI agents, context engineering, LLMs (learning), React Native, Expo, Expo Router, Reanimated, Gesture Handler, FlashList, push notifications (OneSignal), deep linking, Supabase, SQLite and Drizzle, Zustand, Redux Toolkit, React Query, Zod, Jest and Testing Library, GitHub Actions, MVVM and Clean Architecture, accessibility (WCAG AA)"
+      }
+    },
+    {
+      "id": "resume.en.skills-competencies.1",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Skills & competencies",
+        "text": "Soft Skills: Clear communication with product teams and clients, end-to-end ownership, fast learning across stacks, solving problems in production"
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.0",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (open source) (jun/2026 – Atual, Remoto)",
+        "text": "Montei meu fluxo de desenvolvimento com agentes no Claude Code: regras centrais versionadas para todos os projetos, agentes, comandos e aprendizado contínuo, com tipagem estrita, testes e decisões documentadas."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.1",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (open source) (jun/2026 – Atual, Remoto)",
+        "text": "Criei um instalador próprio do ECC (Everything Claude Code) com perfis para React Native e web, que reduz o contexto de ~20,5 mil para ~11,9 mil tokens por mensagem."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.10",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Desenvolvedor Full-Stack (Estagiário), SEDUC – Secretaria da Educação de SP (jul/2022 – jun/2023, São Paulo - SP)",
+        "text": "Desenvolvi sistemas web internos para gestão de escolas públicas com PHP, SQL Server e APIs REST, do levantamento de requisitos ao deploy."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.2",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (open source) (jun/2026 – Atual, Remoto)",
+        "text": "Entreguei o Lexi, dicionário de inglês offline-first com 370 mil palavras: Clean Architecture por feature, SQLite e Drizzle, sincronização com Supabase e 425 testes (87,7% de cobertura) no CI."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.3",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (open source) (jun/2026 – Atual, Remoto)",
+        "text": "Desenvolvi o Marketplace, e-commerce mobile com catálogo, carrinho, checkout e pedidos: MVVM, Zustand, React Query e JWT com refresh token transparente."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.4",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (open source) (jun/2026 – Atual, Remoto)",
+        "text": "Criei o Memory Game, jogo da memória com camada própria de animações em Reanimated 4 (11 hooks e springs como tokens de design)."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.5",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Desenvolvedor Mobile, Vendd (SaaS B2B de gestão de vendas) (mai/2025 – jun/2026, Remoto)",
+        "text": "Construí a primeira versão do board kanban de funil de vendas, o produto principal da empresa, ainda no processo seletivo, e segui responsável pela evolução, manutenção e escala em iOS e Android."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.6",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Desenvolvedor Mobile, Vendd (SaaS B2B de gestão de vendas) (mai/2025 – jun/2026, Remoto)",
+        "text": "Otimizei o board com Reanimated e Gesture Handler: de menos de 20 para 60 FPS, reorganização após mover um card de 5 s para imediata e fim dos bugs de cards voltando à posição inicial."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.7",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Desenvolvedor Mobile, Vendd (SaaS B2B de gestão de vendas) (mai/2025 – jun/2026, Remoto)",
+        "text": "Defini contratos de API REST com o back-end, implementei autenticação com OAuth e Keychain e desenvolvi implementações nativas em iOS e Android."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.8",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Desenvolvedor Mobile, Vendd (SaaS B2B de gestão de vendas) (mai/2025 – jun/2026, Remoto)",
+        "text": "Gerenciei estado com Redux Toolkit e React Query, criei componentes do Design System e participei de code reviews e decisões técnicas."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.9",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Desenvolvedor Mobile, Freelancer (set/2024 – jun/2025)",
+        "text": "Desenvolvi apps em React Native e JavaScript, do planejamento e das regras de negócio à prototipação no Figma e à implementação, incluindo o Voluntary.app e o ExpressReading."
+      }
+    },
+    {
+      "id": "resume.pt.formacao-academica.0",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Formação acadêmica",
+        "text": "Tecnólogo em Análise e Desenvolvimento de Sistemas — FATEC Rubens Lara (2023)"
+      }
+    },
+    {
+      "id": "resume.pt.formacao-academica.1",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Formação acadêmica",
+        "text": "Técnico em Eletrônica — ETEC Aristóteles Ferreira (2019)"
+      }
+    },
+    {
+      "id": "resume.pt.habilidades-competencias.0",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Habilidades & competências",
+        "text": "Hard Skills: TypeScript, JavaScript, Node.js, SQL, PHP, Claude Code, agentes de IA, engenharia de contexto, LLMs (em estudo), React Native, Expo, Expo Router, Reanimated, Gesture Handler, FlashList, push (OneSignal), deep linking, Supabase, SQLite e Drizzle, Zustand, Redux Toolkit, React Query, Zod, Jest e Testing Library, GitHub Actions, MVVM e Clean Architecture, acessibilidade (WCAG AA)"
+      }
+    },
+    {
+      "id": "resume.pt.habilidades-competencias.1",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Habilidades & competências",
+        "text": "Soft Skills: Comunicação clara com produto e clientes, ownership de ponta a ponta, aprendizado rápido de novas stacks, resolução de problemas em produção"
+      }
+    },
+    {
+      "id": "resume.pt.idiomas-certificacoes-cursos.0",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Idiomas, certificações & cursos",
+        "text": "Idiomas: Português — Nativo; Inglês — Avançado (C1)"
+      }
+    },
+    {
+      "id": "resume.pt.idiomas-certificacoes-cursos.1",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Idiomas, certificações & cursos",
+        "text": "Cursos relevantes: Arquitetura MVVM, Animações, Notificações e Deep Linking em React Native — Rocketseat"
+      }
+    },
+    {
+      "id": "resume.pt.resumo-profissional.0",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Resumo profissional",
+        "text": "Engenheiro de software com foco em IA e base forte em mobile com React Native e TypeScript. Construí o produto principal de um SaaS B2B, onde levei um board kanban de menos de 20 para 60 FPS. Hoje coloco agentes de IA no centro do meu fluxo de desenvolvimento com o Claude Code e estudo LLMs, agentes e como levar IA para produção. Arquitetura MVVM e Clean Architecture, testes automatizados e inglês avançado (C1)."
+      }
+    },
+    {
+      "id": "superorion.agents.documenter",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Documentador",
+        "text": "Registra as decisões e o que mudou."
+      },
+      "en": {
+        "title": "SuperOrion · Documenter",
+        "text": "Records the decisions and what changed."
+      }
+    },
+    {
+      "id": "superorion.agents.main",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Principal",
+        "text": "Escreve o código e chama os outros agentes."
+      },
+      "en": {
+        "title": "SuperOrion · Main",
+        "text": "Writes the code and calls the other agents."
+      }
+    },
+    {
+      "id": "superorion.agents.researcher",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Pesquisador",
+        "text": "Confere a documentação atual antes de o código usar uma biblioteca."
+      },
+      "en": {
+        "title": "SuperOrion · Researcher",
+        "text": "Checks the current documentation before the code uses a library."
+      }
+    },
+    {
+      "id": "superorion.agents.reviewer",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Revisor",
+        "text": "Lê a mudança pronta e aponta problemas para o principal corrigir."
+      },
+      "en": {
+        "title": "SuperOrion · Reviewer",
+        "text": "Reads the finished change and points out problems for the main agent to fix."
+      }
+    },
+    {
+      "id": "superorion.agents.tester",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Testador",
+        "text": "Escreve e roda os testes da lógica nova."
+      },
+      "en": {
+        "title": "SuperOrion · Tester",
+        "text": "Writes and runs tests for the new logic."
+      }
+    },
+    {
+      "id": "superorion.answers.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Custo",
+        "text": "Cada etapa começa uma conversa nova, só com o contexto que vai usar."
+      },
+      "en": {
+        "title": "SuperOrion · Cost",
+        "text": "Each step starts a new conversation, with only the context it will use."
+      }
+    },
+    {
+      "id": "superorion.answers.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Controle",
+        "text": "Os comandos de commit e merge ficam bloqueados para o agente. Quem libera sou eu."
+      },
+      "en": {
+        "title": "SuperOrion · Control",
+        "text": "Commit and merge commands are blocked for the agent. I am the one who clears them."
+      }
+    },
+    {
+      "id": "superorion.answers.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Memória",
+        "text": "Cada etapa pode virar notas curtas, que a próxima consulta antes de começar."
+      },
+      "en": {
+        "title": "SuperOrion · Memory",
+        "text": "Each step can become short notes, which the next one checks before starting."
+      }
+    },
+    {
+      "id": "superorion.decisions.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Aprovação humana antes de commit, PR e merge",
+        "text": "O bloqueio está nas permissões do agente, não só na instrução. Ele pode editar e testar, mas os comandos de commit, push e merge ficam bloqueados para ele."
+      },
+      "en": {
+        "title": "SuperOrion · Human approval before commit, PR and merge",
+        "text": "The block lives in the agent’s permissions, not just in its instructions. It can edit and test, but the commit, push and merge commands are blocked for it."
+      }
+    },
+    {
+      "id": "superorion.decisions.0.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Aprovação humana antes de commit, PR e merge",
+        "text": "Abri mão de deixar o projeto rodando sozinho. Se eu não estou por perto, a etapa espera."
+      },
+      "en": {
+        "title": "SuperOrion · Human approval before commit, PR and merge",
+        "text": "I gave up leaving a project running on its own. If I am not around, the step waits."
+      }
+    },
+    {
+      "id": "superorion.decisions.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Um modelo para cada parte do trabalho",
+        "text": "Um modelo que roda no meu computador escreve o briefing, e um gratuito rascunha os aprendizados. O Claude fica com o plano e o código. A versão mais cara só entra quando a etapa falha e eu autorizo."
+      },
+      "en": {
+        "title": "SuperOrion · One model for each part of the work",
+        "text": "A model running on my computer writes the brief, and a free one drafts the learnings. Claude handles the plan and the code. The most expensive version only steps in when a step fails and I authorize it."
+      }
+    },
+    {
+      "id": "superorion.decisions.1.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Um modelo para cada parte do trabalho",
+        "text": "Os modelos gratuitos erram mais. Na rodada que ficou registrada, o Claude reescreveu os 13 rascunhos que recebeu para conferir. Por isso nada deles entra sem conferência."
+      },
+      "en": {
+        "title": "SuperOrion · One model for each part of the work",
+        "text": "Free models make more mistakes. In the run I have on record, Claude rewrote all 13 drafts it was given to check. That is why nothing from them goes in unchecked."
+      }
+    },
+    {
+      "id": "superorion.decisions.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Aprendizados em notas, buscados na hora da tarefa",
+        "text": "Cada etapa pode gerar notas curtas do que deu certo, do que deu errado e do que decidi. Antes da próxima, uma busca local traz até três que tenham relação com ela."
+      },
+      "en": {
+        "title": "SuperOrion · Learnings in notes, searched when the task needs them",
+        "text": "Each step can produce short notes on what worked, what went wrong and what I decided. Before the next one, a local search brings up to three that relate to it."
+      }
+    },
+    {
+      "id": "superorion.decisions.2.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Aprendizados em notas, buscados na hora da tarefa",
+        "text": "Exigi uma relevância mínima. Num teste com 12 etapas, os trechos inúteis caíram de 12 para 3, mas os úteis também caíram, de 14 para 11."
+      },
+      "en": {
+        "title": "SuperOrion · Learnings in notes, searched when the task needs them",
+        "text": "I set a minimum relevance. In a test with 12 steps, useless excerpts dropped from 12 to 3, but useful ones dropped too, from 14 to 11."
+      }
+    },
+    {
+      "id": "superorion.decisions.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Cada etapa carrega só o contexto que usa",
+        "text": "Um catálogo de regras simples escolhe as ferramentas, os agentes e as referências da etapa, sem gastar uma chamada de IA. Entre duas etapas seguidas do Pinny, o contexto inicial caiu de 55 mil para 40 mil tokens."
+      },
+      "en": {
+        "title": "SuperOrion · Each step loads only the context it uses",
+        "text": "A catalog of simple rules picks the tools, agents and references for the step, without spending an AI call. Between two consecutive Pinny steps, the initial context dropped from 55,000 to 40,000 tokens."
+      }
+    },
+    {
+      "id": "superorion.decisions.3.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Cada etapa carrega só o contexto que usa",
+        "text": "A escolha é por palavras-chave, então uma referência útil pode ficar de fora. Preferi algo previsível e fácil de corrigir."
+      },
+      "en": {
+        "title": "SuperOrion · Each step loads only the context it uses",
+        "text": "The choice is keyword-based, so a useful reference can be left out. I preferred something predictable and easy to fix."
+      }
+    },
+    {
+      "id": "superorion.facts.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · 0 commits",
+        "text": "sem a minha aprovação: os comandos ficam bloqueados para o agente"
+      },
+      "en": {
+        "title": "SuperOrion · 0 commits",
+        "text": "without my approval: the commands are blocked for the agent"
+      }
+    },
+    {
+      "id": "superorion.facts.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · 104 milhões",
+        "text": "de tokens coordenados em 12 execuções de projetos reais"
+      },
+      "en": {
+        "title": "SuperOrion · 104 million",
+        "text": "tokens coordinated across 12 runs on real projects"
+      }
+    },
+    {
+      "id": "superorion.facts.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · 27% menos",
+        "text": "contexto no início da etapa, de 55 mil para 40 mil tokens"
+      },
+      "en": {
+        "title": "SuperOrion · 27% less",
+        "text": "context at the start of a step, from 55,000 to 40,000 tokens"
+      }
+    },
+    {
+      "id": "superorion.flow",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Como funciona",
+        "text": "Eu descrevo a ideia, e ele devolve um briefing e um plano em etapas. Em cada etapa, os agentes pesquisam, escrevem o código, testam e revisam. O commit fica bloqueado para o agente que programa: quem libera cada passo sou eu."
+      },
+      "en": {
+        "title": "SuperOrion · How it works",
+        "text": "I describe the idea, and it returns a brief and a plan split into steps. In each step, the agents research, write the code, test and review. Commits are blocked for the coding agent: I am the one who clears each move."
+      }
+    },
+    {
+      "id": "superorion.models",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion",
+        "text": "Por baixo, ele usa modelos prontos: Claude, Gemini e Qwen. O que eu construí foi a coordenação entre eles."
+      },
+      "en": {
+        "title": "SuperOrion",
+        "text": "Under the hood it uses existing models: Claude, Gemini and Qwen. What I built is the coordination between them."
+      }
+    },
+    {
+      "id": "superorion.proven.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Já usei de verdade",
+        "text": "Criar um projeto do zero"
+      },
+      "en": {
+        "title": "SuperOrion · Already used for real",
+        "text": "Creating a project from scratch"
+      }
+    },
+    {
+      "id": "superorion.proven.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Já usei de verdade",
+        "text": "Executar etapas, da pesquisa ao PR"
+      },
+      "en": {
+        "title": "SuperOrion · Already used for real",
+        "text": "Running steps, from research to PR"
+      }
+    },
+    {
+      "id": "superorion.proven.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Já usei de verdade",
+        "text": "Subir para o modelo mais caro quando a etapa falha"
+      },
+      "en": {
+        "title": "SuperOrion · Already used for real",
+        "text": "Moving up to the pricier model when a step fails"
+      }
+    },
+    {
+      "id": "superorion.proven.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Já usei de verdade",
+        "text": "Guardar aprendizados e buscar na tarefa seguinte"
+      },
+      "en": {
+        "title": "SuperOrion · Already used for real",
+        "text": "Saving learnings and finding them in the next task"
+      }
+    },
+    {
+      "id": "superorion.proven.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Já usei de verdade",
+        "text": "Acompanhar os custos num painel"
+      },
+      "en": {
+        "title": "SuperOrion · Already used for real",
+        "text": "Tracking costs on a dashboard"
+      }
+    },
+    {
+      "id": "superorion.results.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Patinha",
+        "text": "App de agendamento para pet shop. Nasceu no SuperOrion, passou por ele em todas as etapas e tem 11 das 12 concluídas. Chegou a 908 testes automáticos."
+      },
+      "en": {
+        "title": "SuperOrion · Patinha",
+        "text": "Booking app for pet shops. It was born in SuperOrion, went through it in every step and has 11 of 12 completed. It reached 908 automated tests."
+      }
+    },
+    {
+      "id": "superorion.results.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Pinny",
+        "text": "Meu kanban para iPhone. O app já existia, e usei o SuperOrion nas etapas 12 (configurações e privacidade), 13 (Live Activity) e 14 (polimento e testes)."
+      },
+      "en": {
+        "title": "SuperOrion · Pinny",
+        "text": "My kanban app for iPhone. The app already existed, and I used SuperOrion in steps 12 (settings and privacy), 13 (Live Activity) and 14 (polish and tests)."
+      }
+    },
+    {
+      "id": "superorion.results.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · SuperOrion",
+        "text": "O orquestrador também é testado: são 167 testes automáticos no próprio código."
+      },
+      "en": {
+        "title": "SuperOrion · SuperOrion",
+        "text": "The orchestrator is tested too: 167 automated tests in its own code."
+      }
+    },
+    {
+      "id": "superorion.tagline",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion",
+        "text": "O SuperOrion é um orquestrador de agentes de IA que leva um projeto de software da ideia ao código revisado, uma etapa por vez. Ele escolhe qual modelo faz cada parte, roda os testes e só publica com a minha aprovação."
+      },
+      "en": {
+        "title": "SuperOrion",
+        "text": "SuperOrion is an AI agent orchestrator that takes a software project from idea to reviewed code, one step at a time. It picks which model does each part, runs the tests and only publishes with my approval."
+      }
+    }
+  ]
+}

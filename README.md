@@ -45,6 +45,23 @@ Na falha inesperada, a API grava uma linha só: `Falha inesperada: <TipoDoErro> 
 
 Só a origem de `ALLOWED_ORIGIN` (em produção, `https://enzofelyx-dev.vercel.app`) passa. Outra origem recebe o pré-voo recusado (400 com texto simples, a única resposta fora do formato único; o navegador não lê esse corpo), sem cabeçalhos CORS.
 
+## Catálogo de provas
+
+`app/catalog/catalog.json` guarda as provas (itens do site e dos currículos, em pt e en) e vai no git. A API o valida uma vez ao ligar e **recusa ligar** se o arquivo faltar, estiver corrompido ou tiver `id` repetido, dizendo o problema. Ela não lê PDF nem acessa o site.
+
+Fontes: `/evidence.json` (gerado pelo site) e os dois currículos, `/curriculo-enzo-felix.pdf` (pt) e `/resume-enzo-felix.pdf` (en), em `https://enzofelyx-dev.vercel.app`.
+
+Regerar (o `pypdf` é só de desenvolvimento):
+
+```sh
+uv run python -m scripts.generate_catalog                    # baixa do site
+uv run python -m scripts.generate_catalog --sources .fontes  # lê os arquivos de uma pasta
+```
+
+A saída é estável (mesma entrada, mesmo arquivo). O script falha se achar um e-mail em alguma prova (inclusive quebrado em linhas pelo PDF); nomes de pacote com escopo, como `@expo/ui`, passam. Depois de regerar, rode as quatro verificações e revise o diff do `catalog.json`.
+
+**Conferência semanal:** o workflow `.github/workflows/catalog-check.yml` roda toda segunda-feira (e à mão, em *Actions > Catalog check > Run workflow*), compara o catálogo com o site e falha listando as provas que `sumiu`, `mudou` ou são `novo`. Fora dos PRs. Localmente: `uv run pytest -m network` (precisa de internet; o `pytest` comum não roda esse teste).
+
 ## Verificar
 
 Também rodam em cada PR, pelo GitHub Actions (`.github/workflows/ci.yml`).

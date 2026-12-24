@@ -21,3 +21,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - CORS liberado só para a origem de `ALLOWED_ORIGIN` (`0b8c2c7`).
 - Workflow `.github/workflows/ci.yml`, que roda `ruff format --check`, `ruff check`, `mypy` e `pytest` em cada PR, com cache do `uv` e Python 3.15 instalado pelo próprio `uv` (`0b8c2c7`).
 - README com a seção de erros e de CORS (`0b8c2c7`).
+- Schemas Pydantic do `evidence.json` e do catálogo, com `id` único, `source` (`site` ou `resume`), `url` completa e `pt` e `en` opcionais por item; item sem nenhum dos dois idiomas é inválido (`0eaba9a`).
+- Divisor do currículo em provas (`app/catalog/resume.py`): junta linhas quebradas, usa a seção (e o cargo, na experiência) como título e deixa de fora o cabeçalho com nome, cidade e contatos (`0eaba9a`).
+- Script `scripts/generate_catalog.py` que gera `app/catalog/catalog.json` com saída estável; baixa do site por padrão e aceita `--sources <pasta>`; falha se achar e-mail no catálogo, inclusive quebrado em linhas ou com espaço junto do `@`, mas aceita nome de pacote com escopo como `@expo/ui` (`0eaba9a`).
+- `app/catalog/catalog.json` gerado com `--sources .fontes`: provas do site e dos dois currículos, com o local (por exemplo "Remoto") no título das provas de experiência (`0eaba9a`).
+- Testes do catálogo sem total fixo e sem ler `.fontes/`: conferem propriedades e testam a saída estável com fontes pequenas e inventadas (`tests/pdf_samples.py`), também no GitHub Actions (`0eaba9a`).
+- Carregador do catálogo (`app/catalog/loader.py`): `create_app` valida o catálogo ao ligar e recusa ligar com arquivo ausente, corrompido ou com `id` repetido, dizendo o problema (`0eaba9a`).
+- Conferência semanal: comparação pura por `id` (`app/catalog/compare.py`), teste de rede com o marcador `network` (fora do `pytest` comum) e workflow `.github/workflows/catalog-check.yml`, toda segunda às 12h UTC e à mão (`0eaba9a`).
+- `pypdf` como dependência de desenvolvimento, para ler os currículos em PDF (`0eaba9a`).
