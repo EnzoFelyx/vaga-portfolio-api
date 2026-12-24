@@ -24,6 +24,7 @@ class ErrorCode(StrEnum):
     MODEL_TIMEOUT = "model_timeout"
     MODEL_INVALID_RESPONSE = "model_invalid_response"
     MODEL_UNAVAILABLE = "model_unavailable"
+    REGION_NOT_AVAILABLE = "region_not_available"
 
 
 ERROR_MESSAGES: dict[ErrorCode, str] = {
@@ -44,5 +45,9 @@ ERROR_MESSAGES: dict[ErrorCode, str] = {
     ),
     ErrorCode.MODEL_UNAVAILABLE: (
         "O serviço de análise está indisponível no momento. Tente de novo mais tarde."
+    ),
+    ErrorCode.REGION_NOT_AVAILABLE: (
+        "Esta análise ainda não está disponível no seu país. "
+        "O resto do portfólio funciona normalmente."
     ),
 }

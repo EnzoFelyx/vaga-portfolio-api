@@ -39,7 +39,7 @@ correct or shorten with ellipsis.
 
 # Schema escrito à mão (só tipos simples) para o structured outputs; a resposta é validada
 # de novo por `parse_model_response`.
-_NULLABLE_STRING: dict[str, object] = {"anyOf": [{"type": "string"}, {"type": "null"}]}
+_NULLABLE_STRING: dict[str, object] = {"type": ["string", "null"]}
 RESPONSE_SCHEMA: dict[str, object] = {
     "type": "object",
     "properties": {

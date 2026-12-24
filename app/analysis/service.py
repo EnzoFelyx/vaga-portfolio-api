@@ -10,7 +10,6 @@ from app.analysis.model_client import (
     TokenUsage,
     parse_model_response,
 )
-from app.analysis.pricing import estimate_cost_usd
 from app.analysis.prompt import build_model_request, unescape_job_text
 from app.analysis.schemas import AnalysisRequest, AnalysisResponse
 from app.analysis.verify import verify_requirements
@@ -21,15 +20,13 @@ logger = logging.getLogger(__name__)
 
 
 def _log_usage(usage: TokenUsage, started: float) -> None:
-    """Registra tokens, custo estimado e duração. Nunca o texto da vaga nem a resposta."""
+    """Registra tokens e duração. Nunca o texto da vaga nem a resposta."""
     logger.info(
-        "Chamada ao modelo: entrada=%d saída=%d cache_leitura=%d cache_gravação=%d "
-        "custo_estimado_usd=%.6f duração_s=%.2f",
+        "Chamada ao modelo: entrada=%d saída=%d raciocínio=%d cache=%d duração_s=%.2f",
         usage.input_tokens,
         usage.output_tokens,
+        usage.reasoning_tokens,
         usage.cache_read_tokens,
-        usage.cache_write_tokens,
-        estimate_cost_usd(usage),
         time.perf_counter() - started,
     )
 

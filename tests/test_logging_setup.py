@@ -5,7 +5,7 @@ import pytest
 
 from app.logging_setup import configure_app_logging
 
-OTHER_LOGGERS = ["anthropic", "httpx2", "httpx", "uvicorn"]
+OTHER_LOGGERS = ["google_genai", "httpx2", "httpx", "uvicorn"]
 
 
 @pytest.fixture

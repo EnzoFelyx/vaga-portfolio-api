@@ -3,7 +3,7 @@
 from app.analysis.model_client import ModelOutput, ModelRequest, TokenUsage
 
 DEFAULT_USAGE = TokenUsage(
-    input_tokens=100, output_tokens=50, cache_read_tokens=2000, cache_write_tokens=0
+    input_tokens=100, output_tokens=50, reasoning_tokens=30, cache_read_tokens=2000
 )
 
 

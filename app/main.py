@@ -7,7 +7,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.analysis.anthropic_client import AnthropicModelClient
+from app.analysis.gemini_client import GeminiModelClient
 from app.analysis.router import router as analysis_router
 from app.catalog.loader import DEFAULT_CATALOG_PATH, load_catalog
 from app.config import Settings, load_settings
@@ -25,8 +25,8 @@ CORS_HEADERS = ["Content-Type"]
 async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Cria o cliente do modelo uma vez, ao ligar, e o fecha ao desligar."""
     settings: Settings = app.state.settings
-    client = AnthropicModelClient(
-        api_key=settings.anthropic_api_key.get_secret_value(), model=settings.anthropic_model
+    client = GeminiModelClient(
+        api_key=settings.gemini_api_key.get_secret_value(), model=settings.gemini_model
     )
     app.state.model_client = client
     try:

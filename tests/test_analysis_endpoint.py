@@ -164,7 +164,7 @@ def test_texto_curto_devolve_422_e_nao_chama_o_modelo(tmp_path: Path) -> None:
     assert fake.requests == []
 
 
-def test_sucesso_registra_uma_linha_com_uso_e_custo_sem_dados_sensiveis(
+def test_sucesso_registra_uma_linha_com_uso_sem_dados_sensiveis(
     tmp_path: Path, caplog: pytest.LogCaptureFixture
 ) -> None:
     caplog.set_level(logging.DEBUG)
@@ -174,7 +174,7 @@ def test_sucesso_registra_uma_linha_com_uso_e_custo_sem_dados_sensiveis(
 
     lines = [line for line in caplog.text.splitlines() if "Chamada ao modelo:" in line]
     assert len(lines) == 1
-    parts = ("entrada=100", "saída=50", "cache_leitura=2000", "custo_estimado_usd=", "duração_s=")
+    parts = ("entrada=100", "saída=50", "raciocínio=30", "cache=2000", "duração_s=")
     for part in parts:
         assert part in lines[0]
     for secret in (JOB_MARKER, raw, EXCERPT_A, FAKE_API_KEY):
