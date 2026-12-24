@@ -1,6 +1,6 @@
-# Decisões da avaliação (etapa 7: script)
+# Decisões da avaliação (etapas 7 e 8)
 
-Vagas e metas: `evaluation/jobs.json` e `evaluation/metas.md` (aprovadas pelo autor em 2026-12-24, não mudam). A rodada com o Gemini é a etapa 8.
+Vagas e metas: `evaluation/jobs.json` e `evaluation/metas.md` (aprovadas pelo autor em 2026-12-24, não mudam). A rodada com o Gemini é a etapa 8, com o relatório em `docs/avaliacao.md`.
 
 ## 2026-12-24 — Reuso das peças da API (plano da etapa)
 
@@ -54,4 +54,10 @@ A 1ª rodada das 8 vagas de ajuste atingiu as quatro metas, mas errou os 12 `par
 - Arquivos do teste: `evaluation/results/discarded-partial-rules-*`. O nome não começa com o grupo, então o script não os lê. O `report-tuning.md` é o da 1ª rodada.
 - Limitações conhecidas, vistas nas 8 vagas: tempo de experiência menor que o pedido sai como `not_found`, em vez de `partial`; habilidade que só aparece numa lista sai como `meets`, em vez de `partial`, quando a vaga pede experiência.
 - O texto e o gabarito das 4 reservadas já tinham sido vistos por quem construiu e rodou a avaliação, antes da prova final. Não foram usados para ajustar as instruções.
-- A ligação "Node.js no back-end" → "Experiência com Node.js no back-end" (`evaluation/links.json`) ainda aguarda a confirmação do autor. Ela não muda a conta.
+- A ligação "Node.js no back-end" → "Experiência com Node.js no back-end" (`evaluation/links.json`) foi confirmada pelo autor em 2026-12-24. Ela não muda a conta.
+
+## 2026-12-24 — Prova final (decisão do autor)
+
+- As 4 reservadas rodaram uma única vez, com as instruções da 1ª rodada, e atingiram as quatro metas: 66 de 72 (91,7%), commit `305b869`. Não rodam de novo.
+- O limite do `partial` (0 de 12 nas de ajuste e 0 de 6 nas reservadas) fica registrado, sem novo ajuste das instruções.
+- Para a tela do site: explicar que "não encontrei" quer dizer só que não há prova no portfólio, e não que falte a habilidade.

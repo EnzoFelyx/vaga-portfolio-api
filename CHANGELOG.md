@@ -46,6 +46,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 - Avaliação da análise (`evaluation/` e `scripts/evaluate.py`): roda as vagas de teste contra o modelo, grava cada chamada na hora, continua de onde parou, não mistura versões e recusa repetir as vagas reservadas; pontuação pelas metas, comparação da pegadinha, ligação manual em `links.json` e relatório em Markdown. Testada só com modelo falso (`6f9b823`).
 - `DailyQuotaExhaustedError`, `check_model_text` e `THINKING_LEVEL`, peças da API reaproveitadas pela avaliação; a rota responde igual (`6f9b823`).
+- Avaliação com o Gemini: respostas e relatórios das 8 vagas de ajuste (`16f363b`) e das 4 reservadas (`305b869`), com as quatro metas atingidas nos dois grupos. Relatório em `docs/avaliacao.md`, com o limite do status `partial`.
+- Registro do teste de duas regras de `partial` nas instruções, descartado (`9f4cb7b`).
 
 ### Alterado
 
