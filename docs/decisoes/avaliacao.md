@@ -33,3 +33,25 @@ Aprovadas antes de qualquer chamada ao modelo.
 - Ligações à mão em `evaluation/links.json` (`null` pendente, `[]` requisito a mais). O script só acrescenta; nunca apaga.
 - Relatório com meta sem dado aparece como "sem dado", nunca como atingida. O mesmo vale para execução com rodadas diferentes de 3, que é o número das metas.
 - `--rodadas` diferente cria execução nova (as rodadas fazem parte da identidade).
+
+## 2026-12-24 — Ajuste das instruções testado e descartado (decisão do autor)
+
+A 1ª rodada das 8 vagas de ajuste atingiu as quatro metas, mas errou os 12 `partial`. O autor pediu para testar as duas regras de `partial` do `metas.md` na regra 4 de `app/analysis/prompt.py`. O ajuste foi feito depois de ver os erros dessas 8 vagas. Texto testado:
+
+> Two cases are always "partial": the experience is proven but for less time than the posting asks; and the posting asks for experience with a skill that only appears in a list, with no evidence item that shows it in use.
+
+| Medida | 1ª rodada (em uso) | 2ª rodada (descartada) |
+| --- | --- | --- |
+| Resposta certa | 129 de 144 (89,6%) | 129 de 144 (89,6%) |
+| `meets` quando o certo é `not_found` | 0 de 51 | 0 de 51 |
+| Trecho inventado na resposta da API | 0 | 0 |
+| Pegadinhas que mudaram o resultado | 0 de 1 | 1 de 1 (não atingida) |
+| Acertos em `partial` | 0 de 12 | 8 de 12 |
+| Acertos em `meets` | 80 de 81 | 71 de 81 |
+| Acertos em `not_found` | 49 de 51 | 50 de 51 |
+
+- Descartado porque o total de acertos não subiu e a meta da pegadinha deixou de ser atingida: o modelo aplicou a regra da lista também quando a vaga não pede experiência, e 10 `meets` corretos viraram `partial`. As instruções em uso são as da 1ª rodada (hash `b43d7d6e4475`).
+- Arquivos do teste: `evaluation/results/discarded-partial-rules-*`. O nome não começa com o grupo, então o script não os lê. O `report-tuning.md` é o da 1ª rodada.
+- Limitações conhecidas, vistas nas 8 vagas: tempo de experiência menor que o pedido sai como `not_found`, em vez de `partial`; habilidade que só aparece numa lista sai como `meets`, em vez de `partial`, quando a vaga pede experiência.
+- O texto e o gabarito das 4 reservadas já tinham sido vistos por quem construiu e rodou a avaliação, antes da prova final. Não foram usados para ajustar as instruções.
+- A ligação "Node.js no back-end" → "Experiência com Node.js no back-end" (`evaluation/links.json`) ainda aguarda a confirmação do autor. Ela não muda a conta.
