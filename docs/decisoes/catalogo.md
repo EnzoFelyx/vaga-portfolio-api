@@ -1,6 +1,6 @@
 # Decisões do catálogo de provas
 
-> Catálogo de provas, fontes, script, carregador e conferência semanal (etapa 3). Cada decisão tem data. "Decisão do autor" marca o que o Enzo aprovou em 2026-12-24. "Proposta, aguarda o ok do autor" marca o que foi proposto e ainda não foi aprovado: não tratar como decidido.
+> Catálogo de provas, fontes, script, carregador e conferência semanal (etapa 3). Cada decisão tem data. "Decisão do autor" marca o que o Enzo aprovou em 2026-12-24.
 
 ## Decisões do autor
 
@@ -49,14 +49,12 @@
 - Os testes não fixam o número de provas: conferem propriedades (há provas do site e dos dois currículos, ids únicos, prova de currículo só num idioma). Prova nova no site não quebra o `pytest`.
 - O `pytest` comum não lê `.fontes/` nem muda de resultado conforme ela exista. A saída estável é testada com fontes pequenas e inventadas dentro de `tests/` (`tests/pdf_samples.py`), e roda também no GitHub Actions.
 
-## Propostas (aguardam o ok do autor)
-
-## 2026-12-24 — Título das provas do currículo (proposta, aguarda o ok do autor)
+## 2026-12-24 — Título das provas do currículo (decisão do autor)
 
 - Experiência: `Experiência profissional — <cargo>, <empresa> (<período>[, <local>])`.
 - Demais seções: o título é o nome da seção.
 
-## 2026-12-24 — Divisor do currículo em provas (proposta, aguarda o ok do autor)
+## 2026-12-24 — Divisor do currículo em provas (decisão do autor)
 
 - Primeira linha: nome, não vira prova.
 - Seção: linha toda em maiúsculas, com 4 ou mais letras.
@@ -65,16 +63,16 @@
 - "Cargo": linha com " | " seguida de linha de período.
 - O cabeçalho com nome, cidade e contatos fica de fora.
 
-## 2026-12-24 — Recusas do script (proposta, aguarda o ok do autor)
+## 2026-12-24 — Recusas do script (decisão do autor)
 
 - "@" que sobra depois de tirar os pacotes com escopo (ver a decisão do autor acima) faz o script falhar.
 - Currículo que não gera nenhuma prova faz o script falhar.
 
-## 2026-12-24 — Carregador na API (proposta, aguarda o ok do autor)
+## 2026-12-24 — Carregador na API (decisão do autor)
 
 - `create_app` carrega o catálogo de `catalog_path` e recusa ligar com arquivo ausente, corrompido ou com `id` repetido, dizendo qual é o problema.
 
-## 2026-12-24 — Conferência semanal (proposta, aguarda o ok do autor)
+## 2026-12-24 — Conferência semanal (decisão do autor)
 
 - Workflow `.github/workflows/catalog-check.yml`: toda segunda-feira às 12h UTC (`0 12 * * 1`), com `pytest -m network` e timeout de 10 minutos. Também roda à mão.
 - Marcador pytest `network`, fora do `pytest` comum: `addopts = "-m 'not network'"` no `pyproject.toml`.

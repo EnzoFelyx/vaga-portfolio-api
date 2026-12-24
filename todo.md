@@ -5,7 +5,7 @@
 | 1. Projeto e rota de saúde | concluída |
 | 2. Erros e testes no GitHub | concluída |
 | 3. Catálogo de provas | concluída |
-| 4. Análise da vaga: contrato e conferência dos trechos | pendente |
+| 4. Análise da vaga: contrato e conferência dos trechos | concluída |
 | 5. Análise da vaga: chamada ao modelo e rota | pendente |
 | 6. Avaliação | pendente |
 | 7. Publicação: proteção e testes de integração | pendente |
@@ -58,14 +58,29 @@ Resultado: 189 provas no catálogo gerado (153 do site e 36 de currículo, 18 po
 
 ## Etapa 4 — Análise da vaga: contrato e conferência dos trechos
 Branch: `feat/analysis-contract`
-- [ ] Definir o limite de tamanho do texto da vaga e o que fazer quando ele for excedido (decidir com o autor: recusar com erro em pt-BR ou cortar), e a rota do endpoint em inglês (decidir com o autor).
-- [ ] Criar o schema de entrada com validação do tamanho, e o schema de saída (requisito, status, trecho e link da prova), com testes de vaga vazia, curta, no limite, acima do limite e com acentos. O status sai como código em inglês (`meets`, `partial`, `not_found`), e o site mostra "atende", "atende em parte" ou "não encontrei" no idioma da página.
-- [ ] Criar o schema fechado da resposta do modelo (campos extras proibidos), validado por Pydantic, com testes de resposta válida e inválida.
-- [ ] Criar o `Protocol` do cliente do modelo e o modelo falso usado nos testes, entregue por `Depends`.
-- [ ] Criar a função pura que confere se o trecho apontado existe naquela prova do catálogo (decidir com o autor: comparação exata ou ignorando espaços e quebras de linha). Se o código da prova ou o trecho não existir, o item vira `not_found`, sem trecho nem link.
-- [ ] Testar a conferência: trecho exato, trecho inventado, prova inexistente e trecho de outra prova.
-- [ ] Rodar as quatro verificações e atualizar o `CHANGELOG.md` e o `todo.md`.
+
+Escolhas aprovadas pelo autor em 2026-12-24:
+- Texto da vaga: até 10.000 caracteres. Acima disso, a API recusa com o código próprio `text_too_long` e mensagem em pt-BR que diz o limite, sem repetir o texto enviado. O texto nunca é cortado.
+- Mínimo de 50 caracteres no texto da vaga.
+- Rota: `POST /analyses`. Aqui a escolha fica só registrada; a rota é criada na etapa 5.
+- Entrada com o campo `language` (`pt` ou `en`), que escolhe o idioma do catálogo.
+- Conferência: o trecho tem que ser igual ao da prova, ignorando só espaços e quebras de linha. Maiúsculas, acentos e pontuação contam. Palavra trocada, cortada ou inventada reprova: o trecho não pode começar nem terminar no meio de uma palavra ("Java" não vale dentro de "JavaScript"). Trecho vazio reprova.
+- O trecho pode estar no título ou no texto da prova, no idioma pedido, nunca atravessando os dois. Prova sem aquele idioma reprova.
+- O link vem sempre do catálogo, nunca do modelo. `meets` ou `partial` sem prova válida vira `not_found`, e `not_found` sai sem trecho nem link.
+- Só modelo falso: nenhuma chamada real, nenhuma dependência nova de IA, nenhum crédito de API.
+
+Detalhe que não está nestas escolhas (por exemplo, o status HTTP do erro) vai para `docs/decisoes/` como "proposta, aguarda o ok do autor", nunca como decisão dele.
+
+- [x] Criar o schema de entrada (texto da vaga e `language`) com o limite de 10.000 caracteres, e o erro `text_too_long` no formato único. Testar vaga vazia, curta, no limite, um caractere acima, com acentos, e que o texto enviado não volta no erro.
+- [x] Criar o schema de saída (requisito, status, trecho e link da prova). O status sai como código em inglês (`meets`, `partial`, `not_found`), e o site mostra "atende", "atende em parte" ou "não encontrei" no idioma da página.
+- [x] Criar o schema fechado da resposta do modelo (campos extras proibidos, sem campo de link), validado por Pydantic, com testes de resposta válida e inválida.
+- [x] Criar o `Protocol` do cliente do modelo e o modelo falso usado nos testes, entregue por `Depends`.
+- [x] Criar a função pura que confere o trecho na prova citada, com as regras acima, e troca por `not_found` o que não passar.
+- [x] Testar a conferência: trecho exato, com quebra de linha, no título, atravessando título e texto, inventado, vazio, de outra prova, com maiúscula ou acento trocado, no meio de uma palavra, prova inexistente e prova sem o idioma pedido.
+- [x] Rodar as quatro verificações e atualizar o `CHANGELOG.md` e o `todo.md`.
+
 Pronto quando: a conferência troca por `not_found` todo trecho que não esteja na prova citada, a entrada é validada em todos os casos de tamanho e as quatro verificações passam.
+Resultado: contrato, erros `text_too_long` e `text_too_short`, modelo falso e conferência prontos; 291 testes passando; as quatro verificações verdes. As propostas que aguardam o ok do autor estão em `docs/decisoes/analise.md`.
 
 ## Etapa 5 — Análise da vaga: chamada ao modelo e rota
 Branch: `feat/analysis-endpoint`

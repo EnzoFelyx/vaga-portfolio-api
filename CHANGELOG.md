@@ -29,3 +29,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Carregador do catálogo (`app/catalog/loader.py`): `create_app` valida o catálogo ao ligar e recusa ligar com arquivo ausente, corrompido ou com `id` repetido, dizendo o problema (`0eaba9a`).
 - Conferência semanal: comparação pura por `id` (`app/catalog/compare.py`), teste de rede com o marcador `network` (fora do `pytest` comum) e workflow `.github/workflows/catalog-check.yml`, toda segunda às 12h UTC e à mão (`0eaba9a`).
 - `pypdf` como dependência de desenvolvimento, para ler os currículos em PDF (`0eaba9a`).
+- Contrato da análise em `app/analysis/schemas.py`: entrada com `text` (de 50 a 10.000 caracteres) e `language` (`pt` ou `en`), e saída com requisito, status (`meets`, `partial`, `not_found`), trecho e link (`93beb1a`).
+- Erros `text_too_long` e `text_too_short` no formato único, com o limite na mensagem e sem repetir o texto enviado (`93beb1a`).
+- Schema fechado da resposta do modelo, `Protocol` do cliente entregue por `Depends` e modelo falso para os testes (`93beb1a`).
+- Conferência dos trechos (`app/analysis/verify.py`): trecho que não está na prova citada vira `not_found`, e o link vem sempre do catálogo (`93beb1a`).

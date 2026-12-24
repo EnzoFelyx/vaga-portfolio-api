@@ -5,6 +5,11 @@ O site traduz pelo `code`; a `message` é só um texto padrão em português.
 
 from enum import StrEnum
 
+from app.limits import MAX_JOB_TEXT_LENGTH, MIN_JOB_TEXT_LENGTH
+
+# Limite com ponto de milhar, no padrão pt-BR (10.000).
+_LIMIT_LABEL = f"{MAX_JOB_TEXT_LENGTH:,}".replace(",", ".")
+
 
 class ErrorCode(StrEnum):
     """Códigos estáveis dos erros da API. Não renomear: o site depende deles."""
@@ -12,6 +17,8 @@ class ErrorCode(StrEnum):
     NOT_FOUND = "not_found"
     METHOD_NOT_ALLOWED = "method_not_allowed"
     INVALID_REQUEST = "invalid_request"
+    TEXT_TOO_LONG = "text_too_long"
+    TEXT_TOO_SHORT = "text_too_short"
     REQUEST_FAILED = "request_failed"
     INTERNAL_ERROR = "internal_error"
 
@@ -20,6 +27,12 @@ ERROR_MESSAGES: dict[ErrorCode, str] = {
     ErrorCode.NOT_FOUND: "Endereço não encontrado.",
     ErrorCode.METHOD_NOT_ALLOWED: "Método não permitido para este endereço.",
     ErrorCode.INVALID_REQUEST: "Os dados enviados são inválidos.",
+    ErrorCode.TEXT_TOO_LONG: (
+        f"O texto da vaga passa do limite de {_LIMIT_LABEL} caracteres. Envie um texto menor."
+    ),
+    ErrorCode.TEXT_TOO_SHORT: (
+        f"O texto da vaga precisa ter pelo menos {MIN_JOB_TEXT_LENGTH} caracteres."
+    ),
     ErrorCode.REQUEST_FAILED: "Não foi possível atender o pedido.",
     ErrorCode.INTERNAL_ERROR: "Algo deu errado do nosso lado. Tente de novo em instantes.",
 }
