@@ -5,6 +5,7 @@ import httpx2
 import pytest
 
 from app.errors.exceptions import (
+    DailyQuotaExhaustedError,
     InvalidModelResponseError,
     ModelTimeoutError,
     ModelUnavailableError,
@@ -173,11 +174,37 @@ def test_429_por_dia_nao_tenta_de_novo(caplog: pytest.LogCaptureFixture) -> None
         calls.append(1)
         return error_response(429, quota_id=DAILY_QUOTA, retry_delay="0s")
 
-    with pytest.raises(ModelUnavailableError) as info:
+    with pytest.raises(DailyQuotaExhaustedError) as info:
         call(handler)
 
     assert len(calls) == 1
     _assert_nothing_leaked(info.value, caplog)
+
+
+def test_429_por_dia_e_um_modelo_indisponivel_para_a_rota() -> None:
+    assert issubclass(DailyQuotaExhaustedError, ModelUnavailableError)
+    assert DailyQuotaExhaustedError("x").status_code == ModelUnavailableError("x").status_code
+    assert DailyQuotaExhaustedError("x").code == ModelUnavailableError("x").code
+
+
+def test_429_por_minuto_esgotado_nao_e_cota_do_dia() -> None:
+    async def handler(request: httpx2.Request) -> httpx2.Response:
+        return error_response(429, quota_id=MINUTE_QUOTA, retry_delay="0s")
+
+    with pytest.raises(ModelUnavailableError) as info:
+        call(handler)
+
+    assert not isinstance(info.value, DailyQuotaExhaustedError)
+
+
+def test_429_sem_detalhes_esgotado_nao_e_cota_do_dia() -> None:
+    async def handler(request: httpx2.Request) -> httpx2.Response:
+        return error_response(429)
+
+    with pytest.raises(ModelUnavailableError) as info:
+        call(handler)
+
+    assert not isinstance(info.value, DailyQuotaExhaustedError)
 
 
 def test_429_com_espera_acima_do_teto_nao_tenta_de_novo(

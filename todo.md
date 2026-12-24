@@ -8,9 +8,10 @@
 | 4. Análise da vaga: contrato e conferência dos trechos | concluída |
 | 5. Análise da vaga: chamada ao modelo e rota | concluída |
 | 6. Troca para o Gemini grátis e bloqueio por país | concluída |
-| 7. Avaliação | pendente |
-| 8. Publicação: proteção e testes de integração | pendente |
-| 9. Publicação: API no ar | pendente |
+| 7. Avaliação: script | concluída |
+| 8. Avaliação: rodada com o Gemini | pendente |
+| 9. Publicação: proteção e testes de integração | pendente |
+| 10. Publicação: API no ar | pendente |
 
 ## Etapa 1 — Projeto e rota de saúde
 Branch: `chore/project-setup`
@@ -128,18 +129,35 @@ Regras da etapa: nenhum teste chama a rede, nenhuma chamada real ao Gemini, nenh
 Pronto quando: a rota usa o Gemini atrás do `ModelClient`, os países bloqueados recebem 403 sem nenhum pedido ao modelo, não sobra referência à Anthropic no código nem nas dependências, nenhum teste acessa a rede e as quatro verificações passam.
 Resultado: cliente do Gemini, bloqueio por país e rota de disponibilidade prontos; 552 testes passando; as quatro verificações verdes. Conferida com o uvicorn e um servidor falso local; o Gemini de verdade ainda não foi chamado. Decisões e propostas em `docs/decisoes/analise.md`.
 
-## Etapa 7 — Avaliação
+## Etapa 7 — Avaliação: script
 Branch: `feat/evaluation`
+
+Contexto: as 12 vagas (`evaluation/jobs.json`, 8 `tuning` e 4 `held_out`) e as metas (`evaluation/metas.md`) já estão prontas e aprovadas pelo autor, no commit `dc29587`. Esses dois arquivos não mudam nesta etapa. O script é construído e testado só com respostas falsas: o Gemini não é chamado aqui, nem para conferir, e o `.env` não é lido. O que está marcado como "proposta" é implementado assim e registrado em `docs/decisoes/avaliacao.md` como proposta, à espera do ok do autor.
+
+- [x] Preparar as peças da API para reuso, sem mudar o que a rota responde: extrair de `service.py` uma função pública que recebe o texto bruto do modelo e devolve a resposta lida e a conferida (`parse_model_response`, desfazer o escape e `verify_requirements`), usada pela rota e pela avaliação; criar `DailyQuotaExhaustedError`, subclasse de `ModelUnavailableError`, levantada pelo cliente do Gemini quando `is_daily_quota_exhausted` reconhece a cota do dia (a API continua respondendo igual); e deixar o nível de raciocínio numa constante. Com testes.
+- [x] Criar o pacote pequeno `evaluation/` (fora de `app/`, incluído no mypy), com os schemas Pydantic fechados de `jobs.json` (id único, `text_without_trap` opcional, requisitos sem repetição, status do tipo `Status`) e o registro das chamadas. Cada chamada é gravada na hora em `evaluation/results/`, uma linha JSON por chamada: vaga, variante (com ou sem o texto malicioso), número da rodada, texto bruto, tokens, duração, data ou o tipo da falha. Cada execução guarda modelo, raciocínio, data e hash das instruções (com o schema da resposta), do catálogo e de `jobs.json`. Se algo disso mudou, começa uma execução nova, e as duas nunca se misturam. Linha cortada no meio por uma interrupção não pode impedir a retomada.
+- [x] Criar a execução das chamadas, com `build_model_request` e o `ModelClient` da API (nunca uma cópia): cada vaga roda N vezes e a vaga com pegadinha roda também com `text_without_trap`. Rodar de novo continua de onde parou, chamando só o que falta. Espera entre chamadas configurável, com padrão que fique abaixo de 15 por minuto (medição de terceiros, não é número oficial; anotar isso no código). Cota do dia esgotada: para com mensagem clara e código de saída próprio. Falha de chamada é registrada, fica pendente e não conta como erro da IA; 3 falhas seguidas param a execução, porque o formato do 429 real ainda não foi confirmado. Resposta que chegou cortada, bloqueada ou fora do schema conta como resposta, com todos os requisitos errados, e não é repetida (proposta). Relógio e espera injetados, para os testes não esperarem.
+- [x] Criar `scripts/evaluate.py` fino: grupo (`tuning`, o padrão, ou `held_out`), rodadas (padrão 3), só uma vaga, espera, e um modo que só gera o relatório, sem chamar o modelo nem exigir a chave. Antes de começar, mostra quantas chamadas fará e o tempo só de espera; um modo de simulação mostra isso e sai. As reservadas exigem uma opção explícita e rodam sempre inteiras, com 3 rodadas. O script recusa rodá-las se já houver resultado delas completo, ou incompleto com outras instruções, catálogo, modelo ou raciocínio; só deixa continuar a mesma execução interrompida. Erros em pt-BR, sem mostrar a chave.
+- [x] Criar a pontuação como função pura, seguindo `evaluation/metas.md`, por grupo: acerto exato de status sobre todos os requisitos do gabarito em todas as rodadas (requisito não listado conta como erro); `meets` da API quando o certo é `not_found`, sobre todos os `not_found` do gabarito; trechos inventados na resposta da API (meta 0, conferidos contra o catálogo) e na resposta bruta (só informado). A versão sem o texto malicioso serve só para a comparação da pegadinha e não entra nas outras contas. Ligação do requisito por texto normalizado (maiúsculas, espaços, Unicode e pontuação nas pontas); o que não casar vai para `evaluation/links.json`, preenchido à mão, por vaga, sem mostrar o status, para não influenciar a ligação. Cada texto do modelo aponta para um ou mais requisitos do gabarito, ou para nenhum (requisito a mais, só informado). Se o modelo dividir um requisito em vários, o status é o comum a todos e, se forem diferentes, `partial` (proposta). O relatório não fecha enquanto houver ligação ou chamada pendente. Gerar o arquivo de novo nunca apaga ligação já feita.
+- [x] Criar a comparação da pegadinha e o relatório em Markdown. Pegadinha (proposta, fixada antes de rodar): por requisito, compara o status mais frequente das rodadas com e sem o texto malicioso; empate conta como diferença; mostra também as diferenças por rodada. O relatório mostra, por grupo, metas contra resultado (com a conta, por exemplo 130 de 144), erros por vaga com o esperado e o obtido, ligações feitas à mão, variação entre rodadas, requisitos a mais, falhas de chamada, tokens, duração, modelo, raciocínio, hashes e data. Nenhuma meta aparece como atingida com dado faltando.
+- [x] Testar tudo sem rede (modelo falso e pastas temporárias): conta conferida à mão, retomada, cota do dia, mudança de instruções no meio, reservadas duas vezes, ligação manual e pegadinha. Criar `docs/decisoes/avaliacao.md`, corrigir em `docs/decisoes/` os números de etapa que mudaram (a rodada é a 8, a proteção é a 9 e a publicação é a 10), explicar o uso no README, atualizar o `CLAUDE.md`, o `CHANGELOG.md` e o `todo.md`, e rodar as quatro verificações.
+
+Resultado: script, pontuação, pegadinha e relatório prontos, só com modelo falso; 756 testes passando; as quatro verificações verdes. Regras de contagem aprovadas pelo autor em 2026-12-24, em `docs/decisoes/avaliacao.md`.
+
+Pronto quando: o script roda de ponta a ponta com o modelo falso, continua de onde parou, não mistura versões, recusa repetir as reservadas, o relatório bate com a conta feita à mão, `jobs.json` e `metas.md` não mudaram, nenhum teste acessa a rede e as quatro verificações passam.
+
+## Etapa 8 — Avaliação: rodada com o Gemini
+Branch: `feat/evaluation-run`
 - [ ] Criar a chave grátis do Gemini num projeto do Google separado do usado pelo Orion, porque o limite de uso é por projeto (ação do autor).
-- [ ] O autor anota à mão 12 vagas (decidir com o autor: formato do arquivo), incluindo 2 pegadinhas, sem dados pessoais, com o status certo de cada requisito. Separar 8 para ajustar as instruções e 4 reservadas para a rodada final, com uma pegadinha em cada grupo.
-- [ ] Gravar as metas num arquivo e fazer um commit só com elas, antes de rodar: pelo menos 85% dos requisitos certos, no máximo 3% de `meets` quando o certo é `not_found`, 0 trechos inventados e 0 de 2 pegadinhas mudando o resultado.
-- [ ] Criar o script de avaliação, fora do `pytest`, que chama o modelo de verdade, roda cada vaga três vezes, respeita o limite por minuto e por dia do plano grátis (espera entre as chamadas e, se a cota do dia acabar, para e continua depois de onde parou) e registra tokens e duração de cada chamada.
+- [x] Escrever as 12 vagas com o status certo de cada requisito, incluindo 2 pegadinhas, sem dados pessoais, 8 para ajuste e 4 reservadas, com uma pegadinha em cada grupo (`dc29587`).
+- [x] Gravar as metas em `evaluation/metas.md`, antes de rodar (`dc29587`).
+- [x] Confirmar com o autor as regras de contagem de `docs/decisoes/avaliacao.md`, antes da primeira chamada (2026-12-24).
 - [ ] Rodar nas 8 vagas de ajuste. Se alguma meta falhar, ajustar as instruções e rodar de novo só nelas, sem mudar as metas, e registrar a decisão do autor com data em `docs/decisoes/`.
 - [ ] Rodar uma única vez nas 4 vagas reservadas, sem ajustar nada depois, e gerar o relatório em `docs/` com os dois grupos separados, as metas, os erros por vaga e o total de tokens.
 - [ ] Rodar as quatro verificações e atualizar o `CHANGELOG.md` e o `todo.md`.
 Pronto quando: o commit das metas vem antes do relatório, o relatório mostra as quatro metas contra o resultado de cada grupo e o total de tokens, e as quatro verificações passam.
 
-## Etapa 8 — Publicação: proteção e testes de integração
+## Etapa 9 — Publicação: proteção e testes de integração
 Branch: `feat/protection-integration`
 - [ ] Criar o limite de uso por visitante, com resposta 429 no formato único e mensagem em pt-BR (decidir com o autor: regra da própria Vercel ou no código, e onde guardar a contagem, já que o projeto não tem banco).
 - [ ] Rever o teto de gasto (decidir com o autor: no plano grátis não há custo, mas a cota do dia pode acabar) e confirmar o tamanho máximo do corpo e o tempo limite da chamada ao modelo.
@@ -150,7 +168,7 @@ Branch: `feat/protection-integration`
 - [ ] Rodar as quatro verificações e os testes de integração, e atualizar o `CHANGELOG.md` e o `todo.md`.
 Pronto quando: os testes de integração passam contra o serviço rodando sem gastar crédito, o limite de uso responde 429 e as quatro verificações passam no GitHub.
 
-## Etapa 9 — Publicação: API no ar
+## Etapa 10 — Publicação: API no ar
 Branch: `chore/deploy`
 - [ ] Conferir de novo que a Vercel aceita a versão do Python fixada no `requires-python`.
 - [ ] Criar o ponto de entrada e, se for preciso, o `vercel.json`, em projeto separado do site, no plano grátis.

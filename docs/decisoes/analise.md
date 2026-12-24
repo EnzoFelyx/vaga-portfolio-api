@@ -97,7 +97,7 @@
 ## 2026-12-24 — Etapa 5: configuração e limites do pedido (decisão do autor)
 
 - `ANTHROPIC_MODEL` pode ser trocado por variável de ambiente, com padrão `claude-haiku-5-5`.
-- `max_tokens` de 16.000 (folga de 4x sobre cerca de 4 mil tokens esperados; o raciocínio conta nesse limite) e 2 novas tentativas. A rever com a avaliação da etapa 7.
+- `max_tokens` de 16.000 (folga de 4x sobre cerca de 4 mil tokens esperados; o raciocínio conta nesse limite) e 2 novas tentativas. A rever com a avaliação da etapa 8.
 - Instruções em inglês, com os requisitos no idioma da vaga.
 
 ## 2026-12-24 — Etapa 5: correções depois da conferência (decisão do autor)
@@ -127,7 +127,7 @@
 
 ## Limites conhecidos
 
-- A conferência prova que o trecho existe na prova citada, não que ele comprova o requisito. Isso é medido na etapa 7.
+- A conferência prova que o trecho existe na prova citada, não que ele comprova o requisito. Isso é medido na etapa 8.
 - O nome do requisito vem do modelo e não é conferido com o texto da vaga.
 
 ## 2026-12-24 — Etapa 6: troca do Claude pelo Gemini grátis (decisão do autor)
@@ -163,4 +163,4 @@
 
 - Nada foi testado com o Gemini de verdade: nem o schema, nem a qualidade das respostas, nem o corpo do 429, que a documentação não descreve para o `generateContent`. Se o formato for outro, a API só insiste até 3 vezes.
 - Os termos pedem para não enviar dados pessoais no plano grátis, e uma vaga colada pode ter nome ou e-mail do recrutador. Hoje a proteção é só o aviso.
-- O país vem do IP: VPN engana, e a localização pode errar. A documentação da Vercel não diz se ela sobrescreve um `x-vercel-ip-country` enviado pelo cliente. Conferir na etapa 9, com a API no ar.
+- O país vem do IP: VPN engana, e a localização pode errar. A documentação da Vercel não diz se ela sobrescreve um `x-vercel-ip-country` enviado pelo cliente. Conferir na etapa 10, com a API no ar.

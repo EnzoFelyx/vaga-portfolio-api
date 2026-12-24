@@ -17,6 +17,7 @@ from app.analysis.gemini_reply import read_output
 from app.analysis.model_client import ModelOutput, ModelRequest
 from app.errors.exceptions import (
     ApiError,
+    DailyQuotaExhaustedError,
     InvalidModelResponseError,
     ModelTimeoutError,
     ModelUnavailableError,
@@ -39,6 +40,8 @@ HTTP_TOO_MANY_REQUESTS = 429
 _TIMEOUT_STATUS_CODES = frozenset({408, 504})
 _RETRYABLE_STATUS_CODES = frozenset({500, 502, 503})
 _TIMEOUT_MESSAGE = "Tempo limite da chamada ao modelo"
+# Nível de raciocínio do pedido. A avaliação grava este valor junto do resultado.
+THINKING_LEVEL = types.ThinkingLevel.MEDIUM
 
 
 def _config(request: ModelRequest) -> types.GenerateContentConfig:
@@ -50,7 +53,7 @@ def _config(request: ModelRequest) -> types.GenerateContentConfig:
         system_instruction=[request.instructions, request.catalog],
         response_mime_type="application/json",
         response_json_schema=request.response_schema,
-        thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.MEDIUM),
+        thinking_config=types.ThinkingConfig(thinking_level=THINKING_LEVEL),
         max_output_tokens=MAX_OUTPUT_TOKENS,
         # Explícito: em projetos do Google criados desde 2026-10-26, o padrão é guardar o pedido.
         store=False,
@@ -128,6 +131,8 @@ class GeminiModelClient:
             logger.warning("Falha do provedor: %s (status %s)", type(error).__name__, error.code)
             if error.code in _TIMEOUT_STATUS_CODES:
                 failure = ModelTimeoutError(_TIMEOUT_MESSAGE)
+            elif error.code == HTTP_TOO_MANY_REQUESTS and is_daily_quota_exhausted(error.details):
+                failure = DailyQuotaExhaustedError("Cota do dia do provedor esgotada")
             else:
                 failure = ModelUnavailableError("Provedor do modelo indisponível")
         except httpx2.HTTPError as error:

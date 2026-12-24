@@ -5,6 +5,7 @@ import pytest
 
 from app.analysis.model_client import DiscardedResponseError, TokenUsage
 from app.errors.exceptions import (
+    DailyQuotaExhaustedError,
     InvalidModelResponseError,
     ModelTimeoutError,
     ModelUnavailableError,
@@ -33,8 +34,9 @@ INVENTED_MEETS = raw_response(
         (ModelTimeoutError(), 504, ErrorCode.MODEL_TIMEOUT),
         (ModelUnavailableError(), 503, ErrorCode.MODEL_UNAVAILABLE),
         (InvalidModelResponseError("fora do schema"), 502, ErrorCode.MODEL_INVALID_RESPONSE),
+        (DailyQuotaExhaustedError(), 503, ErrorCode.MODEL_UNAVAILABLE),
     ],
-    ids=["timeout", "indisponível", "resposta inválida"],
+    ids=["timeout", "indisponível", "resposta inválida", "cota do dia"],
 )
 def test_falha_do_modelo_vira_erro_com_codigo_e_mensagem_fixos(
     tmp_path: Path, error: Exception, status: int, code: ErrorCode
