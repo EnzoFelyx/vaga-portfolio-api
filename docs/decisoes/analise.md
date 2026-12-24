@@ -1,6 +1,8 @@
 # Decisões da análise da vaga
 
-> Contrato da análise, conferência dos trechos (etapa 4) e chamada ao modelo (etapa 5). Cada decisão tem data. "Decisão do autor" marca o que o Enzo aprovou em 2026-12-24; "proposta, aguarda o ok do autor", o que o código já faz mas ele ainda não aprovou.
+> Contrato da análise, conferência dos trechos (etapa 4), chamada ao modelo (etapa 5) e troca para o Gemini (etapa 6).
+> **As decisões da etapa 5 sobre SDK, modelo, structured outputs, preços e configuração da Anthropic foram substituídas em 2026-12-24** pela troca para o Gemini grátis, no fim do arquivo. Ficam aqui como histórico.
+> Cada decisão tem data. "Decisão do autor" marca o que o Enzo aprovou em 2026-12-24; "proposta, aguarda o ok do autor", o que o código já faz mas ele ainda não aprovou.
 
 ## 2026-12-24 — Limite de 10.000 caracteres (decisão do autor)
 
@@ -95,7 +97,7 @@
 ## 2026-12-24 — Etapa 5: configuração e limites do pedido (decisão do autor)
 
 - `ANTHROPIC_MODEL` pode ser trocado por variável de ambiente, com padrão `claude-haiku-5-5`.
-- `max_tokens` de 16.000 (folga de 4x sobre cerca de 4 mil tokens esperados; o raciocínio conta nesse limite) e 2 novas tentativas. A rever com a avaliação da etapa 6.
+- `max_tokens` de 16.000 (folga de 4x sobre cerca de 4 mil tokens esperados; o raciocínio conta nesse limite) e 2 novas tentativas. A rever com a avaliação da etapa 7.
 - Instruções em inglês, com os requisitos no idioma da vaga.
 
 ## 2026-12-24 — Etapa 5: correções depois da conferência (decisão do autor)
@@ -125,5 +127,20 @@
 
 ## Limites conhecidos
 
-- A conferência prova que o trecho existe na prova citada, não que ele comprova o requisito. Isso é medido na etapa 6.
+- A conferência prova que o trecho existe na prova citada, não que ele comprova o requisito. Isso é medido na etapa 7.
 - O nome do requisito vem do modelo e não é conferido com o texto da vaga.
+
+## 2026-12-24 — Etapa 6: troca do Claude pelo Gemini grátis (decisão do autor)
+
+- A API passa a usar o Gemini no plano grátis, no lugar do Claude Haiku 5.5, para não ter custo. "Primeiramente": a escolha pode ser revista.
+- Substitui, da etapa 5: SDK e modelo, structured outputs da Anthropic, preços, `ANTHROPIC_API_KEY` e `ANTHROPIC_MODEL`. Continuam valendo o `Protocol`, a vaga tratada como dado, o limite de 60 s, os três erros do modelo, a conferência dos trechos e os testes sem rede.
+- Consequência: no plano grátis, o Google pode usar o texto enviado e a resposta para melhorar os produtos dele, com revisão humana, e pede para não enviar dados pessoais (termos em vigor desde 2026-03-23, https://ai.google.dev/gemini-api/terms).
+
+## 2026-12-24 — Etapa 6: aviso por região (decisão do autor)
+
+- Os termos só permitem oferecer o plano grátis a usuários fora do Espaço Econômico Europeu, da Suíça e do Reino Unido. Quem está nessas regiões vê um aviso de que a análise não está disponível no país. O resto do portfólio abre para todos.
+- Conta onde a pessoa está, não a empresa dela.
+
+## 2026-12-24 — Etapa 6: detalhes técnicos (proposta, aguarda o ok do autor)
+
+- O plano está no `todo.md`, etapa 6. As escolhas feitas durante a etapa são registradas aqui.
