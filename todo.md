@@ -2,7 +2,7 @@
 
 | Etapa | Status |
 | --- | --- |
-| 1. Projeto e rota de saúde | pendente |
+| 1. Projeto e rota de saúde | concluída |
 | 2. Erros e testes no GitHub | pendente |
 | 3. Catálogo de provas | pendente |
 | 4. Análise da vaga: contrato e conferência dos trechos | pendente |
@@ -13,13 +13,13 @@
 
 ## Etapa 1 — Projeto e rota de saúde
 Branch: `chore/project-setup`
-- [ ] Criar o projeto com `uv`, `requires-python` fixado em Python 3.15 (a Vercel aceita, conferido na documentação dela em 2026-12-24), `uv.lock` no git e pastas por funcionalidade (`app/`, `tests/`).
-- [ ] Instalar FastAPI, Pydantic, `pydantic-settings` e `httpx` (para o `TestClient`), mais `ruff`, `mypy` e `pytest` como dependências de desenvolvimento, e configurar no `pyproject.toml` o ruff, o mypy em `strict` com `files` e o pytest, para rodarem sem argumentos.
-- [ ] Criar o módulo de configuração lido do ambiente com `pydantic-settings`, num lugar só. A primeira variável obrigatória é `ALLOWED_ORIGIN`, o endereço do site que pode chamar a API. Se faltar, a API não liga e o erro diz só o nome da variável, sem mostrar valores. Incluir `.env.example`, liberar esse arquivo no `.gitignore` (a regra `.env.*` o esconde) e confirmar que `.env` continua ignorado.
-- [ ] Criar `create_app` em `app/main.py`, entregando a configuração por `Depends`.
-- [ ] Criar `GET /health` (`router.py` e `schemas.py`) com teste, e teste da configuração com variável obrigatória faltando.
-- [ ] Escrever o README curto (como instalar, rodar e verificar) e o `CHANGELOG.md`, e atualizar o `CLAUDE.md` com o mapa dos arquivos e os comandos de verificação.
-- [ ] Rodar `uv run ruff format --check`, `uv run ruff check`, `uv run mypy` e `uv run pytest`.
+- [x] Criar o projeto com `uv`, `requires-python` fixado em Python 3.15 (a Vercel aceita, conferido na documentação dela em 2026-12-24), `uv.lock` no git e pastas por funcionalidade (`app/`, `tests/`).
+- [x] Instalar FastAPI, Pydantic, `pydantic-settings` e `httpx` (para o `TestClient`), mais `ruff`, `mypy` e `pytest` como dependências de desenvolvimento, e configurar no `pyproject.toml` o ruff, o mypy em `strict` com `files` e o pytest, para rodarem sem argumentos.
+- [x] Criar o módulo de configuração lido do ambiente com `pydantic-settings`, num lugar só. A primeira variável obrigatória é `ALLOWED_ORIGIN`, o endereço do site que pode chamar a API. Se faltar, a API não liga e o erro diz só o nome da variável, sem mostrar valores. Incluir `.env.example`, liberar esse arquivo no `.gitignore` (a regra `.env.*` o esconde) e confirmar que `.env` continua ignorado.
+- [x] Criar `create_app` em `app/main.py`, entregando a configuração por `Depends`.
+- [x] Criar `GET /health` (`router.py` e `schemas.py`) com teste, e teste da configuração com variável obrigatória faltando.
+- [x] Escrever o README curto (como instalar, rodar e verificar) e o `CHANGELOG.md`, e atualizar o `CLAUDE.md` com o mapa dos arquivos e os comandos de verificação.
+- [x] Rodar `uv run ruff format --check`, `uv run ruff check`, `uv run mypy` e `uv run pytest`.
 Pronto quando: as quatro verificações passam, `GET /health` responde 200 com a API ligada, e a API recusa ligar sem `ALLOWED_ORIGIN`, citando o nome dela.
 
 ## Etapa 2 — Erros e testes no GitHub
