@@ -141,6 +141,26 @@
 - Os termos só permitem oferecer o plano grátis a usuários fora do Espaço Econômico Europeu, da Suíça e do Reino Unido. Quem está nessas regiões vê um aviso de que a análise não está disponível no país. O resto do portfólio abre para todos.
 - Conta onde a pessoa está, não a empresa dela.
 
-## 2026-12-24 — Etapa 6: detalhes técnicos (proposta, aguarda o ok do autor)
+## 2026-12-24 — Etapa 6: escolhas técnicas (decisão do autor)
 
-- O plano está no `todo.md`, etapa 6. As escolhas feitas durante a etapa são registradas aqui.
+- `generateContent` por enquanto, e não a Interactions API. As duas aceitam JSON schema e `store=false`. A documentação chama o `generateContent` de legado, mas diz que ele continua com suporte. Alternativa: a Interactions, recomendada para projetos novos, que documenta códigos separados para cota do dia (`quota_exceeded`) e por minuto (`rate_limit_exceeded`).
+- Modelo `gemini-3.5-flash-lite`, trocável por `GEMINI_MODEL`. Raciocínio `medium` (o padrão do modelo é `minimal`) e 16.000 tokens de saída, com o raciocínio na conta.
+- Até 3 tentativas, dentro dos 60 s, feitas no nosso código e não no SDK, só para 429, 500, 502, 503. Espera a sugerida pelo Google, ou 2 s. Não insiste se a cota do dia acabou ou se a espera passa de 20 s.
+- 403 `region_not_available`: "Esta análise ainda não está disponível no seu país. O resto do portfólio funciona normalmente."
+- País ausente, inválido ou `XX` é bloqueado. `ALLOW_ANY_COUNTRY=true` libera, mas só com `ENVIRONMENT` igual a `development` ou `test`; com outro valor, a API não liga. O padrão é `production`.
+- `GET /analyses/availability` devolve `{"available": true | false}`, com `Cache-Control: no-store`. O navegador precisa chamar a API direto: um intermediário trocaria o país do visitante pelo do servidor.
+
+## 2026-12-24 — Etapa 6: detalhes da implementação (proposta, aguarda o ok do autor)
+
+- `store=False` explícito: em projetos do Google criados desde 2026-10-26, o padrão do `generateContent` também é guardar o pedido. A documentação diz que esse registro só existe em projeto pago; o campo protege se a cobrança for ligada um dia. Ele não impede o uso dos dados previsto no plano grátis.
+- Erros iguais aos da etapa 5. 408 e 504 do provedor viram 504; os outros, 503.
+- Log: `Chamada ao modelo: entrada=… saída=… raciocínio=… cache=… duração_s=…`. Sem custo.
+- `httpx2` vira dependência de produção, porque o cliente trata os erros de conexão dele.
+- Lista em `app/region/countries.py`: 27 da UE, IS, LI, NO, GB, CH e os territórios da UE com código próprio (GF, GP, MQ, RE, YT, MF, AX).
+- O 403 sai antes da validação da vaga. O corpo já foi lido, então JSON quebrado responde 422, também sem chamar o modelo.
+
+## Riscos conhecidos da etapa 6
+
+- Nada foi testado com o Gemini de verdade: nem o schema, nem a qualidade das respostas, nem o corpo do 429, que a documentação não descreve para o `generateContent`. Se o formato for outro, a API só insiste até 3 vezes.
+- Os termos pedem para não enviar dados pessoais no plano grátis, e uma vaga colada pode ter nome ou e-mail do recrutador. Hoje a proteção é só o aviso.
+- O país vem do IP: VPN engana, e a localização pode errar. A documentação da Vercel não diz se ela sobrescreve um `x-vercel-ip-country` enviado pelo cliente. Conferir na etapa 9, com a API no ar.

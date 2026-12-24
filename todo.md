@@ -7,7 +7,7 @@
 | 3. Catálogo de provas | concluída |
 | 4. Análise da vaga: contrato e conferência dos trechos | concluída |
 | 5. Análise da vaga: chamada ao modelo e rota | concluída |
-| 6. Troca para o Gemini grátis e bloqueio por país | pendente |
+| 6. Troca para o Gemini grátis e bloqueio por país | concluída |
 | 7. Avaliação | pendente |
 | 8. Publicação: proteção e testes de integração | pendente |
 | 9. Publicação: API no ar | pendente |
@@ -117,15 +117,16 @@ Os nomes, os status HTTP, as mensagens e todo detalhe técnico que não está ne
 
 Regras da etapa: nenhum teste chama a rede, nenhuma chamada real ao Gemini, nenhuma chave de verdade. Conferir nomes e assinaturas no pacote instalado e na documentação atual, nunca de memória. O SDK e a documentação atual ficam em `.venv` e em `https://ai.google.dev/gemini-api/docs/`.
 
-- [ ] Instalar o `google-genai` e tirar o `anthropic`, o `pricing.py` e tudo que calcula custo. Na configuração, `GEMINI_API_KEY` obrigatória, como `SecretStr` (valor de mentira no `.env.example` e nos testes), e `GEMINI_MODEL`, com padrão `gemini-3.5-flash-lite`. A chave vai explícita para o SDK, que também lê `GOOGLE_API_KEY` do ambiente. O erro de configuração cita só o nome da variável.
-- [ ] Comparar no SDK o `generateContent` (que a documentação chama de legado) com a Interactions API e escolher a que aceita JSON schema e não guarda a conversa no Google (na Interactions, `store=false` explícito, porque o padrão guarda). Registrar a escolha e o motivo como proposta. Montar o pedido: instruções e catálogo na instrução de sistema, vaga só na mensagem do usuário com o escape atual, JSON com schema fechado (campo nulo como `["string", "null"]`), raciocínio `medium` explícito, sem `temperature`, `top_p`, `top_k` nem prefill.
-- [ ] Implementar o cliente do Gemini atrás do `ModelClient`, criado uma vez e fechado ao desligar a API. Ler o motivo de término antes do texto: bloqueio de segurança, corte por limite, resposta sem candidato, só com raciocínio ou que não é JSON viram 502. Registrar os tokens (entrada, saída, raciocínio e cache) e a duração, também em resposta descartada.
-- [ ] Manter os erros de hoje: demora 504 (60 s no total, contando as novas tentativas), resposta inválida 502 e serviço indisponível, chave inválida ou cota esgotada (429) 503. Não insistir quando a cota do dia acabou. Nada da vaga, da resposta, da chave ou do corpo do erro no log nem em `__context__`. Testar cada falha com transporte falso, inclusive 429 por minuto e por dia.
-- [ ] Bloquear por país antes de chamar o modelo (e antes de ler o corpo, se for simples), pelo header `x-vercel-ip-country`: EEE (27 da UE, IS, LI e NO), GB, CH e os códigos próprios de territórios que fazem parte da UE (GF, GP, MQ, RE, YT, MF, AX). Lista em constante, com a fonte (https://ai.google.dev/gemini-api/terms) e a data. País ausente ou inválido é bloqueado, e só uma configuração explícita libera fora de produção. Erro 403 `region_not_available`: "Esta análise ainda não está disponível no seu país. O resto do portfólio funciona normalmente." O país não vai para o log.
-- [ ] Criar `GET /analyses/availability` (nome é proposta), que diz se o país é atendido, com `Cache-Control: no-store`, para a tela avisar antes de a pessoa colar a vaga. Documentar que o navegador precisa chamar a API direto: um intermediário trocaria o país do visitante pelo do servidor.
-- [ ] Trocar os testes que restarem da Anthropic, avisar no README que no plano grátis o Google pode usar o texto da vaga e que ele não deve ter dados pessoais, atualizar o `CLAUDE.md`, o `CHANGELOG.md` e o `todo.md`, e rodar as quatro verificações.
+- [x] Instalar o `google-genai` e tirar o `anthropic`, o `pricing.py` e tudo que calcula custo. Na configuração, `GEMINI_API_KEY` obrigatória, como `SecretStr` (valor de mentira no `.env.example` e nos testes), e `GEMINI_MODEL`, com padrão `gemini-3.5-flash-lite`. A chave vai explícita para o SDK, que também lê `GOOGLE_API_KEY` do ambiente. O erro de configuração cita só o nome da variável.
+- [x] Comparar no SDK o `generateContent` (que a documentação chama de legado) com a Interactions API e escolher a que aceita JSON schema e não guarda a conversa no Google (na Interactions, `store=false` explícito, porque o padrão guarda). Registrar a escolha e o motivo como proposta. Montar o pedido: instruções e catálogo na instrução de sistema, vaga só na mensagem do usuário com o escape atual, JSON com schema fechado (campo nulo como `["string", "null"]`), raciocínio `medium` explícito, sem `temperature`, `top_p`, `top_k` nem prefill.
+- [x] Implementar o cliente do Gemini atrás do `ModelClient`, criado uma vez e fechado ao desligar a API. Ler o motivo de término antes do texto: bloqueio de segurança, corte por limite, resposta sem candidato, só com raciocínio ou que não é JSON viram 502. Registrar os tokens (entrada, saída, raciocínio e cache) e a duração, também em resposta descartada.
+- [x] Manter os erros de hoje: demora 504 (60 s no total, contando as novas tentativas), resposta inválida 502 e serviço indisponível, chave inválida ou cota esgotada (429) 503. Não insistir quando a cota do dia acabou. Nada da vaga, da resposta, da chave ou do corpo do erro no log nem em `__context__`. Testar cada falha com transporte falso, inclusive 429 por minuto e por dia.
+- [x] Bloquear por país antes de chamar o modelo (e antes de ler o corpo, se for simples), pelo header `x-vercel-ip-country`: EEE (27 da UE, IS, LI e NO), GB, CH e os códigos próprios de territórios que fazem parte da UE (GF, GP, MQ, RE, YT, MF, AX). Lista em constante, com a fonte (https://ai.google.dev/gemini-api/terms) e a data. País ausente ou inválido é bloqueado, e só uma configuração explícita libera fora de produção. Erro 403 `region_not_available`: "Esta análise ainda não está disponível no seu país. O resto do portfólio funciona normalmente." O país não vai para o log.
+- [x] Criar `GET /analyses/availability` (nome é proposta), que diz se o país é atendido, com `Cache-Control: no-store`, para a tela avisar antes de a pessoa colar a vaga. Documentar que o navegador precisa chamar a API direto: um intermediário trocaria o país do visitante pelo do servidor.
+- [x] Trocar os testes que restarem da Anthropic, avisar no README que no plano grátis o Google pode usar o texto da vaga e que ele não deve ter dados pessoais, atualizar o `CLAUDE.md`, o `CHANGELOG.md` e o `todo.md`, e rodar as quatro verificações.
 
 Pronto quando: a rota usa o Gemini atrás do `ModelClient`, os países bloqueados recebem 403 sem nenhum pedido ao modelo, não sobra referência à Anthropic no código nem nas dependências, nenhum teste acessa a rede e as quatro verificações passam.
+Resultado: cliente do Gemini, bloqueio por país e rota de disponibilidade prontos; 552 testes passando; as quatro verificações verdes. Conferida com o uvicorn e um servidor falso local; o Gemini de verdade ainda não foi chamado. Decisões e propostas em `docs/decisoes/analise.md`.
 
 ## Etapa 7 — Avaliação
 Branch: `feat/evaluation`
@@ -155,6 +156,7 @@ Branch: `chore/deploy`
 - [ ] Criar o ponto de entrada e, se for preciso, o `vercel.json`, em projeto separado do site, no plano grátis.
 - [ ] O autor cadastra as variáveis de ambiente na Vercel (chave do Gemini e demais obrigatórias), sem colocar valores no git.
 - [ ] Publicar a API, com o ok do autor.
+- [ ] Conferir, com a API no ar, que a Vercel sobrescreve um `x-vercel-ip-country` enviado pelo cliente.
 - [ ] Rodar o teste de fumaça sem gastar crédito: `GET /health`, a rota de análise com vaga vazia (422 em pt-BR) e o cabeçalho de CORS da origem permitida.
 - [ ] Registrar a URL da API e como publicar de novo no README, e anotar a decisão sobre quando o repositório fica público (decidir com o autor).
 - [ ] Rodar as quatro verificações e atualizar o `CHANGELOG.md`, o `todo.md` e o `CLAUDE.md`.
