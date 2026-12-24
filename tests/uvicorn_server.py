@@ -1,10 +1,11 @@
 """Apoio dos testes com o uvicorn de verdade: sobe a API num processo e grava o log num arquivo."""
 
+import os
 import socket
 import subprocess
 import sys
 import time
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -39,8 +40,11 @@ def _wait_until_up(base_url: str, process: subprocess.Popen[bytes]) -> None:
 
 
 @contextmanager
-def run_uvicorn(factory: str, log_path: Path) -> Iterator[str]:
-    """Sobe `factory` (`módulo:função`) numa porta livre e entrega o endereço."""
+def run_uvicorn(
+    factory: str, log_path: Path, env: Mapping[str, str] | None = None
+) -> Iterator[str]:
+    """Sobe `factory` (`módulo:função`) numa porta livre e entrega o endereço. `env` soma
+    variáveis ao ambiente do processo."""
     port = _free_port()
     with log_path.open("wb") as log_file:
         process = subprocess.Popen(  # noqa: S603
@@ -56,6 +60,7 @@ def run_uvicorn(factory: str, log_path: Path) -> Iterator[str]:
                 str(port),
             ],
             cwd=PROJECT_ROOT,
+            env={**os.environ, **(env or {})},
             stdout=log_file,
             stderr=subprocess.STDOUT,
         )

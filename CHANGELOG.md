@@ -48,6 +48,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - `DailyQuotaExhaustedError`, `check_model_text` e `THINKING_LEVEL`, peças da API reaproveitadas pela avaliação; a rota responde igual (`6f9b823`).
 - Avaliação com o Gemini: respostas e relatórios das 8 vagas de ajuste (`16f363b`) e das 4 reservadas (`305b869`), com as quatro metas atingidas nos dois grupos. Relatório em `docs/avaliacao.md`, com o limite do status `partial`.
 - Registro do teste de duas regras de `partial` nas instruções, descartado (`9f4cb7b`).
+- Limite de 10 análises por visitante e de 150 no total por dia, com contagem no Redis da Upstash por REST. O visitante é o IP (com HMAC de dia + IP, sem IP em log). O dia vira à meia-noite de America/Los_Angeles, com função pura da regra dos EUA (`3a113a4`).
+- Corpo acima de 128 KB recebe 413 `body_too_large`, por middleware ASGI puro dentro do CORS (`3a113a4`).
+- Variáveis `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` e `USAGE_HMAC_SECRET`, obrigatórias fora de ambiente local (`3a113a4`).
+- Testes de integração em `tests/integration/`, com o uvicorn de verdade, IA falsa e Redis falso por HTTP, no `pytest` comum (`3a113a4`).
 
 ### Alterado
 
@@ -55,6 +59,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - O pedido vai com `store=False`, e a API não insiste quando a cota do dia acabou (`b1a9672`).
 - O log de cada chamada mostra os tokens de raciocínio e não tem mais custo (`b1a9672`).
 - README com o aviso de que o Google pode usar o texto da vaga no plano grátis (`b1a9672`).
+- Análise acima do limite do visitante ou do dia: 429 `rate_limited` e 503 `daily_limit_reached`. `DailyQuotaExhaustedError` ganhou o mesmo código (`3a113a4`).
+- `GET /analyses/availability` ganhou o campo `reason` (`"region"`, `"daily_limit"` ou nulo) (`3a113a4`).
+- Falha da contagem não derruba a análise: fica um aviso no log só com o tipo do erro (`3a113a4`).
 
 ### Removido
 

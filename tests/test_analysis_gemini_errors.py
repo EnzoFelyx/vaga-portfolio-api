@@ -10,6 +10,7 @@ from app.errors.exceptions import (
     ModelTimeoutError,
     ModelUnavailableError,
 )
+from app.errors.messages import ErrorCode
 from tests.gemini_fakes import (
     PROVIDER_MARKER,
     SAMPLE_REQUEST,
@@ -181,10 +182,10 @@ def test_429_por_dia_nao_tenta_de_novo(caplog: pytest.LogCaptureFixture) -> None
     _assert_nothing_leaked(info.value, caplog)
 
 
-def test_429_por_dia_e_um_modelo_indisponivel_para_a_rota() -> None:
+def test_429_por_dia_e_um_modelo_indisponivel_com_o_codigo_do_teto_do_dia() -> None:
     assert issubclass(DailyQuotaExhaustedError, ModelUnavailableError)
     assert DailyQuotaExhaustedError("x").status_code == ModelUnavailableError("x").status_code
-    assert DailyQuotaExhaustedError("x").code == ModelUnavailableError("x").code
+    assert DailyQuotaExhaustedError("x").code == ErrorCode.DAILY_LIMIT_REACHED
 
 
 def test_429_por_minuto_esgotado_nao_e_cota_do_dia() -> None:

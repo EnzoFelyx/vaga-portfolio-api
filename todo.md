@@ -10,7 +10,7 @@
 | 6. Troca para o Gemini grátis e bloqueio por país | concluída |
 | 7. Avaliação: script | concluída |
 | 8. Avaliação: rodada com o Gemini | concluída |
-| 9. Publicação: proteção e testes de integração | pendente |
+| 9. Publicação: proteção e testes de integração | concluída |
 | 10. Publicação: API no ar | pendente |
 
 ## Etapa 1 — Projeto e rota de saúde
@@ -162,22 +162,35 @@ Pronto quando: o commit das metas vem antes do relatório, o relatório mostra a
 
 ## Etapa 9 — Publicação: proteção e testes de integração
 Branch: `feat/protection-integration`
-- [ ] Criar o limite de uso por visitante, com resposta 429 no formato único e mensagem em pt-BR (decidir com o autor: regra da própria Vercel ou no código, e onde guardar a contagem, já que o projeto não tem banco).
-- [ ] Rever o teto de gasto (decidir com o autor: no plano grátis não há custo, mas a cota do dia pode acabar) e confirmar o tamanho máximo do corpo e o tempo limite da chamada ao modelo.
-- [ ] Testar o limite de uso e o teto de gasto, incluindo a mensagem amigável ao estourar.
-- [ ] Criar os testes de integração contra o serviço rodando de verdade, trocando só o modelo pago por um falso: saúde, análise com sucesso, vaga vazia, curta, no limite de tamanho e com acentos, 422, rota inexistente, CORS e 429.
-- [ ] Rodar os testes de integração no GitHub Actions (decidir com o autor: no mesmo workflow ou em outro).
-- [ ] Fazer a varredura final: logs sem texto da vaga nem chave, `.env` fora do git e README atualizado com limites e variáveis.
-- [ ] Rodar as quatro verificações e os testes de integração, e atualizar o `CHANGELOG.md` e o `todo.md`.
-Pronto quando: os testes de integração passam contra o serviço rodando sem gastar crédito, o limite de uso responde 429 e as quatro verificações passam no GitHub.
+
+Escolhas aprovadas pelo autor em 2026-12-24; registrar em `docs/decisoes/protecao.md`. Sem dependência nova de produção. Nunca abrir nem ler o `.env`.
+
+- [x] Configuração: `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` e `USAGE_HMAC_SECRET` em `app/config.py` (token e segredo como `SecretStr`). Obrigatórias fora de `LOCAL_ENVIRONMENTS`: sem elas (ou vazias) a API não liga, e o `ConfigError` cita o nome de cada uma. Em `development` e `test` são opcionais e, sem as três, a contagem fica desligada; só parte delas é erro. Atualizar `.env.example`. Nos testes, montar `Settings` sem ler o `.env`.
+- [x] Contagem em `app/usage/`, com os limites (10 por visitante e 150 no total, por dia) em `app/limits.py`, com o motivo: até 3 tentativas por análise, 150 x 3 = 450, abaixo de 500 chamadas por dia (número relatado por usuário, não oficial).
+  - Dia: vira à meia-noite de America/Los_Angeles. O `zoneinfo` falha sem tzdata no sistema, então use função pura com a regra dos EUA (horário de verão do 2º domingo de março às 10h UTC ao 1º domingo de novembro às 9h UTC), testada contra o `zoneinfo`. O dia é calculado uma vez por pedido.
+  - Visitante: IP de `x-vercel-forwarded-for`, depois `x-real-ip`; IPv6 agrupado em /64 (IPv4 mapeado em IPv6 conta como IPv4); sem IP válido, um balde comum. A chave é HMAC-SHA256 de dia + IP com o segredo. IP nunca em log, erro ou chave.
+  - Redis da Upstash atrás de um `Protocol`, com `httpx2`: `POST {url}/multi-exec`, `Authorization: Bearer`, corpo `[["INCR", chave], ["EXPIREAT", chave, <fim do dia + 1 h>]]`; a resposta é `[{"result": 1}, {"result": 1}]`. Um erro pode vir com HTTP 200, em `{"error": ...}` ou dentro de um item. Limite de 1 s no total de cada chamada (`asyncio.timeout`).
+  - Primeiro o visitante; só se ele passar, uma segunda transação conta o total. A decisão usa o número devolvido pelo `INCR`, nunca ler e depois gravar.
+  - Se a contagem falhar por qualquer motivo, a análise continua, com um aviso no log só com o tipo do erro.
+- [x] Ligar na rota: contar dentro de `create_analysis`, logo antes da IA, e não num `Depends` (ele roda antes da validação do corpo). Texto inválido, país bloqueado e corpo grande não contam; falha do Gemini conta. Visitante no limite: 429 `rate_limited`, "Você chegou ao limite de 10 análises por hoje. Tente de novo amanhã." (número vindo da constante). Teto do dia: 503 `daily_limit_reached`, "As análises de hoje acabaram. Tente de novo amanhã."; o mesmo código em `DailyQuotaExhaustedError`, que continua subclasse de `ModelUnavailableError` porque a avaliação a usa.
+- [x] `GET /analyses/availability` ganha `reason` (`"region"`, `"daily_limit"` ou nulo). O país vem primeiro e, bloqueado, nem lê a contagem; o teto é lido com `GET`, sem incrementar; se a leitura falhar, disponível.
+- [x] Corpo acima de 128 KB: 413 `body_too_large` por middleware ASGI puro, dentro do CORS. Recusa pelo `Content-Length` e também conta os bytes que chegam (sem o cabeçalho ou com ele mentindo): lê até o limite e repassa o corpo à rota. Não levantar exceção no `receive`, porque o FastAPI a transforma em 400. Os 60 s da análise ficam como estão.
+- [x] Testes de integração em `tests/integration/`, contra o uvicorn de verdade (`tests/uvicorn_server.py`), com IA falsa e Redis falso local por HTTP: saúde, sucesso, vaga vazia, curta, no limite e com acentos, 422, 404, CORS e pré-voo, 429 na 11ª, 503 na 151ª, pedidos simultâneos, corpo grande com e sem `Content-Length`, falha da contagem, e nenhum IP, segredo nem texto da vaga no log. Rodam no `uv run pytest` comum, então o `ci.yml` já os cobre, sem gastar cota.
+- [x] Varredura final (logs, `.env` fora do git), README com limites, códigos de erro e variáveis, quatro verificações, `CHANGELOG.md`, `todo.md` e mapa do `CLAUDE.md`.
+
+Pronto quando: os testes de integração passam contra o serviço rodando sem gastar cota, a 11ª análise do visitante responde 429, a 151ª do dia responde 503 e as quatro verificações passam.
 
 ## Etapa 10 — Publicação: API no ar
 Branch: `chore/deploy`
 - [ ] Conferir de novo que a Vercel aceita a versão do Python fixada no `requires-python`.
 - [ ] Criar o ponto de entrada e, se for preciso, o `vercel.json`, em projeto separado do site, no plano grátis.
-- [ ] O autor cadastra as variáveis de ambiente na Vercel (chave do Gemini e demais obrigatórias), sem colocar valores no git.
+- [ ] O autor cria o banco Redis grátis na Upstash e cadastra as variáveis de ambiente na Vercel (chave do Gemini, as três da contagem e demais obrigatórias), sem colocar valores no git.
+- [ ] O autor confere no AI Studio o limite diário real do Gemini; se for menor que 450 chamadas, baixar o teto de 150 análises.
+- [ ] Avaliar um toque semanal no banco da Upstash: o grátis é apagado após cerca de 30 dias sem uso.
+- [ ] Avaliar uma regra extra de limite no firewall da Vercel.
+- [ ] Lembrete, antes de publicar: o autor cria a conta grátis na Cloudflare, para o captcha Turnstile. É só a conta; o captcha terá etapa própria, com outro ok (pedido do autor, 2026-12-24).
 - [ ] Publicar a API, com o ok do autor.
-- [ ] Conferir, com a API no ar, que a Vercel sobrescreve um `x-vercel-ip-country` enviado pelo cliente.
+- [ ] Conferir, com a API no ar, que a Vercel sobrescreve `x-vercel-ip-country`, `x-vercel-forwarded-for` e `x-real-ip` enviados pelo cliente.
 - [ ] Rodar o teste de fumaça sem gastar crédito: `GET /health`, a rota de análise com vaga vazia (422 em pt-BR) e o cabeçalho de CORS da origem permitida.
 - [ ] Registrar a URL da API e como publicar de novo no README, e anotar a decisão sobre quando o repositório fica público (decidir com o autor).
 - [ ] Rodar as quatro verificações e atualizar o `CHANGELOG.md`, o `todo.md` e o `CLAUDE.md`.

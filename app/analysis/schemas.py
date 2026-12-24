@@ -36,6 +36,8 @@ class AvailabilityResponse(BaseModel):
     """Diz se a análise é oferecida no país da pessoa (`GET /analyses/availability`)."""
 
     available: bool
+    # Por que não está disponível: `region` (país) ou `daily_limit` (teto do dia); nulo se está.
+    reason: Literal["region", "daily_limit"] | None = None
 
 
 class AnalysisRequest(BaseModel):

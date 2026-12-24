@@ -34,7 +34,7 @@ INVENTED_MEETS = raw_response(
         (ModelTimeoutError(), 504, ErrorCode.MODEL_TIMEOUT),
         (ModelUnavailableError(), 503, ErrorCode.MODEL_UNAVAILABLE),
         (InvalidModelResponseError("fora do schema"), 502, ErrorCode.MODEL_INVALID_RESPONSE),
-        (DailyQuotaExhaustedError(), 503, ErrorCode.MODEL_UNAVAILABLE),
+        (DailyQuotaExhaustedError(), 503, ErrorCode.DAILY_LIMIT_REACHED),
     ],
     ids=["timeout", "indisponível", "resposta inválida", "cota do dia"],
 )
