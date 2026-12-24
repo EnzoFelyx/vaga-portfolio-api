@@ -84,14 +84,25 @@ Resultado: contrato, erros `text_too_long` e `text_too_short`, modelo falso e co
 
 ## Etapa 5 — Análise da vaga: chamada ao modelo e rota
 Branch: `feat/analysis-endpoint`
-- [ ] Instalar o cliente da Anthropic (decidir com o autor: SDK oficial ou `httpx`), adicionar `ANTHROPIC_API_KEY` como variável obrigatória na configuração e fixar o modelo `claude-haiku-5-5` na configuração. Conferir a assinatura no pacote instalado. Até a conta existir (etapa 6), o `.env` local usa um valor de mentira.
-- [ ] Implementar o cliente real atrás do `Protocol`: instruções fixas separadas do texto da vaga, que vai num bloco próprio e nunca é tratado como ordem; resposta em formato fechado (decidir com o autor: uso de ferramenta ou JSON); tempo limite na chamada.
-- [ ] Registrar tokens e custo de cada chamada, sem registrar o texto da vaga.
-- [ ] Criar o `service.py` que monta o pedido com o catálogo inteiro, chama o modelo, valida a resposta e confere os trechos.
-- [ ] Criar a rota POST no `router.py`, com o modelo entregue por `Depends`, e mapear as falhas (tempo esgotado, resposta inválida, erro do provedor) para o formato único de erro, com código HTTP certo e mensagem em pt-BR.
-- [ ] Testar com o modelo falso: resposta correta, trecho inventado, resposta fora do formato, falha do provedor, texto da vaga que tenta dar ordens ao modelo, e que o texto da vaga não aparece nos logs. Garantir que nenhum teste chama o modelo de verdade.
-- [ ] Rodar as quatro verificações, atualizar o README, o `CHANGELOG.md` e o `todo.md`.
-Pronto quando: a rota devolve os requisitos com status, trecho e link só com trechos conferidos, as falhas saem no formato único, nenhum teste gasta crédito e as quatro verificações passam.
+
+Escolhas aprovadas pelo autor em 2026-12-24:
+- SDK oficial `anthropic` (cliente assíncrono), dependência de produção. Modelo `claude-haiku-5-5`, fixado na configuração. O `pypdf` continua só em desenvolvimento.
+- Resposta por structured outputs: `output_config` com `format` de JSON schema, validada de novo por `parse_model_response`. Esforço `medium`, explícito. Sem ferramenta, sem prefill, sem `temperature`, `top_p` ou `top_k`, sem `budget_tokens` e sem `fallbacks`: o Haiku 5.5 recusa ou não aceita.
+- Pedido: instruções fixas e catálogo só no idioma pedido, em ordem estável, com `cache_control`. A vaga vai no fim, na mensagem do usuário, num bloco delimitado, e é tratada como dado, nunca como ordem.
+- Tempo limite de 60 s no total da chamada, contando as novas tentativas do SDK.
+- Só modelo falso ou transporte falso: nenhum teste chama a rede, nenhuma chave de verdade, nenhum crédito de API.
+
+Os nomes, os status HTTP e as mensagens dos três erros novos, e todo detalhe que não está nestas escolhas, vão para `docs/decisoes/analise.md` como "proposta, aguarda o ok do autor", nunca como decisão dele.
+
+- [ ] Instalar o `anthropic` e conferir nomes e assinaturas no pacote instalado, nunca de memória. Na configuração, criar `ANTHROPIC_API_KEY` obrigatória, como `SecretStr`, e o modelo. O `.env.example` e os testes usam um valor de mentira, e o erro de configuração cita só o nome da variável.
+- [ ] Mudar o `ModelClient` para receber o que o pedido precisa e devolver o texto mais o uso de tokens, e atualizar o modelo falso junto. Criar a função pura que monta o pedido, com as escolhas acima: o texto da vaga não pode fechar o delimitador, e as instruções pedem trecho literal com sentido, copiado de uma única prova, e `not_found` na dúvida. Testar que o mesmo idioma gera sempre o mesmo prefixo e que a vaga fica fora dele.
+- [ ] Implementar o cliente real atrás do `Protocol`, criado uma vez e fechado ao desligar a API. Ler o `stop_reason` antes do conteúdo e escolher os blocos por tipo, porque a resposta pode ter bloco de raciocínio. Recusa, resposta cortada por `max_tokens` e formato inválido viram o erro de resposta inválida. `max_tokens` com folga, com o motivo num comentário. Testar com transporte falso, conferindo o corpo do pedido e o limite de 60 s com novas tentativas.
+- [ ] Criar três códigos de erro, com mensagem em pt-BR: demora (504), resposta inválida ou recusada (502) e serviço indisponível, sem crédito, limite ou chave inválida (503). Testar cada falha do provedor.
+- [ ] Registrar em cada chamada os tokens (entrada, saída, leitura e gravação de cache), o custo estimado e a duração. Nunca registrar o texto da vaga, a resposta, a chave nem o corpo do erro do provedor. Preço em constante, com fonte e data: US$ 0,10 (entrada) e US$ 0,50 (saída) por milhão, até 100 mil tokens de entrada; leitura de cache 0,1x e gravação de 5 minutos 1,25x o preço da entrada.
+- [ ] Criar o `service.py`, que junta catálogo, modelo, validação e conferência dos trechos, e a rota `POST /analyses` no `router.py`, com o cliente entregue por `Depends`. Testar: resposta correta, trecho inventado, resposta fora do formato, falha do provedor, vaga que tenta dar ordens ao modelo ou fechar o delimitador, e que o texto da vaga e a chave não aparecem na resposta de erro nem no log, também com exceção inesperada.
+- [ ] Rodar as quatro verificações e atualizar o README, o `CHANGELOG.md`, o `CLAUDE.md` e o `todo.md`.
+
+Pronto quando: a rota devolve os requisitos com status, trecho e link só com trechos conferidos, as falhas saem no formato único, nenhum teste acessa a rede nem gasta crédito e as quatro verificações passam.
 
 ## Etapa 6 — Avaliação
 Branch: `feat/evaluation`
