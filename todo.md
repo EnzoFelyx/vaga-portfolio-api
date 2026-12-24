@@ -9,7 +9,7 @@
 | 5. Análise da vaga: chamada ao modelo e rota | concluída |
 | 6. Troca para o Gemini grátis e bloqueio por país | concluída |
 | 7. Avaliação: script | concluída |
-| 8. Avaliação: rodada com o Gemini | pendente |
+| 8. Avaliação: rodada com o Gemini | concluída |
 | 9. Publicação: proteção e testes de integração | pendente |
 | 10. Publicação: API no ar | pendente |
 
@@ -148,13 +148,16 @@ Pronto quando: o script roda de ponta a ponta com o modelo falso, continua de on
 
 ## Etapa 8 — Avaliação: rodada com o Gemini
 Branch: `feat/evaluation-run`
-- [ ] Criar a chave grátis do Gemini num projeto do Google separado do usado pelo Orion, porque o limite de uso é por projeto (ação do autor).
+- [x] Criar a chave grátis do Gemini num projeto do Google separado do usado pelo Orion, porque o limite de uso é por projeto (ação do autor).
 - [x] Escrever as 12 vagas com o status certo de cada requisito, incluindo 2 pegadinhas, sem dados pessoais, 8 para ajuste e 4 reservadas, com uma pegadinha em cada grupo (`dc29587`).
 - [x] Gravar as metas em `evaluation/metas.md`, antes de rodar (`dc29587`).
 - [x] Confirmar com o autor as regras de contagem de `docs/decisoes/avaliacao.md`, antes da primeira chamada (2026-12-24).
-- [ ] Rodar nas 8 vagas de ajuste. Se alguma meta falhar, ajustar as instruções e rodar de novo só nelas, sem mudar as metas, e registrar a decisão do autor com data em `docs/decisoes/`.
-- [ ] Rodar uma única vez nas 4 vagas reservadas, sem ajustar nada depois, e gerar o relatório em `docs/` com os dois grupos separados, as metas, os erros por vaga e o total de tokens.
-- [ ] Rodar as quatro verificações e atualizar o `CHANGELOG.md` e o `todo.md`.
+- [x] Rodar nas 8 vagas de ajuste. Se alguma meta falhar, ajustar as instruções e rodar de novo só nelas, sem mudar as metas, e registrar a decisão do autor com data em `docs/decisoes/`.
+- [x] Rodar uma única vez nas 4 vagas reservadas, sem ajustar nada depois, e gerar o relatório em `docs/` com os dois grupos separados, as metas, os erros por vaga e o total de tokens.
+- [x] Rodar as quatro verificações e atualizar o `CHANGELOG.md` e o `todo.md`.
+
+Resultado: as quatro metas atingidas nos dois grupos (129 de 144 nas de ajuste e 66 de 72 nas reservadas). Limite conhecido: nenhum `partial` certo. Relatório em `docs/avaliacao.md`.
+
 Pronto quando: o commit das metas vem antes do relatório, o relatório mostra as quatro metas contra o resultado de cada grupo e o total de tokens, e as quatro verificações passam.
 
 ## Etapa 9 — Publicação: proteção e testes de integração

@@ -94,7 +94,7 @@ A saída é estável (mesma entrada, mesmo arquivo). O script falha se achar um 
 
 ## Avaliação da análise
 
-`scripts/evaluate.py` roda as 12 vagas de teste (`evaluation/jobs.json`: 8 de ajuste, `tuning`, e 4 reservadas, `held_out`) contra o modelo e compara com o gabarito. As metas estão em `evaluation/metas.md`. Usa o mesmo pedido e o mesmo cliente da API. A chave vem da variável de ambiente `GEMINI_API_KEY`; o script não lê o `.env` sozinho, por isso os comandos usam `--env-file .env`, que também traz o `GEMINI_MODEL`, se houver. Sem a chave, só a simulação e o relatório funcionam.
+`scripts/evaluate.py` roda as 12 vagas de teste (`evaluation/jobs.json`: 8 de ajuste, `tuning`, e 4 reservadas, `held_out`) contra o modelo e compara com o gabarito. As metas estão em `evaluation/metas.md`, e o resultado, com as limitações, em [docs/avaliacao.md](docs/avaliacao.md). Usa o mesmo pedido e o mesmo cliente da API. A chave vem da variável de ambiente `GEMINI_API_KEY`; o script não lê o `.env` sozinho, por isso os comandos usam `--env-file .env`, que também traz o `GEMINI_MODEL`, se houver. Sem a chave, só a simulação e o relatório funcionam.
 
 ```sh
 uv run --env-file .env python -m scripts.evaluate --simular        # quantas chamadas, e o tempo só de espera
