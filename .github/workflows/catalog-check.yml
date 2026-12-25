@@ -28,3 +28,19 @@ jobs:
       # A lista aparece na mensagem do teste. Para atualizar: `uv run python -m scripts.generate_catalog`.
       - name: Compare catalog with the site
         run: uv run pytest -m network
+
+  # O Redis grátis da Upstash é apagado após cerca de 30 dias sem pedido. Esta rota lê a contagem
+  # do dia e nada mais: não chama a IA nem gasta o limite de ninguém. Só roda depois de a API estar
+  # no ar, com a variável `API_URL` cadastrada no repositório (Settings > Variables).
+  keep-redis-alive:
+    if: vars.API_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # `region` quer dizer que a API nem leu a contagem.
+      - name: Read today's usage through the API
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          curl --fail --silent --show-error --max-time 30 "$API_URL/analyses/availability" \
+            | jq --exit-status '.reason != "region"'
