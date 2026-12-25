@@ -206,19 +206,22 @@ Pronto quando: em produção um pedido sem captcha válido responde 403 sem gast
 Branch: `chore/deploy-setup`
 - [x] Conferir de novo que a Vercel aceita a versão do Python fixada no `requires-python`.
 - [x] Criar o ponto de entrada e, se for preciso, o `vercel.json`, em projeto separado do site, no plano grátis.
-- [ ] O autor cria o banco Redis grátis na Upstash e cadastra as variáveis de ambiente na Vercel (chave do Gemini, as três da contagem e demais obrigatórias), sem colocar valores no git.
-- [ ] O autor confere no AI Studio o limite diário real do Gemini; se for menor que 450 chamadas, baixar o teto de 150 análises.
-- [ ] Lembrete, antes de publicar: o autor cria a conta grátis na Cloudflare e o widget do Turnstile com o domínio do site, e cadastra `TURNSTILE_SECRET_KEY` na Vercel (pedido do autor, 2026-12-24).
+- [x] O autor cria o banco Redis grátis na Upstash e cadastra as variáveis de ambiente na Vercel (chave do Gemini, as três da contagem e demais obrigatórias), sem colocar valores no git.
+- [x] O autor confere no AI Studio o limite diário real do Gemini; se for menor que 450 chamadas, baixar o teto de 150 análises.
+- [x] Lembrete, antes de publicar: o autor cria a conta grátis na Cloudflare e o widget do Turnstile com o domínio do site, e cadastra `TURNSTILE_SECRET_KEY` na Vercel (pedido do autor, 2026-12-24).
 - [x] Avaliar um toque semanal no banco da Upstash: o grátis é apagado após cerca de 30 dias sem uso.
 - [x] Avaliar uma regra extra de limite no firewall da Vercel.
 Pronto quando: as contas e as variáveis existem na Vercel, o ponto de entrada está no repositório e as conferências estão registradas.
 
 ## Etapa 12 — Publicação: API no ar
 Branch: `chore/deploy`
-- [ ] Publicar a API, com o ok do autor.
-- [ ] Conferir, com a API no ar, que a Vercel sobrescreve `x-vercel-ip-country`, `x-vercel-forwarded-for` e `x-real-ip` enviados pelo cliente.
-- [ ] Criar a regra de limite no firewall da Vercel e a variável `API_URL` no GitHub (`docs/decisoes/publicacao.md`).
-- [ ] Rodar o teste de fumaça sem gastar crédito: `GET /health`, a rota de análise com vaga vazia (422 em pt-BR) e o cabeçalho de CORS da origem permitida.
-- [ ] Registrar a URL da API e como publicar de novo no README, e anotar a decisão sobre quando o repositório fica público (decidir com o autor).
-- [ ] Rodar as quatro verificações e atualizar o `CHANGELOG.md`, o `todo.md` e o `CLAUDE.md`.
+- [x] Publicar a API, com o ok do autor.
+- [x] Conferir, com a API no ar, que a Vercel sobrescreve `x-vercel-ip-country` enviado pelo cliente.
+- [ ] Conferir o mesmo para `x-vercel-forwarded-for` e `x-real-ip`.
+- [x] Criar a regra de limite no firewall da Vercel e a variável `API_URL` no GitHub (`docs/decisoes/publicacao.md`).
+- [x] Rodar o teste de fumaça sem gastar crédito: `GET /health` e a rota de análise com texto curto (422 em pt-BR).
+- [x] Fazer uma análise de verdade pela página do site, com captcha, contagem e Gemini.
+- [x] Registrar a URL da API e como publicar de novo no README.
+- [ ] Decidir com o autor quando o repositório fica público.
+- [x] Atualizar o `CHANGELOG.md`, o `todo.md` e o `CLAUDE.md`; as quatro verificações rodam no CI do PR.
 Pronto quando: a API responde no ar, o teste de fumaça passa sem gastar crédito e as quatro verificações passam.
