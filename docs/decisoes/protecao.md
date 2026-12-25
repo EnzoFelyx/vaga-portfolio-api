@@ -4,7 +4,7 @@ Decisões de limite de uso, contagem e corpo grande. Código em `app/usage/`, `a
 
 ## Decisões do autor (2026-12-24)
 
-- **Limites por dia:** 10 análises por visitante e 150 no total (`app/limits.py`). Motivo: até 3 tentativas ao Gemini por análise, 150 x 3 = 450, abaixo de 500 chamadas por dia (número relatado por usuário, não oficial; conferir no AI Studio na etapa 11).
+- **Limites por dia:** 10 análises por visitante e 150 no total (`app/limits.py`). Motivo: até 3 tentativas ao Gemini por análise, 150 x 3 = 450, abaixo de 500 chamadas por dia (conferido no AI Studio em 2026-12-24).
 - **Dia:** vira à meia-noite de America/Los_Angeles, quando a cota do Gemini zera. Função pura com a regra dos EUA (horário de verão do 2º domingo de março, 10h UTC, ao 1º domingo de novembro, 9h UTC), porque o `zoneinfo` falha sem tzdata no sistema. Testada contra o `zoneinfo`. O dia é calculado uma vez por pedido.
 - **Visitante:** IP de `x-vercel-forwarded-for`, depois `x-real-ip`. IPv6 agrupado em /64; IPv4 mapeado em IPv6 conta como IPv4; sem IP válido, um balde comum. A chave é HMAC-SHA256 de dia + IP com `USAGE_HMAC_SECRET`. O IP nunca vai para log, erro nem chave.
 - **Redis da Upstash por REST**, atrás de um `Protocol` (`UsageStore`), com `httpx2`: `POST {url}/multi-exec` com `INCR` + `EXPIREAT` (fim do dia + 1 h); a leitura usa `GET`. Erro pode vir com HTTP 200, em `{"error": ...}` ou dentro de um item. Limite de 1 s por chamada (`asyncio.timeout`).
