@@ -26,4 +26,12 @@
 
 - `vercel build` (CLI 69.10.0) terminou com o Python 3.15 e sem dependência de desenvolvimento no pacote (86 MB de um limite de 500 MB).
 - O pacote gerado, ligado com chaves de mentira, respondeu certo em `/health`, na disponibilidade (Brasil e Alemanha), com texto vazio (422), sem captcha (403) e no pré-voo do CORS.
-- Falta conferir no ar: os cabeçalhos de país e de IP da Vercel, a Upstash, a Cloudflare e o Gemini de verdade (etapa 12).
+
+## Conferido no ar (etapa 12)
+
+- 2026-12-24 — API publicada pelo autor em `https://vaga-portfolio-api.vercel.app`, com as seis variáveis de produção. A página `/vaga` do site foi aberta no mesmo dia.
+- Regra "Limite da analise" criada no firewall, como recomendado acima, e variável `API_URL` cadastrada no GitHub. O workflow semanal rodou à mão e as duas tarefas passaram.
+- Limite do `gemini-3.5-flash-lite` no AI Studio: 500 chamadas por dia, acima das 450 do pior caso (150 análises com 3 tentativas). O teto de 150 continua.
+- Sem gastar a IA: `/health` 200; texto curto 422 `text_too_short`; sem captcha e com captcha inventado 403 `captcha_failed`; rota inexistente 404. Um `x-vercel-ip-country: DE` enviado pelo cliente foi ignorado: a Vercel sobrescreve o cabeçalho.
+- Primeira análise de verdade, feita pelo autor na página: 5 requisitos com prova e 2 "Não encontrei". No log, captcha, contagem no Redis e Gemini responderam sem aviso nem erro (6,4 s na IA).
+- Ainda não conferido no ar: `x-vercel-forwarded-for` e `x-real-ip` forjados, o cabeçalho do CORS (a página funciona, mas não foi medido à parte), o 429 da regra do firewall e o bloqueio a partir de um país real da lista.

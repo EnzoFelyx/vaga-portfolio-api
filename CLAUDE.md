@@ -17,6 +17,7 @@
 
 - 2026-12-24 — Projeto criado com `orion new`, área Backend (decisão do autor).
 - 2026-12-24 — A IA da análise é o Gemini no plano grátis, no lugar do Claude citado no briefing, com aviso para quem está no EEE, na Suíça e no Reino Unido (decisão do autor). Detalhes em `docs/decisoes/analise.md`, etapa 6.
+- 2026-12-24 — API no ar em `https://vaga-portfolio-api.vercel.app` (decisão do autor). Detalhes em `docs/decisoes/publicacao.md`.
 
 ## Mapa dos arquivos
 
@@ -43,7 +44,7 @@
 - `docs/decisoes/analise.md`: decisões e propostas da análise, da conferência dos trechos (etapa 4), da chamada ao modelo (etapa 5) e da troca para o Gemini, com o bloqueio por país (etapa 6).
 - `docs/decisoes/protecao.md`: decisões de proteção (limites, dia, visitante, Redis, 413) e limitações (etapa 9).
 - `docs/decisoes/captcha.md`: decisões do captcha Turnstile e o que a tela do site precisa fazer (etapa 10).
-- `docs/decisoes/publicacao.md`: decisões da publicação na Vercel, toque semanal na Upstash e limite no firewall (etapa 11).
+- `docs/decisoes/publicacao.md`: decisões da publicação na Vercel, toque semanal na Upstash, limite no firewall (etapa 11) e o que foi conferido no ar (etapa 12).
 - `docs/avaliacao.md`: relatório da avaliação com o Gemini (etapa 8): metas, erros e limitações.
 - `evaluation/`: avaliação (etapa 7). `jobs.json` e `metas.md` (aprovados, não mudam), `schemas.py`, `records.py` e `runs.py` (execuções em `results/`, retomada), `runner.py`, `linking.py` (com `links.json` à mão), `interpret.py`, `scoring.py`, `trap.py`, `report.py` e `session.py`. `scripts/evaluate.py` é a entrada. Uso no README; decisões em `docs/decisoes/avaliacao.md`.
 - `tests/`: testes (pytest), um arquivo por assunto. O marcador `network` (`pytest -m network`) acessa o site publicado e fica de fora do `pytest` comum (`addopts` no `pyproject.toml`). `tests/fake_model.py` é o modelo falso: nenhum teste chama o modelo de verdade. `tests/settings.py` monta a configuração de teste, com chave de mentira. `tests/integration/` sobe o uvicorn de verdade (`tests/uvicorn_server.py`) com a IA falsa (`tests/integration_app.py`) e o Redis falso por HTTP (`tests/fake_redis.py`); roda no `pytest` comum (etapa 9). `tests/fake_turnstile.py` é a Cloudflare falsa, por HTTP (etapa 10).
