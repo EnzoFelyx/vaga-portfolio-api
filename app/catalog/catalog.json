@@ -163,11 +163,11 @@
       "url": "https://enzofelyx-dev.vercel.app/sobre",
       "pt": {
         "title": "Habilidades · IA",
-        "text": "Claude Code, Agentes de IA, Engenharia de contexto, LLM no aparelho (Apple), IA em produção (estudando)"
+        "text": "Claude Code, Agentes de IA, Engenharia de contexto, LLM no aparelho (Apple), Avaliação de IA com metas"
       },
       "en": {
         "title": "Skills · AI",
-        "text": "Claude Code, AI agents, Context engineering, On-device LLM (Apple), AI in production (learning)"
+        "text": "Claude Code, AI agents, Context engineering, On-device LLM (Apple), AI evaluation with goals"
       }
     },
     {
@@ -189,11 +189,11 @@
       "url": "https://enzofelyx-dev.vercel.app/sobre",
       "pt": {
         "title": "Habilidades · Back-end e dados",
-        "text": "TypeScript, Node.js, Supabase, SQLite e Drizzle, SQL"
+        "text": "TypeScript, Node.js, Python e FastAPI, Supabase, SQLite e Drizzle, SQL"
       },
       "en": {
         "title": "Skills · Back end and data",
-        "text": "TypeScript, Node.js, Supabase, SQLite and Drizzle, SQL"
+        "text": "TypeScript, Node.js, Python and FastAPI, Supabase, SQLite and Drizzle, SQL"
       }
     },
     {
@@ -1953,8 +1953,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
-        "title": "Professional experience — Software Engineer, Independent Projects (open source) (Jun 2026 – Present, Remote)",
-        "text": "Built my development workflow around agents in Claude Code: versioned core rules shared across all projects, agents, commands and continuous learning, with strict typing, tests and documented decisions."
+        "title": "Professional experience — Software Engineer, Independent Projects (Jun 2026 – Present, Remote)",
+        "text": "Created SuperOrion, an AI agent orchestrator in TypeScript on top of Claude Code: it plans, runs and tests each step in an isolated environment, and nothing is published without my approval. Private code."
       }
     },
     {
@@ -1962,12 +1962,21 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
-        "title": "Professional experience — Software Engineer, Independent Projects (open source) (Jun 2026 – Present, Remote)",
-        "text": "Created my own installer for ECC (Everything Claude Code) with React Native and web profiles, cutting context from ~20.5k to ~11.9k tokens per message."
+        "title": "Professional experience — Software Engineer, Independent Projects (Jun 2026 – Present, Remote)",
+        "text": "Evaluated SuperOrion in Python, with hidden tests, against Claude Code alone: 7 of 7 tasks right for both, at 1.35 times the cost. Evaluation runs are traced with OpenTelemetry."
       }
     },
     {
       "id": "resume.en.professional-experience.10",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
+      "en": {
+        "title": "Professional experience — Mobile Developer, Freelance (Sep 2024 – Jun 2025)",
+        "text": "Built React Native and JavaScript mobile apps, from planning and business rules to Figma prototyping and implementation, including Voluntary.app and ExpressReading."
+      }
+    },
+    {
+      "id": "resume.en.professional-experience.11",
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
@@ -1980,8 +1989,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
-        "title": "Professional experience — Software Engineer, Independent Projects (open source) (Jun 2026 – Present, Remote)",
-        "text": "Shipped Lexi, an offline-first English dictionary with 370k words: feature-based Clean Architecture, SQLite and Drizzle, Supabase sync and 425 tests (87.7% coverage) running in CI."
+        "title": "Professional experience — Software Engineer, Independent Projects (Jun 2026 – Present, Remote)",
+        "text": "Created Orion Match, a Python and FastAPI service that compares a job description with my portfolio and shows the proof for each requirement: 91.7% correct in the final test (66 of 72 answers) and over a thousand automated tests."
       }
     },
     {
@@ -1989,8 +1998,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
-        "title": "Professional experience — Software Engineer, Independent Projects (open source) (Jun 2026 – Present, Remote)",
-        "text": "Developed Marketplace, a mobile e-commerce app with catalog, cart, checkout and orders: MVVM, Zustand, React Query and JWT with transparent token refresh."
+        "title": "Professional experience — Software Engineer, Independent Projects (Jun 2026 – Present, Remote)",
+        "text": "Shipped Lexi, an offline-first English dictionary with 370k words: feature-based Clean Architecture, SQLite and Drizzle, Supabase sync and 425 tests (87.7% coverage) running in CI."
       }
     },
     {
@@ -1998,8 +2007,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
-        "title": "Professional experience — Software Engineer, Independent Projects (open source) (Jun 2026 – Present, Remote)",
-        "text": "Created Memory Game, a memory card game with a dedicated animation layer on Reanimated 4 (11 hooks, springs as design tokens)."
+        "title": "Professional experience — Software Engineer, Independent Projects (Jun 2026 – Present, Remote)",
+        "text": "Developed Marketplace, a mobile e-commerce app with catalog, cart, checkout and orders: MVVM, Zustand, React Query and JWT with transparent token refresh."
       }
     },
     {
@@ -2007,8 +2016,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
-        "title": "Professional experience — Mobile Developer, Vendd (B2B sales management SaaS) (May 2025 – Jun 2026, Remote)",
-        "text": "Built the first version of the sales-funnel Kanban board, the company's core product, as part of the hiring process, then owned its evolution, maintenance and scaling on iOS and Android."
+        "title": "Professional experience — Software Engineer, Independent Projects (Jun 2026 – Present, Remote)",
+        "text": "Created Memory Game, a memory card game with a dedicated animation layer on Reanimated 4 (11 hooks, springs as design tokens)."
       }
     },
     {
@@ -2017,7 +2026,7 @@
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
         "title": "Professional experience — Mobile Developer, Vendd (B2B sales management SaaS) (May 2025 – Jun 2026, Remote)",
-        "text": "Optimized the board with Reanimated and Gesture Handler: from under 20 to 60 FPS, reordering after moving a card from 5 s to instant, and no more cards snapping back to their original position."
+        "text": "Built the first version of the sales-funnel Kanban board, the company's core product, as part of the hiring process, then owned its evolution, maintenance and scaling on iOS and Android."
       }
     },
     {
@@ -2026,7 +2035,7 @@
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
         "title": "Professional experience — Mobile Developer, Vendd (B2B sales management SaaS) (May 2025 – Jun 2026, Remote)",
-        "text": "Defined REST API contracts with the back end, implemented OAuth and Keychain authentication, and delivered native iOS and Android implementations."
+        "text": "Optimized the board with Reanimated and Gesture Handler: from under 20 to 60 FPS, reordering after moving a card from 5 s to instant, and no more cards snapping back to their original position."
       }
     },
     {
@@ -2035,7 +2044,7 @@
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
         "title": "Professional experience — Mobile Developer, Vendd (B2B sales management SaaS) (May 2025 – Jun 2026, Remote)",
-        "text": "Managed state with Redux Toolkit and React Query, built Design System components and took part in code reviews and technical decisions."
+        "text": "Defined REST API contracts with the back end, implemented OAuth and Keychain authentication, and delivered native iOS and Android implementations."
       }
     },
     {
@@ -2043,8 +2052,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
-        "title": "Professional experience — Mobile Developer, Freelance (Sep 2024 – Jun 2025)",
-        "text": "Built React Native and JavaScript mobile apps, from planning and business rules to Figma prototyping and implementation, including Voluntary.app and ExpressReading."
+        "title": "Professional experience — Mobile Developer, Vendd (B2B sales management SaaS) (May 2025 – Jun 2026, Remote)",
+        "text": "Managed state with Redux Toolkit and React Query, built Design System components and took part in code reviews and technical decisions."
       }
     },
     {
@@ -2053,7 +2062,7 @@
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
         "title": "Professional summary",
-        "text": "Software engineer focused on AI, with a strong mobile background in React Native and TypeScript. I built the core product of a B2B SaaS, where I took a Kanban board from under 20 to 60 FPS. Today AI agents sit at the center of my development workflow with Claude Code, and I'm studying LLMs, agents and how to take AI to production. MVVM and Clean Architecture, automated testing, fluent English (C1)."
+        "text": "Software engineer focused on AI, with a strong mobile background in React Native and TypeScript. I built the core product of a B2B SaaS, where I took a Kanban board from under 20 to 60 FPS. I created SuperOrion, an AI agent orchestrator for software development, and Orion Match, a live Python API powered by an LLM, both evaluated against goals written before running. MVVM and Clean Architecture, automated testing, fluent English (C1)."
       }
     },
     {
@@ -2062,7 +2071,7 @@
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
         "title": "Skills & competencies",
-        "text": "Hard Skills: TypeScript, JavaScript, Node.js, SQL, PHP, Claude Code, AI agents, context engineering, LLMs (learning), React Native, Expo, Expo Router, Reanimated, Gesture Handler, FlashList, push notifications (OneSignal), deep linking, Supabase, SQLite and Drizzle, Zustand, Redux Toolkit, React Query, Zod, Jest and Testing Library, GitHub Actions, MVVM and Clean Architecture, accessibility (WCAG AA)"
+        "text": "Hard Skills: TypeScript, JavaScript, Python, FastAPI, Node.js, SQL, PHP, Claude Code, AI agents, context engineering, LLM integration (Gemini), AI evaluation with goals, OpenTelemetry, React Native, Expo, Expo Router, Reanimated, Gesture Handler, FlashList, push notifications (OneSignal), deep linking, Supabase, SQLite and Drizzle, Zustand, Redux Toolkit, React Query, Zod, Jest and Testing Library, GitHub Actions, MVVM and Clean Architecture, accessibility (WCAG AA)"
       }
     },
     {
@@ -2079,8 +2088,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
-        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (open source) (jun/2026 – Atual, Remoto)",
-        "text": "Montei meu fluxo de desenvolvimento com agentes no Claude Code: regras centrais versionadas para todos os projetos, agentes, comandos e aprendizado contínuo, com tipagem estrita, testes e decisões documentadas."
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (jun/2026 – Atual, Remoto)",
+        "text": "Criei o SuperOrion, orquestrador de agentes de IA em TypeScript sobre o Claude Code: planeja, executa e testa cada etapa num ambiente isolado, e nada é publicado sem a minha aprovação. Código privado."
       }
     },
     {
@@ -2088,12 +2097,30 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
-        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (open source) (jun/2026 – Atual, Remoto)",
-        "text": "Criei um instalador próprio do ECC (Everything Claude Code) com perfis para React Native e web, que reduz o contexto de ~20,5 mil para ~11,9 mil tokens por mensagem."
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (jun/2026 – Atual, Remoto)",
+        "text": "Avaliei o SuperOrion em Python, com testes ocultos, contra o Claude Code sozinho: 7 de 7 tarefas certas nos dois, por 1,35 vez o custo. Registro as execuções da avaliação com OpenTelemetry."
       }
     },
     {
       "id": "resume.pt.experiencia-profissional.10",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Desenvolvedor Mobile, Vendd (SaaS B2B de gestão de vendas) (mai/2025 – jun/2026, Remoto)",
+        "text": "Gerenciei estado com Redux Toolkit e React Query, criei componentes do Design System e participei de code reviews e decisões técnicas."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.11",
+      "source": "resume",
+      "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
+      "pt": {
+        "title": "Experiência profissional — Desenvolvedor Mobile, Freelancer (set/2024 – jun/2025)",
+        "text": "Desenvolvi apps em React Native e JavaScript, do planejamento e das regras de negócio à prototipação no Figma e à implementação, incluindo o Voluntary.app e o ExpressReading."
+      }
+    },
+    {
+      "id": "resume.pt.experiencia-profissional.12",
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
@@ -2106,8 +2133,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
-        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (open source) (jun/2026 – Atual, Remoto)",
-        "text": "Entreguei o Lexi, dicionário de inglês offline-first com 370 mil palavras: Clean Architecture por feature, SQLite e Drizzle, sincronização com Supabase e 425 testes (87,7% de cobertura) no CI."
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (jun/2026 – Atual, Remoto)",
+        "text": "Criei o Orion Match, API em Python e FastAPI que compara uma vaga com o meu portfólio e mostra a"
       }
     },
     {
@@ -2115,8 +2142,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
-        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (open source) (jun/2026 – Atual, Remoto)",
-        "text": "Desenvolvi o Marketplace, e-commerce mobile com catálogo, carrinho, checkout e pedidos: MVVM, Zustand, React Query e JWT com refresh token transparente."
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (jun/2026 – Atual, Remoto)",
+        "text": "prova de cada requisito: 91,7% de acerto na prova final (66 de 72 respostas) e mais de mil testes automáticos."
       }
     },
     {
@@ -2124,8 +2151,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
-        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (open source) (jun/2026 – Atual, Remoto)",
-        "text": "Criei o Memory Game, jogo da memória com camada própria de animações em Reanimated 4 (11 hooks e springs como tokens de design)."
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (jun/2026 – Atual, Remoto)",
+        "text": "Entreguei o Lexi, dicionário de inglês offline-first com 370 mil palavras: Clean Architecture por feature, SQLite e Drizzle, sincronização com Supabase e 425 testes (87,7% de cobertura) no CI."
       }
     },
     {
@@ -2133,8 +2160,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
-        "title": "Experiência profissional — Desenvolvedor Mobile, Vendd (SaaS B2B de gestão de vendas) (mai/2025 – jun/2026, Remoto)",
-        "text": "Construí a primeira versão do board kanban de funil de vendas, o produto principal da empresa, ainda no processo seletivo, e segui responsável pela evolução, manutenção e escala em iOS e Android."
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (jun/2026 – Atual, Remoto)",
+        "text": "Desenvolvi o Marketplace, e-commerce mobile com catálogo, carrinho, checkout e pedidos: MVVM, Zustand, React Query e JWT com refresh token transparente."
       }
     },
     {
@@ -2142,8 +2169,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
-        "title": "Experiência profissional — Desenvolvedor Mobile, Vendd (SaaS B2B de gestão de vendas) (mai/2025 – jun/2026, Remoto)",
-        "text": "Otimizei o board com Reanimated e Gesture Handler: de menos de 20 para 60 FPS, reorganização após mover um card de 5 s para imediata e fim dos bugs de cards voltando à posição inicial."
+        "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (jun/2026 – Atual, Remoto)",
+        "text": "Criei o Memory Game, jogo da memória com camada própria de animações em Reanimated 4 (11 hooks e springs como tokens de design)."
       }
     },
     {
@@ -2152,7 +2179,7 @@
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
         "title": "Experiência profissional — Desenvolvedor Mobile, Vendd (SaaS B2B de gestão de vendas) (mai/2025 – jun/2026, Remoto)",
-        "text": "Defini contratos de API REST com o back-end, implementei autenticação com OAuth e Keychain e desenvolvi implementações nativas em iOS e Android."
+        "text": "Construí a primeira versão do board kanban de funil de vendas, o produto principal da empresa, ainda no processo seletivo, e segui responsável pela evolução, manutenção e escala em iOS e Android."
       }
     },
     {
@@ -2161,7 +2188,7 @@
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
         "title": "Experiência profissional — Desenvolvedor Mobile, Vendd (SaaS B2B de gestão de vendas) (mai/2025 – jun/2026, Remoto)",
-        "text": "Gerenciei estado com Redux Toolkit e React Query, criei componentes do Design System e participei de code reviews e decisões técnicas."
+        "text": "Otimizei o board com Reanimated e Gesture Handler: de menos de 20 para 60 FPS, reorganização após mover um card de 5 s para imediata e fim dos bugs de cards voltando à posição inicial."
       }
     },
     {
@@ -2169,8 +2196,8 @@
       "source": "resume",
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
-        "title": "Experiência profissional — Desenvolvedor Mobile, Freelancer (set/2024 – jun/2025)",
-        "text": "Desenvolvi apps em React Native e JavaScript, do planejamento e das regras de negócio à prototipação no Figma e à implementação, incluindo o Voluntary.app e o ExpressReading."
+        "title": "Experiência profissional — Desenvolvedor Mobile, Vendd (SaaS B2B de gestão de vendas) (mai/2025 – jun/2026, Remoto)",
+        "text": "Defini contratos de API REST com o back-end, implementei autenticação com OAuth e Keychain e desenvolvi implementações nativas em iOS e Android."
       }
     },
     {
@@ -2197,7 +2224,7 @@
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
         "title": "Habilidades & competências",
-        "text": "Hard Skills: TypeScript, JavaScript, Node.js, SQL, PHP, Claude Code, agentes de IA, engenharia de contexto, LLMs (em estudo), React Native, Expo, Expo Router, Reanimated, Gesture Handler, FlashList, push (OneSignal), deep linking, Supabase, SQLite e Drizzle, Zustand, Redux Toolkit, React Query, Zod, Jest e Testing Library, GitHub Actions, MVVM e Clean Architecture, acessibilidade (WCAG AA)"
+        "text": "Hard Skills: TypeScript, JavaScript, Python, FastAPI, Node.js, SQL, PHP, Claude Code, agentes de IA, engenharia de contexto, integração com LLMs (Gemini), avaliação de IA com metas, OpenTelemetry, React Native, Expo, Expo Router, Reanimated, Gesture Handler, FlashList, push (OneSignal), deep linking, Supabase, SQLite e Drizzle, Zustand, Redux Toolkit, React Query, Zod, Jest e Testing Library, GitHub Actions, MVVM e Clean Architecture, acessibilidade (WCAG AA)"
       }
     },
     {
@@ -2233,7 +2260,7 @@
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
         "title": "Resumo profissional",
-        "text": "Engenheiro de software com foco em IA e base forte em mobile com React Native e TypeScript. Construí o produto principal de um SaaS B2B, onde levei um board kanban de menos de 20 para 60 FPS. Hoje coloco agentes de IA no centro do meu fluxo de desenvolvimento com o Claude Code e estudo LLMs, agentes e como levar IA para produção. Arquitetura MVVM e Clean Architecture, testes automatizados e inglês avançado (C1)."
+        "text": "Engenheiro de software com foco em IA e base forte em mobile com React Native e TypeScript. Construí o produto principal de um SaaS B2B, onde levei um board kanban de menos de 20 para 60 FPS. Criei o SuperOrion, um orquestrador de agentes de IA para desenvolvimento de software, e o Orion Match, uma API em Python com LLM que está no ar, os dois avaliados com metas escritas antes de rodar. Arquitetura MVVM e Clean Architecture, testes automatizados e inglês avançado (C1)."
       }
     },
     {
@@ -2411,11 +2438,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
         "title": "SuperOrion · Aprendizados em notas, buscados na hora da tarefa",
-        "text": "Exigi uma relevância mínima. Num teste com 12 etapas, os trechos inúteis caíram de 12 para 3, mas os úteis também caíram, de 14 para 11."
+        "text": "Exigi uma relevância mínima, para não encher a etapa de notas inúteis. Num teste com 20 perguntas novas, a nota certa chegou em 8 de 14, abaixo da minha meta de 11. Nas outras 6, que não tinham resposta, ela não trouxe nada."
       },
       "en": {
         "title": "SuperOrion · Learnings in notes, searched when the task needs them",
-        "text": "I set a minimum relevance. In a test with 12 steps, useless excerpts dropped from 12 to 3, but useful ones dropped too, from 14 to 11."
+        "text": "I set a minimum relevance, to keep useless notes out of the step. In a test with 20 new questions, the right note arrived in 8 of 14, below my goal of 11. For the other 6, which had no answer, it brought nothing."
       }
     },
     {
@@ -2442,6 +2469,19 @@
       "en": {
         "title": "SuperOrion · Each step loads only the context it uses",
         "text": "The choice is keyword-based, so a useful reference can be left out. I preferred something predictable and easy to fix."
+      }
+    },
+    {
+      "id": "superorion.evaluation",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Como medi",
+        "text": "Dei as mesmas tarefas, com o mesmo modelo, ao SuperOrion e ao Claude Code sozinho. São mudanças reais dos meus apps, corrigidas por testes que os agentes nunca viram. O SuperOrion tem um modo completo, com o time todo, e um modo leve, com um agente só nas etapas pequenas."
+      },
+      "en": {
+        "title": "SuperOrion · How I measured it",
+        "text": "I gave the same tasks, with the same model, to SuperOrion and to Claude Code alone. They are real changes from my apps, graded by tests the agents never saw. SuperOrion has a full mode, with the whole team, and a light mode, with a single agent for small steps."
       }
     },
     {
@@ -2475,12 +2515,12 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
-        "title": "SuperOrion · 27% menos",
-        "text": "contexto no início da etapa, de 55 mil para 40 mil tokens"
+        "title": "SuperOrion · 7 de 7",
+        "text": "tarefas certas na avaliação, como o Claude Code sozinho, mas por 1,35 vez o custo"
       },
       "en": {
-        "title": "SuperOrion · 27% less",
-        "text": "context at the start of a step, from 55,000 to 40,000 tokens"
+        "title": "SuperOrion · 7 of 7",
+        "text": "tasks right in the evaluation, same as Claude Code alone, but at 1.35 times the cost"
       }
     },
     {
@@ -2575,6 +2615,19 @@
       }
     },
     {
+      "id": "superorion.proven.5",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
+        "title": "SuperOrion · Já usei de verdade",
+        "text": "Trabalhar fora do mobile, numa API em Python"
+      },
+      "en": {
+        "title": "SuperOrion · Already used for real",
+        "text": "Working beyond mobile, on a Python API"
+      }
+    },
+    {
       "id": "superorion.results.0",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
@@ -2605,12 +2658,25 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
+        "title": "SuperOrion · Orion Match",
+        "text": "API em Python que compara uma vaga com o meu portfólio, criada do zero e no ar. Das 12 etapas, 9 passaram pelo SuperOrion, com correções depois da revisão final. A avaliação e a publicação foram feitas fora dele."
+      },
+      "en": {
+        "title": "SuperOrion · Orion Match",
+        "text": "A Python API that compares a job description with my portfolio, built from scratch and live. Of its 12 steps, 9 went through SuperOrion, with fixes after the final review. The evaluation and the launch were done outside it."
+      }
+    },
+    {
+      "id": "superorion.results.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
+      "pt": {
         "title": "SuperOrion · SuperOrion",
-        "text": "O orquestrador também é testado: são 167 testes automáticos no próprio código."
+        "text": "O orquestrador também é testado: são mais de 200 testes automáticos no próprio código."
       },
       "en": {
         "title": "SuperOrion · SuperOrion",
-        "text": "The orchestrator is tested too: 167 automated tests in its own code."
+        "text": "The orchestrator is tested too: more than 200 automated tests in its own code."
       }
     },
     {
