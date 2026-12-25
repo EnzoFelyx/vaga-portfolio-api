@@ -267,11 +267,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
       "pt": {
         "title": "Lexi",
-        "text": "O Lexi lista 370 mil palavras e mostra significados, fonética e pronúncia de cada uma. Favoritos, histórico e palavras já abertas ficam no aparelho e abrem offline; a conta é opcional e sincroniza os dados. São 425 testes, rodando no CI a cada push."
+        "text": "O Lexi lista 370 mil palavras e mostra significados, fonética e pronúncia de cada uma. Favoritos, histórico e palavras já abertas ficam no aparelho e abrem offline; a conta é opcional e sincroniza os dados. São mais de 400 testes, rodando no CI a cada push."
       },
       "en": {
         "title": "Lexi",
-        "text": "Lexi lists 370k words and shows the meanings, phonetics and pronunciation of each one. Favorites, history and words you have already opened live on the device and open offline; the account is optional and syncs your data. It has 425 tests, running in CI on every push."
+        "text": "Lexi lists 370k words and shows the meanings, phonetics and pronunciation of each one. Favorites, history and words you have already opened live on the device and open offline; the account is optional and syncs your data. It has over 400 tests, running in CI on every push."
       }
     },
     {
@@ -331,58 +331,6 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
       "pt": {
-        "title": "Lexi · Palavras comuns primeiro",
-        "text": "Em ordem alfabética, a lista abriria com \"a\", \"aa\", \"aaa\". Ela começa pelas palavras mais usadas do inglês, em ordem variada, mas igual entre as sessões."
-      },
-      "en": {
-        "title": "Lexi · Common words first",
-        "text": "In alphabetical order, the list would open with \"a\", \"aa\", \"aaa\". It starts with the most used English words, in a varied order that stays the same between sessions."
-      }
-    },
-    {
-      "id": "lexi.decisions.2.tradeoff",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
-      "pt": {
-        "title": "Lexi · Palavras comuns primeiro",
-        "text": "A ordem alfabética sairia de graça. Esta exigiu montar grupos de palavras comuns e gravar uma chave de ordenação para cada palavra."
-      },
-      "en": {
-        "title": "Lexi · Common words first",
-        "text": "Alphabetical order would come for free. This one took building groups of common words and storing a sort key for each word."
-      }
-    },
-    {
-      "id": "lexi.decisions.3",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
-      "pt": {
-        "title": "Lexi · \"Não encontrada\" tem prazo de validade",
-        "text": "O 404 da API nem sempre é definitivo. A resposta fica guardada por 7 dias, e a palavra continua na lista, só mais apagada."
-      },
-      "en": {
-        "title": "Lexi · \"Not found\" has an expiry date",
-        "text": "A 404 from the API is not always final. The answer is stored for 7 days, and the word stays on the list, just dimmed."
-      }
-    },
-    {
-      "id": "lexi.decisions.3.tradeoff",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
-      "pt": {
-        "title": "Lexi · \"Não encontrada\" tem prazo de validade",
-        "text": "Cheguei a esconder da lista as palavras com 404 e desfiz: até \"every\" voltou como não encontrada, por causa de um cache da API."
-      },
-      "en": {
-        "title": "Lexi · \"Not found\" has an expiry date",
-        "text": "I did hide words with a 404 from the list, then undid it: even \"every\" came back as not found, because of an API cache."
-      }
-    },
-    {
-      "id": "lexi.decisions.4",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
-      "pt": {
         "title": "Lexi · Contraste conferido por teste",
         "text": "Um teste automático verifica o contraste WCAG AA dos pares de cores nos temas claro e escuro."
       },
@@ -392,7 +340,7 @@
       }
     },
     {
-      "id": "lexi.decisions.4.tradeoff",
+      "id": "lexi.decisions.2.tradeoff",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
       "pt": {
@@ -488,28 +436,15 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
       "pt": {
         "title": "Lexi · App",
-        "text": "React Native, Expo, Expo Router"
+        "text": "React Native, Expo, Expo Router, TypeScript"
       },
       "en": {
         "title": "Lexi · App",
-        "text": "React Native, Expo, Expo Router"
+        "text": "React Native, Expo, Expo Router, TypeScript"
       }
     },
     {
       "id": "lexi.stack.1",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
-      "pt": {
-        "title": "Lexi · Linguagem",
-        "text": "TypeScript"
-      },
-      "en": {
-        "title": "Lexi · Language",
-        "text": "TypeScript"
-      }
-    },
-    {
-      "id": "lexi.stack.2",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
       "pt": {
@@ -522,7 +457,7 @@
       }
     },
     {
-      "id": "lexi.stack.3",
+      "id": "lexi.stack.2",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
       "pt": {
@@ -535,7 +470,7 @@
       }
     },
     {
-      "id": "lexi.stack.4",
+      "id": "lexi.stack.3",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
       "pt": {
@@ -548,7 +483,7 @@
       }
     },
     {
-      "id": "lexi.stack.5",
+      "id": "lexi.stack.4",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
       "pt": {
@@ -561,7 +496,7 @@
       }
     },
     {
-      "id": "lexi.stack.6",
+      "id": "lexi.stack.5",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
       "pt": {
@@ -574,7 +509,7 @@
       }
     },
     {
-      "id": "lexi.stack.7",
+      "id": "lexi.stack.6",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
       "pt": {
@@ -587,7 +522,7 @@
       }
     },
     {
-      "id": "lexi.stack.8",
+      "id": "lexi.stack.7",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/lexi",
       "pt": {
@@ -618,11 +553,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
       "pt": {
         "title": "Marketplace",
-        "text": "O Marketplace consome uma API REST com autenticação JWT e refresh token. Mais do que as telas, o objetivo foi exercitar arquitetura: separar apresentação de lógica, dividir o estado do app e o estado do servidor e manter as animações fora da thread de JavaScript."
+        "text": "O Marketplace leva uma compra do catálogo ao pedido. Ele consome uma API REST com login por token, e a sessão se renova sozinha. O foco foi arquitetura: tela separada da lógica, estado do app separado do estado do servidor e animações fora da thread de JavaScript."
       },
       "en": {
         "title": "Marketplace",
-        "text": "Marketplace consumes a REST API with JWT authentication and refresh tokens. Beyond the screens, the goal was to practice architecture: separate presentation from logic, split app state from server state and keep animations off the JavaScript thread."
+        "text": "Marketplace takes a purchase from the catalog to the order. It uses a REST API with token login, and the session renews by itself. The focus was architecture: screens apart from logic, app state apart from server state and animations off the JavaScript thread."
       }
     },
     {
@@ -682,32 +617,6 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
       "pt": {
-        "title": "Marketplace · Rascunho de filtros",
-        "text": "A folha de filtros guarda um rascunho e um estado aplicado. Só o aplicado entra na query key, então arrastar o slider não dispara requisição."
-      },
-      "en": {
-        "title": "Marketplace · Filter drafts",
-        "text": "The filter sheet keeps a draft and an applied state. Only the applied one goes into the query key, so dragging the slider fires no request."
-      }
-    },
-    {
-      "id": "marketplace-app.decisions.2.tradeoff",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
-      "pt": {
-        "title": "Marketplace · Rascunho de filtros",
-        "text": "Dois estados dão mais código que um. Em troca, a lista só muda quando a pessoa confirma os filtros."
-      },
-      "en": {
-        "title": "Marketplace · Filter drafts",
-        "text": "Two states take more code than one. In return, the list only changes when the person confirms the filters."
-      }
-    },
-    {
-      "id": "marketplace-app.decisions.3",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
-      "pt": {
         "title": "Marketplace · Refresh de token transparente",
         "text": "O interceptor do Axios renova o token expirado e repete a requisição original. Se o refresh falhar, a sessão é encerrada."
       },
@@ -717,7 +626,7 @@
       }
     },
     {
-      "id": "marketplace-app.decisions.3.tradeoff",
+      "id": "marketplace-app.decisions.2.tradeoff",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
       "pt": {
@@ -813,28 +722,15 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
       "pt": {
         "title": "Marketplace · App",
-        "text": "React Native, Expo, Expo Router"
+        "text": "React Native, Expo, Expo Router, TypeScript"
       },
       "en": {
         "title": "Marketplace · App",
-        "text": "React Native, Expo, Expo Router"
+        "text": "React Native, Expo, Expo Router, TypeScript"
       }
     },
     {
       "id": "marketplace-app.stack.1",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
-      "pt": {
-        "title": "Marketplace · Linguagem",
-        "text": "TypeScript"
-      },
-      "en": {
-        "title": "Marketplace · Language",
-        "text": "TypeScript"
-      }
-    },
-    {
-      "id": "marketplace-app.stack.2",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
       "pt": {
@@ -847,7 +743,7 @@
       }
     },
     {
-      "id": "marketplace-app.stack.3",
+      "id": "marketplace-app.stack.2",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
       "pt": {
@@ -860,7 +756,7 @@
       }
     },
     {
-      "id": "marketplace-app.stack.4",
+      "id": "marketplace-app.stack.3",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
       "pt": {
@@ -873,7 +769,7 @@
       }
     },
     {
-      "id": "marketplace-app.stack.5",
+      "id": "marketplace-app.stack.4",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
       "pt": {
@@ -886,7 +782,7 @@
       }
     },
     {
-      "id": "marketplace-app.stack.6",
+      "id": "marketplace-app.stack.5",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
       "pt": {
@@ -899,7 +795,7 @@
       }
     },
     {
-      "id": "marketplace-app.stack.7",
+      "id": "marketplace-app.stack.6",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
       "pt": {
@@ -912,7 +808,7 @@
       }
     },
     {
-      "id": "marketplace-app.stack.8",
+      "id": "marketplace-app.stack.7",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/marketplace-app",
       "pt": {
@@ -943,41 +839,15 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
         "title": "Memory Game",
-        "text": "Cada partida combina um tema (Linguagens, Frameworks ou Ferramentas de dev) com uma dificuldade que define o tempo: 60 s, 30 s ou 15 s, sempre na mesma grade de 12 cartas. Roda 100% no aparelho, sem backend."
+        "text": "O foco foram as animações, que rodam todas fora da thread de JavaScript. As regras do jogo ficam em funções puras, testadas sem abrir o app. Funciona inteiro no aparelho, sem servidor."
       },
       "en": {
         "title": "Memory Game",
-        "text": "Each match pairs a theme (Languages, Frameworks or Dev tools) with a difficulty that sets the time: 60 s, 30 s or 15 s, always on the same 12-card grid. It runs 100% on the device, with no backend."
+        "text": "The focus was the animations, which all run off the JavaScript thread. The game rules live in pure functions, tested without opening the app. It works entirely on the device, with no server."
       }
     },
     {
       "id": "memory-game.decisions.0",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
-      "pt": {
-        "title": "Memory Game · Animações como uma camada própria",
-        "text": "A pasta de animações funciona como uma biblioteca interna: configs, durações derivadas, um store de orquestração e hooks que nunca renderizam JSX."
-      },
-      "en": {
-        "title": "Memory Game · Animations as their own layer",
-        "text": "The animations folder works like an internal library: configs, derived durations, an orchestration store and hooks that never render JSX."
-      }
-    },
-    {
-      "id": "memory-game.decisions.0.tradeoff",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
-      "pt": {
-        "title": "Memory Game · Animações como uma camada própria",
-        "text": "Um hook por animação é fácil de reutilizar, mas os cinco estilos da carta se revezam em vez de somar: no React Native, o último transform vence."
-      },
-      "en": {
-        "title": "Memory Game · Animations as their own layer",
-        "text": "One hook per animation is easy to reuse, but the five card styles take turns instead of adding up: in React Native, the last transform wins."
-      }
-    },
-    {
-      "id": "memory-game.decisions.1",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
@@ -990,7 +860,7 @@
       }
     },
     {
-      "id": "memory-game.decisions.1.tradeoff",
+      "id": "memory-game.decisions.0.tradeoff",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
@@ -1003,7 +873,7 @@
       }
     },
     {
-      "id": "memory-game.decisions.2",
+      "id": "memory-game.decisions.1",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
@@ -1016,7 +886,7 @@
       }
     },
     {
-      "id": "memory-game.decisions.2.tradeoff",
+      "id": "memory-game.decisions.1.tradeoff",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
@@ -1029,7 +899,7 @@
       }
     },
     {
-      "id": "memory-game.decisions.3",
+      "id": "memory-game.decisions.2",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
@@ -1042,7 +912,7 @@
       }
     },
     {
-      "id": "memory-game.decisions.3.tradeoff",
+      "id": "memory-game.decisions.2.tradeoff",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
@@ -1052,32 +922,6 @@
       "en": {
         "title": "Memory Game · Two-phase swipe to delete",
         "text": "Animating everything at once would be simpler, but the list would move up with the card still visible. The height is measured, not estimated."
-      }
-    },
-    {
-      "id": "memory-game.decisions.4",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
-      "pt": {
-        "title": "Memory Game · Saída tratada por plataforma",
-        "text": "Voltar no Android e gesto de borda no iOS abrem o mesmo modal de confirmação, que pausa o jogo."
-      },
-      "en": {
-        "title": "Memory Game · Leaving the match, per platform",
-        "text": "Android back and the iOS edge swipe open the same confirmation modal, which pauses the game."
-      }
-    },
-    {
-      "id": "memory-game.decisions.4.tradeoff",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
-      "pt": {
-        "title": "Memory Game · Saída tratada por plataforma",
-        "text": "No iOS, a tela saía e era puxada de volta. Desliguei o gesto nativo durante a partida e pus no lugar uma faixa de 24 px na borda, que abre o modal."
-      },
-      "en": {
-        "title": "Memory Game · Leaving the match, per platform",
-        "text": "On iOS, the screen would leave and get pulled back. I turned the native gesture off during the match and added a 24 px strip on the edge that opens the modal."
       }
     },
     {
@@ -1177,28 +1021,15 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
         "title": "Memory Game · App",
-        "text": "React Native, Expo, Expo Router"
+        "text": "React Native, Expo, Expo Router, TypeScript"
       },
       "en": {
         "title": "Memory Game · App",
-        "text": "React Native, Expo, Expo Router"
+        "text": "React Native, Expo, Expo Router, TypeScript"
       }
     },
     {
       "id": "memory-game.stack.1",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
-      "pt": {
-        "title": "Memory Game · Linguagem",
-        "text": "TypeScript"
-      },
-      "en": {
-        "title": "Memory Game · Language",
-        "text": "TypeScript"
-      }
-    },
-    {
-      "id": "memory-game.stack.2",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
@@ -1211,7 +1042,7 @@
       }
     },
     {
-      "id": "memory-game.stack.3",
+      "id": "memory-game.stack.2",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
@@ -1224,7 +1055,7 @@
       }
     },
     {
-      "id": "memory-game.stack.4",
+      "id": "memory-game.stack.3",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
@@ -1237,7 +1068,7 @@
       }
     },
     {
-      "id": "memory-game.stack.5",
+      "id": "memory-game.stack.4",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
       "pt": {
@@ -1247,6 +1078,19 @@
       "en": {
         "title": "Memory Game · Persistence",
         "text": "AsyncStorage"
+      }
+    },
+    {
+      "id": "memory-game.stack.5",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/memory-game",
+      "pt": {
+        "title": "Memory Game · Testes e CI",
+        "text": "Jest, GitHub Actions"
+      },
+      "en": {
+        "title": "Memory Game · Tests and CI",
+        "text": "Jest, GitHub Actions"
       }
     },
     {
@@ -1380,32 +1224,6 @@
       }
     },
     {
-      "id": "orion-match.decisions.3",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
-      "pt": {
-        "title": "Orion Match · Uma falha na proteção não derruba a análise",
-        "text": "Se o contador ou o serviço de captcha sair do ar, a análise continua e o log registra um aviso."
-      },
-      "en": {
-        "title": "Orion Match · A failure in the protection does not stop the analysis",
-        "text": "If the counter or the captcha service goes down, the analysis goes on and the log records a warning."
-      }
-    },
-    {
-      "id": "orion-match.decisions.3.tradeoff",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
-      "pt": {
-        "title": "Orion Match · Uma falha na proteção não derruba a análise",
-        "text": "Com o contador fora do ar, os limites por dia param de valer. Resta o limite de pedidos do firewall."
-      },
-      "en": {
-        "title": "Orion Match · A failure in the protection does not stop the analysis",
-        "text": "With the counter down, the daily limits stop working. The request limit in the firewall is what remains."
-      }
-    },
-    {
       "id": "orion-match.evaluation",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
@@ -1449,11 +1267,11 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
       "pt": {
-        "title": "Orion Match · 1.064",
+        "title": "Orion Match · Mais de 1.000",
         "text": "testes automáticos, que rodam sem gastar uma chamada de IA"
       },
       "en": {
-        "title": "Orion Match · 1,064",
+        "title": "Orion Match · Over 1,000",
         "text": "automated tests, which run without spending a single AI call"
       }
     },
@@ -1567,11 +1385,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
       "pt": {
         "title": "Orion Match",
-        "text": "Uma API que compara o texto de uma vaga com o meu portfólio. Para cada requisito, ela mostra a prova, copiada do site ou do currículo, ou diz que não encontrou."
+        "text": "API que compara uma vaga com o meu portfólio e mostra a prova de cada requisito, ou diz que não encontrou."
       },
       "en": {
         "title": "Orion Match",
-        "text": "An API that compares a job description with my portfolio. For each requirement, it shows proof copied from the site or the resume, or says it found none."
+        "text": "An API that compares a job with my portfolio and shows proof of each requirement, or says it found none."
       }
     },
     {
@@ -1618,32 +1436,6 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
       "pt": {
-        "title": "Pinny · Seleção sem redesenhar 400 cartões",
-        "text": "Num quadro de teste com 400 cartões, entrar no modo de seleção travava. Os marcados foram para a UI thread, e cada cartão muda de aparência sem passar pelo React."
-      },
-      "en": {
-        "title": "Pinny · Selection without redrawing 400 cards",
-        "text": "On a test board with 400 cards, entering selection mode froze the app. The selected cards moved to the UI thread, and each card changes its look without going through React."
-      }
-    },
-    {
-      "id": "pinny.decisions.1.tradeoff",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
-      "pt": {
-        "title": "Pinny · Seleção sem redesenhar 400 cartões",
-        "text": "Isso depende do React Compiler, que deixa de otimizar um arquivo sem avisar. O projeto tem um script que aponta onde isso acontece."
-      },
-      "en": {
-        "title": "Pinny · Selection without redrawing 400 cards",
-        "text": "This relies on the React Compiler, which stops optimizing a file without warning. The project has a script that points out where that happens."
-      }
-    },
-    {
-      "id": "pinny.decisions.2",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
-      "pt": {
         "title": "Pinny · IA no aparelho, com plano B",
         "text": "Um módulo em Swift usa o modelo da Apple, e a resposta é validada com Zod. Sem Apple Intelligence, com erro ou demora, um interpretador por regras monta o cartão."
       },
@@ -1653,7 +1445,7 @@
       }
     },
     {
-      "id": "pinny.decisions.2.tradeoff",
+      "id": "pinny.decisions.1.tradeoff",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
       "pt": {
@@ -1666,33 +1458,7 @@
       }
     },
     {
-      "id": "pinny.decisions.3",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
-      "pt": {
-        "title": "Pinny · Mover grava um item só",
-        "text": "A ordem usa posição decimal: o item movido fica com o ponto médio entre os vizinhos. Os tipos e as validações saem das próprias tabelas do banco."
-      },
-      "en": {
-        "title": "Pinny · Moving writes a single item",
-        "text": "Order uses decimal positions: the moved item gets the midpoint between its neighbors. Types and validations come from the database tables themselves."
-      }
-    },
-    {
-      "id": "pinny.decisions.3.tradeoff",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
-      "pt": {
-        "title": "Pinny · Mover grava um item só",
-        "text": "Numerar 1, 2, 3 seria mais simples, mas cada movimento regravaria a lista. O custo é renumerar quando o vão entre dois vizinhos fica pequeno demais, o que é raro."
-      },
-      "en": {
-        "title": "Pinny · Moving writes a single item",
-        "text": "Numbering 1, 2, 3 would be simpler, but every move would rewrite the list. The cost is renumbering when the gap between two neighbors gets too small, which is rare."
-      }
-    },
-    {
-      "id": "pinny.decisions.4",
+      "id": "pinny.decisions.2",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
       "pt": {
@@ -1705,7 +1471,7 @@
       }
     },
     {
-      "id": "pinny.decisions.4.tradeoff",
+      "id": "pinny.decisions.2.tradeoff",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
       "pt": {
@@ -1801,28 +1567,15 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
       "pt": {
         "title": "Pinny · App",
-        "text": "React Native, Expo (dev client), Expo Router"
+        "text": "React Native, Expo (dev client), Expo Router, TypeScript, Swift"
       },
       "en": {
         "title": "Pinny · App",
-        "text": "React Native, Expo (dev client), Expo Router"
+        "text": "React Native, Expo (dev client), Expo Router, TypeScript, Swift"
       }
     },
     {
       "id": "pinny.stack.1",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
-      "pt": {
-        "title": "Pinny · Linguagem",
-        "text": "TypeScript, Swift"
-      },
-      "en": {
-        "title": "Pinny · Language",
-        "text": "TypeScript, Swift"
-      }
-    },
-    {
-      "id": "pinny.stack.2",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
       "pt": {
@@ -1835,7 +1588,7 @@
       }
     },
     {
-      "id": "pinny.stack.3",
+      "id": "pinny.stack.2",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
       "pt": {
@@ -1848,7 +1601,7 @@
       }
     },
     {
-      "id": "pinny.stack.4",
+      "id": "pinny.stack.3",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
       "pt": {
@@ -1861,7 +1614,7 @@
       }
     },
     {
-      "id": "pinny.stack.5",
+      "id": "pinny.stack.4",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
       "pt": {
@@ -1874,7 +1627,7 @@
       }
     },
     {
-      "id": "pinny.stack.6",
+      "id": "pinny.stack.5",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
       "pt": {
@@ -1887,7 +1640,7 @@
       }
     },
     {
-      "id": "pinny.stack.7",
+      "id": "pinny.stack.6",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/pinny",
       "pt": {
@@ -2334,11 +2087,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
         "title": "SuperOrion · Custo",
-        "text": "Cada etapa começa uma conversa nova, só com o contexto que vai usar."
+        "text": "Cada etapa começa uma conversa nova, só com o contexto que vai usar. Entre duas etapas do Pinny, o contexto inicial caiu de 55 mil para 40 mil tokens."
       },
       "en": {
         "title": "SuperOrion · Cost",
-        "text": "Each step starts a new conversation, with only the context it will use."
+        "text": "Each step starts a new conversation, with only the context it will use. Between two Pinny steps, the initial context dropped from 55,000 to 40,000 tokens."
       }
     },
     {
@@ -2347,11 +2100,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
         "title": "SuperOrion · Controle",
-        "text": "Os comandos de commit e merge ficam bloqueados para o agente. Quem libera sou eu."
+        "text": "Ele faz uma etapa por vez e para. Só continua com o meu ok."
       },
       "en": {
         "title": "SuperOrion · Control",
-        "text": "Commit and merge commands are blocked for the agent. I am the one who clears them."
+        "text": "It does one step at a time and stops. It only goes on with my OK."
       }
     },
     {
@@ -2446,32 +2199,6 @@
       }
     },
     {
-      "id": "superorion.decisions.3",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
-      "pt": {
-        "title": "SuperOrion · Cada etapa carrega só o contexto que usa",
-        "text": "Um catálogo de regras simples escolhe as ferramentas, os agentes e as referências da etapa, sem gastar uma chamada de IA. Entre duas etapas seguidas do Pinny, o contexto inicial caiu de 55 mil para 40 mil tokens."
-      },
-      "en": {
-        "title": "SuperOrion · Each step loads only the context it uses",
-        "text": "A catalog of simple rules picks the tools, agents and references for the step, without spending an AI call. Between two consecutive Pinny steps, the initial context dropped from 55,000 to 40,000 tokens."
-      }
-    },
-    {
-      "id": "superorion.decisions.3.tradeoff",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
-      "pt": {
-        "title": "SuperOrion · Cada etapa carrega só o contexto que usa",
-        "text": "A escolha é por palavras-chave, então uma referência útil pode ficar de fora. Preferi algo previsível e fácil de corrigir."
-      },
-      "en": {
-        "title": "SuperOrion · Each step loads only the context it uses",
-        "text": "The choice is keyword-based, so a useful reference can be left out. I preferred something predictable and easy to fix."
-      }
-    },
-    {
       "id": "superorion.evaluation",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
@@ -2502,12 +2229,12 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
-        "title": "SuperOrion · 104 milhões",
-        "text": "de tokens coordenados em 12 execuções de projetos reais"
+        "title": "SuperOrion · 3 projetos",
+        "text": "reais já passaram por ele, de um app para pet shop a uma API em Python no ar"
       },
       "en": {
-        "title": "SuperOrion · 104 million",
-        "text": "tokens coordinated across 12 runs on real projects"
+        "title": "SuperOrion · 3 projects",
+        "text": "real ones so far, from a pet shop app to a Python API that is live"
       }
     },
     {
@@ -2516,11 +2243,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
         "title": "SuperOrion · 7 de 7",
-        "text": "tarefas certas na avaliação, como o Claude Code sozinho, mas por 1,35 vez o custo"
+        "text": "tarefas certas na avaliação, o mesmo que o Claude Code sozinho"
       },
       "en": {
         "title": "SuperOrion · 7 of 7",
-        "text": "tasks right in the evaluation, same as Claude Code alone, but at 1.35 times the cost"
+        "text": "tasks right in the evaluation, same as Claude Code alone"
       }
     },
     {
@@ -2529,11 +2256,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
         "title": "SuperOrion · Como funciona",
-        "text": "Eu descrevo a ideia, e ele devolve um briefing e um plano em etapas. Em cada etapa, os agentes pesquisam, escrevem o código, testam e revisam. O commit fica bloqueado para o agente que programa: quem libera cada passo sou eu."
+        "text": "Eu descrevo a ideia, e ele devolve um briefing e um plano em etapas. Em cada etapa, os agentes pesquisam, escrevem o código, testam e revisam."
       },
       "en": {
         "title": "SuperOrion · How it works",
-        "text": "I describe the idea, and it returns a brief and a plan split into steps. In each step, the agents research, write the code, test and review. Commits are blocked for the coding agent: I am the one who clears each move."
+        "text": "I describe the idea, and it returns a brief and a plan split into steps. In each step, the agents research, write the code, test and review."
       }
     },
     {
@@ -2542,89 +2269,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
         "title": "SuperOrion",
-        "text": "Por baixo, ele usa modelos prontos: Claude, Gemini e Qwen. O que eu construí foi a coordenação entre eles."
+        "text": "Por baixo, ele usa modelos prontos: Claude, Gemini e Qwen. O que eu construí foi a coordenação entre eles, com mais de 200 testes automáticos."
       },
       "en": {
         "title": "SuperOrion",
-        "text": "Under the hood it uses existing models: Claude, Gemini and Qwen. What I built is the coordination between them."
-      }
-    },
-    {
-      "id": "superorion.proven.0",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
-      "pt": {
-        "title": "SuperOrion · Já usei de verdade",
-        "text": "Criar um projeto do zero"
-      },
-      "en": {
-        "title": "SuperOrion · Already used for real",
-        "text": "Creating a project from scratch"
-      }
-    },
-    {
-      "id": "superorion.proven.1",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
-      "pt": {
-        "title": "SuperOrion · Já usei de verdade",
-        "text": "Executar etapas, da pesquisa ao PR"
-      },
-      "en": {
-        "title": "SuperOrion · Already used for real",
-        "text": "Running steps, from research to PR"
-      }
-    },
-    {
-      "id": "superorion.proven.2",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
-      "pt": {
-        "title": "SuperOrion · Já usei de verdade",
-        "text": "Subir para o modelo mais caro quando a etapa falha"
-      },
-      "en": {
-        "title": "SuperOrion · Already used for real",
-        "text": "Moving up to the pricier model when a step fails"
-      }
-    },
-    {
-      "id": "superorion.proven.3",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
-      "pt": {
-        "title": "SuperOrion · Já usei de verdade",
-        "text": "Guardar aprendizados e buscar na tarefa seguinte"
-      },
-      "en": {
-        "title": "SuperOrion · Already used for real",
-        "text": "Saving learnings and finding them in the next task"
-      }
-    },
-    {
-      "id": "superorion.proven.4",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
-      "pt": {
-        "title": "SuperOrion · Já usei de verdade",
-        "text": "Acompanhar os custos num painel"
-      },
-      "en": {
-        "title": "SuperOrion · Already used for real",
-        "text": "Tracking costs on a dashboard"
-      }
-    },
-    {
-      "id": "superorion.proven.5",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
-      "pt": {
-        "title": "SuperOrion · Já usei de verdade",
-        "text": "Trabalhar fora do mobile, numa API em Python"
-      },
-      "en": {
-        "title": "SuperOrion · Already used for real",
-        "text": "Working beyond mobile, on a Python API"
+        "text": "Under the hood it uses existing models: Claude, Gemini and Qwen. What I built is the coordination between them, with more than 200 automated tests."
       }
     },
     {
@@ -2667,29 +2316,16 @@
       }
     },
     {
-      "id": "superorion.results.3",
-      "source": "site",
-      "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
-      "pt": {
-        "title": "SuperOrion · SuperOrion",
-        "text": "O orquestrador também é testado: são mais de 200 testes automáticos no próprio código."
-      },
-      "en": {
-        "title": "SuperOrion · SuperOrion",
-        "text": "The orchestrator is tested too: more than 200 automated tests in its own code."
-      }
-    },
-    {
       "id": "superorion.tagline",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
         "title": "SuperOrion",
-        "text": "O SuperOrion é um orquestrador de agentes de IA que leva um projeto de software da ideia ao código revisado, uma etapa por vez. Ele escolhe qual modelo faz cada parte, roda os testes e só publica com a minha aprovação."
+        "text": "Orquestrador de agentes de IA que leva um projeto da ideia ao código revisado, uma etapa por vez."
       },
       "en": {
         "title": "SuperOrion",
-        "text": "SuperOrion is an AI agent orchestrator that takes a software project from idea to reviewed code, one step at a time. It picks which model does each part, runs the tests and only publishes with my approval."
+        "text": "AI agent orchestrator that takes a project from idea to reviewed code, one step at a time."
       }
     }
   ]
