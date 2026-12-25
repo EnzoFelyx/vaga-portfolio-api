@@ -66,8 +66,18 @@ uv run mypy
 uv run pytest
 ```
 
-The [Portuguese README](README.md) covers the variables, errors, limits and the evaluation script.
+The variables, error codes, limits, deployment and the evaluation script are in [docs/referencia.md](docs/referencia.md) (in Portuguese).
+
+## Privacy
+
+On the free Gemini plan, Google may use the submitted text to improve its products. **Do not paste personal data into the job description.** The API stores neither the text nor the IP.
 
 ## License
 
 [MIT](LICENSE)
+
+## Author
+
+**Enzo Felix**, software engineer focused on AI
+
+[Portfolio](https://enzofelyx-dev.vercel.app) · [GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx/) · [enzofelyx@gmail.com](mailto:enzofelyx@gmail.com)

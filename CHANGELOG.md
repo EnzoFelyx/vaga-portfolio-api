@@ -66,6 +66,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Alterado
 
+- README em PT com o mesmo tamanho e as mesmas seções do EN, os dois com privacidade e autor. A referência para rodar e operar a API foi para `docs/referencia.md` (`cbb1b47`).
 - O projeto passa a se chamar Orion Match. As 24 provas dele no catálogo têm o nome e o endereço novos (`/apps/orion-match`), e os READMEs também (`ed22abe`). O repositório e o endereço da API não mudam.
 - Catálogo com 219 provas (eram 213): entram a avaliação do SuperOrion, o Orion Match como projeto feito com ele e os currículos novos, com Python, FastAPI e OpenTelemetry (`ad754d1`).
 - A análise usa o Gemini no plano grátis (`gemini-3.5-flash-lite`, SDK `google-genai`) no lugar do Claude Haiku 5.5. `GEMINI_API_KEY` e `GEMINI_MODEL` substituem `ANTHROPIC_API_KEY` e `ANTHROPIC_MODEL` (`b1a9672`).
