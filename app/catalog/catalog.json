@@ -1716,7 +1716,7 @@
       "url": "https://enzofelyx-dev.vercel.app/resume-enzo-felix.pdf",
       "en": {
         "title": "Professional experience — Software Engineer, Independent Projects (Jun 2026 – Present, Remote)",
-        "text": "Evaluated SuperOrion in Python, with hidden tests, against Claude Code alone: 7 of 7 tasks right for both, at 1.35 times the cost. Evaluation runs are traced with OpenTelemetry."
+        "text": "Evaluated SuperOrion in Python, with hidden tests, against Claude Code alone: 11 of 11 tasks right for both, at 0.95 to 1.35 times the cost. Evaluation runs are traced with OpenTelemetry."
       }
     },
     {
@@ -1851,7 +1851,7 @@
       "url": "https://enzofelyx-dev.vercel.app/curriculo-enzo-felix.pdf",
       "pt": {
         "title": "Experiência profissional — Engenheiro de Software, Projetos independentes (jun/2026 – Atual, Remoto)",
-        "text": "Avaliei o SuperOrion em Python, com testes ocultos, contra o Claude Code sozinho: 7 de 7 tarefas certas nos dois, por 1,35 vez o custo. Registro as execuções da avaliação com OpenTelemetry."
+        "text": "Avaliei o SuperOrion em Python, com testes ocultos, contra o Claude Code sozinho: 11 de 11 tarefas certas nos dois, por 0,95 a 1,35 vez o custo. Registro as execuções da avaliação com OpenTelemetry."
       }
     },
     {
@@ -2178,11 +2178,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
         "title": "SuperOrion · Aprendizados em notas, buscados na hora da tarefa",
-        "text": "Cada etapa pode gerar notas curtas do que deu certo, do que deu errado e do que decidi. Antes da próxima, uma busca local traz até três que tenham relação com ela."
+        "text": "Cada etapa pode gerar notas curtas do que deu certo, do que deu errado e do que decidi. Antes da próxima, uma busca local traz até três que tenham relação com ela, só de projetos da mesma área."
       },
       "en": {
         "title": "SuperOrion · Learnings in notes, searched when the task needs them",
-        "text": "Each step can produce short notes on what worked, what went wrong and what I decided. Before the next one, a local search brings up to three that relate to it."
+        "text": "Each step can produce short notes on what worked, what went wrong and what I decided. Before the next one, a local search brings up to three that relate to it, only from projects in the same area."
       }
     },
     {
