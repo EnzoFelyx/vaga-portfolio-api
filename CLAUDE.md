@@ -18,6 +18,7 @@
 - 2026-12-24 — Projeto criado com `orion new`, área Backend (decisão do autor).
 - 2026-12-24 — A IA da análise é o Gemini no plano grátis, no lugar do Claude citado no briefing, com aviso para quem está no EEE, na Suíça e no Reino Unido (decisão do autor). Detalhes em `docs/decisoes/analise.md`, etapa 6.
 - 2026-12-24 — API no ar em `https://vaga-portfolio-api.vercel.app` (decisão do autor). Detalhes em `docs/decisoes/publicacao.md`.
+- 2026-12-24 — O projeto se chama **Orion Match** (decisão do autor; antes, "Vaga x portfólio"). O repositório `vaga-portfolio-api` e o endereço da API continuam os mesmos.
 
 ## Mapa dos arquivos
 

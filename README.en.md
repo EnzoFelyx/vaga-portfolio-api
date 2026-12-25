@@ -1,6 +1,6 @@
-# Job vs. portfolio
+# Orion Match
 
-An API that compares a job description with my portfolio and shows proof of each requirement, copied from the site or the resume. When there is no proof, it says so. "Vaga" is Portuguese for job opening.
+An API that compares a job description with my portfolio and shows proof of each requirement, copied from the site or the resume. When there is no proof, it says so.
 
 [Português](README.md) · **English**
 
@@ -10,7 +10,7 @@ An API that compares a job description with my portfolio and shows proof of each
 ![Pydantic](https://img.shields.io/badge/Pydantic-2-E92063?logo=pydantic&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-3.5_Flash--Lite-4285F4)
 
-**Try it:** [Check a role](https://enzofelyx-dev.vercel.app/vaga) · **Case study:** [Vaga x portfólio](https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio)
+**Try it:** [Check a role](https://enzofelyx-dev.vercel.app/vaga) · **Case study:** [Orion Match](https://enzofelyx-dev.vercel.app/apps/orion-match)
 
 ## How it works
 
