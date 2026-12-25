@@ -61,6 +61,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Tarefa semanal que lê a contagem pela API no ar, para a Upstash não apagar o banco grátis; desligada até existir a variável `API_URL` no repositório (`b6efa40`).
 - Testes do ponto de entrada em produção: liga com todas as variáveis e recusa ligar sem cada uma delas (`b6efa40`).
 - API publicada em `https://vaga-portfolio-api.vercel.app`, com a regra de limite no firewall e a chamada semanal ligadas. O que foi conferido no ar está em `docs/decisoes/publicacao.md`.
+- 24 provas do próprio projeto no catálogo, da página `/apps/vaga-x-portfolio` do site: agora a análise encontra Python e FastAPI (`db96455`).
 
 ### Alterado
 
