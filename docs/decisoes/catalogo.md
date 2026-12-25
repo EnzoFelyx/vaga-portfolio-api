@@ -85,3 +85,8 @@
 - Trava do "@": `fulana @expo/ui` (espaço antes do "@" e "escopo/nome" depois) passa como pacote, porque não se distingue de "usei @expo/ui". Pacote que o PDF quebre em linhas (`@expo/ ui`) é recusado (na dúvida, recusa).
 - O fim de uma entrada depende da quebra de linha do PDF.
 - A escrita do `catalog.json` não é atômica.
+
+## 2026-12-24 — A própria API entra no catálogo (decisão do autor)
+
+- A primeira análise no ar respondeu "Não encontrei" para Python com FastAPI, porque a API não estava no portfólio. O site ganhou a página do projeto, e o catálogo foi gerado de novo: de 189 para 213 provas. Nenhuma prova antiga mudou.
+- A avaliação de `docs/avaliacao.md` foi feita com as 189 provas anteriores e não foi repetida: as vagas reservadas só valem uma vez.
