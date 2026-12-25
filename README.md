@@ -1,4 +1,4 @@
-# Vaga x portfólio
+# Orion Match
 
 API que compara uma vaga com o meu portfólio e mostra a prova de cada requisito, copiada do site ou do currículo. Se não houver prova, ela diz que não encontrou.
 
@@ -10,7 +10,7 @@ API que compara uma vaga com o meu portfólio e mostra a prova de cada requisito
 ![Pydantic](https://img.shields.io/badge/Pydantic-2-E92063?logo=pydantic&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-3.5_Flash--Lite-4285F4)
 
-**Use agora:** [Analisar vaga](https://enzofelyx-dev.vercel.app/vaga) · **Estudo de caso:** [Vaga x portfólio](https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio)
+**Use agora:** [Analisar vaga](https://enzofelyx-dev.vercel.app/vaga) · **Estudo de caso:** [Orion Match](https://enzofelyx-dev.vercel.app/apps/orion-match)
 
 ## Como funciona
 
