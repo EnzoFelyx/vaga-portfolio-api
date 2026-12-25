@@ -23,6 +23,7 @@
 - `docs/briefing.md`: contexto do cliente.
 - `docs/decisoes/configuracao.md`: decisões de configuração, dependências e `create_app` (etapa 1).
 - `app/main.py`: `create_app`, monta a API e guarda a configuração em `app.state`.
+- `app/asgi.py`: ponto de entrada da Vercel (`app = create_app()`); importar exige todas as variáveis. Configuração em `vercel.json`.
 - `app/config.py`: `Settings` (pydantic-settings), `load_settings` e a dependência `SettingsDep`, com `ALLOWED_ORIGIN`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `ENVIRONMENT`, `ALLOW_ANY_COUNTRY`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `USAGE_HMAC_SECRET` e `TURNSTILE_SECRET_KEY` (as três da contagem e a do captcha são obrigatórias fora de `LOCAL_ENVIRONMENTS`; em `development` e `test`, a falta da do captcha desliga o captcha). Configuração só aqui.
 - `app/health/`: `router.py` e `schemas.py` de `GET /health`. Funcionalidade nova = pasta nova em `app/`.
 - `app/logging_setup.py`: liga o nível INFO só para o código de `app`.
@@ -36,12 +37,13 @@
 - `app/limits.py`: mínimo e máximo do texto da vaga, usados pela análise e pelos erros, e os limites de análises por visitante e por dia.
 - `scripts/`: `generate_catalog.py` (regera o `catalog.json` com `--sources <pasta>` ou baixando do site) e `sources.py` (leitura das fontes).
 - `.github/workflows/ci.yml`: CI no GitHub, com ruff, mypy e pytest em cada PR.
-- `.github/workflows/catalog-check.yml`: conferência semanal do catálogo (segunda, 12h UTC) e à mão, com `pytest -m network`.
+- `.github/workflows/catalog-check.yml`: conferência semanal do catálogo (segunda, 12h UTC) e à mão, com `pytest -m network`; também lê a contagem pela API no ar, para a Upstash não apagar o banco (só com a variável `API_URL`).
 - `docs/decisoes/erros.md`: decisões de erros e CORS (etapa 2).
 - `docs/decisoes/catalogo.md`: decisões do catálogo de provas, fontes e conferência semanal (etapa 3).
 - `docs/decisoes/analise.md`: decisões e propostas da análise, da conferência dos trechos (etapa 4), da chamada ao modelo (etapa 5) e da troca para o Gemini, com o bloqueio por país (etapa 6).
 - `docs/decisoes/protecao.md`: decisões de proteção (limites, dia, visitante, Redis, 413) e limitações (etapa 9).
 - `docs/decisoes/captcha.md`: decisões do captcha Turnstile e o que a tela do site precisa fazer (etapa 10).
+- `docs/decisoes/publicacao.md`: decisões da publicação na Vercel, toque semanal na Upstash e limite no firewall (etapa 11).
 - `docs/avaliacao.md`: relatório da avaliação com o Gemini (etapa 8): metas, erros e limitações.
 - `evaluation/`: avaliação (etapa 7). `jobs.json` e `metas.md` (aprovados, não mudam), `schemas.py`, `records.py` e `runs.py` (execuções em `results/`, retomada), `runner.py`, `linking.py` (com `links.json` à mão), `interpret.py`, `scoring.py`, `trap.py`, `report.py` e `session.py`. `scripts/evaluate.py` é a entrada. Uso no README; decisões em `docs/decisoes/avaliacao.md`.
 - `tests/`: testes (pytest), um arquivo por assunto. O marcador `network` (`pytest -m network`) acessa o site publicado e fica de fora do `pytest` comum (`addopts` no `pyproject.toml`). `tests/fake_model.py` é o modelo falso: nenhum teste chama o modelo de verdade. `tests/settings.py` monta a configuração de teste, com chave de mentira. `tests/integration/` sobe o uvicorn de verdade (`tests/uvicorn_server.py`) com a IA falsa (`tests/integration_app.py`) e o Redis falso por HTTP (`tests/fake_redis.py`); roda no `pytest` comum (etapa 9). `tests/fake_turnstile.py` é a Cloudflare falsa, por HTTP (etapa 10).

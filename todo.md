@@ -204,19 +204,20 @@ Pronto quando: em produção um pedido sem captcha válido responde 403 sem gast
 
 ## Etapa 11 — Publicação: preparação
 Branch: `chore/deploy-setup`
-- [ ] Conferir de novo que a Vercel aceita a versão do Python fixada no `requires-python`.
-- [ ] Criar o ponto de entrada e, se for preciso, o `vercel.json`, em projeto separado do site, no plano grátis.
+- [x] Conferir de novo que a Vercel aceita a versão do Python fixada no `requires-python`.
+- [x] Criar o ponto de entrada e, se for preciso, o `vercel.json`, em projeto separado do site, no plano grátis.
 - [ ] O autor cria o banco Redis grátis na Upstash e cadastra as variáveis de ambiente na Vercel (chave do Gemini, as três da contagem e demais obrigatórias), sem colocar valores no git.
 - [ ] O autor confere no AI Studio o limite diário real do Gemini; se for menor que 450 chamadas, baixar o teto de 150 análises.
 - [ ] Lembrete, antes de publicar: o autor cria a conta grátis na Cloudflare e o widget do Turnstile com o domínio do site, e cadastra `TURNSTILE_SECRET_KEY` na Vercel (pedido do autor, 2026-12-24).
-- [ ] Avaliar um toque semanal no banco da Upstash: o grátis é apagado após cerca de 30 dias sem uso.
-- [ ] Avaliar uma regra extra de limite no firewall da Vercel.
+- [x] Avaliar um toque semanal no banco da Upstash: o grátis é apagado após cerca de 30 dias sem uso.
+- [x] Avaliar uma regra extra de limite no firewall da Vercel.
 Pronto quando: as contas e as variáveis existem na Vercel, o ponto de entrada está no repositório e as conferências estão registradas.
 
 ## Etapa 12 — Publicação: API no ar
 Branch: `chore/deploy`
 - [ ] Publicar a API, com o ok do autor.
 - [ ] Conferir, com a API no ar, que a Vercel sobrescreve `x-vercel-ip-country`, `x-vercel-forwarded-for` e `x-real-ip` enviados pelo cliente.
+- [ ] Criar a regra de limite no firewall da Vercel e a variável `API_URL` no GitHub (`docs/decisoes/publicacao.md`).
 - [ ] Rodar o teste de fumaça sem gastar crédito: `GET /health`, a rota de análise com vaga vazia (422 em pt-BR) e o cabeçalho de CORS da origem permitida.
 - [ ] Registrar a URL da API e como publicar de novo no README, e anotar a decisão sobre quando o repositório fica público (decidir com o autor).
 - [ ] Rodar as quatro verificações e atualizar o `CHANGELOG.md`, o `todo.md` e o `CLAUDE.md`.
