@@ -2313,6 +2313,318 @@
         "title": "SuperOrion",
         "text": "SuperOrion is an AI agent orchestrator that takes a software project from idea to reviewed code, one step at a time. It picks which model does each part, runs the tests and only publishes with my approval."
       }
+    },
+    {
+      "id": "vaga-x-portfolio.answers.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Inventar",
+        "text": "Só vale a resposta com um trecho igual ao do meu site ou currículo."
+      },
+      "en": {
+        "title": "Vaga x portfólio · Making things up",
+        "text": "An answer only counts with an excerpt identical to my site or resume."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.answers.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Obedecer à vaga",
+        "text": "Ela entra marcada como dado, e o resultado passa pela mesma conferência."
+      },
+      "en": {
+        "title": "Vaga x portfólio · Obeying the job post",
+        "text": "It goes in marked as data, and the result goes through the same check."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.answers.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Abuso",
+        "text": "Captcha, limite por visitante e teto de análises por dia."
+      },
+      "en": {
+        "title": "Vaga x portfólio · Abuse",
+        "text": "Captcha, a limit per visitor and a daily cap on analyses."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.decisions.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · A IA sugere, o código confere",
+        "text": "O modelo precisa copiar um trecho da prova que usou. O código compara esse trecho com o original e põe o link. Se não for igual, o requisito vira \"Não encontrei\"."
+      },
+      "en": {
+        "title": "Vaga x portfólio · The AI suggests, code checks",
+        "text": "The model has to copy an excerpt from the proof it used. Code compares that excerpt with the original and adds the link. If they differ, the requirement becomes \"Not found\"."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.decisions.0.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · A IA sugere, o código confere",
+        "text": "Se o modelo troca uma vírgula na cópia, uma prova verdadeira se perde. Preferi errar para menos a prometer o que não tenho."
+      },
+      "en": {
+        "title": "Vaga x portfólio · The AI suggests, code checks",
+        "text": "If the model changes a comma while copying, real proof is lost. I would rather fall short than promise what I do not have."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.decisions.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · O portfólio inteiro no pedido, sem banco vetorial",
+        "text": "Os textos cabem no pedido: a primeira análise no ar usou cerca de 11,6 mil tokens de entrada. Assim, a IA vê todas as provas, e não há uma busca que possa deixar alguma de fora."
+      },
+      "en": {
+        "title": "Vaga x portfólio · The whole portfolio in the request, no vector database",
+        "text": "The texts fit in the request: the first live analysis used about 11,600 input tokens. The AI sees all the proof, and there is no search that could leave some of it out."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.decisions.1.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · O portfólio inteiro no pedido, sem banco vetorial",
+        "text": "Cada análise relê tudo. Se o portfólio crescer muito, vai ser preciso buscar só os trechos ligados à vaga."
+      },
+      "en": {
+        "title": "Vaga x portfólio · The whole portfolio in the request, no vector database",
+        "text": "Each analysis rereads everything. If the portfolio grows a lot, it will need to fetch only the excerpts related to the job."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.decisions.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Modelo gratuito, com as regras dele à vista",
+        "text": "O plano gratuito do Gemini não pode atender o Espaço Econômico Europeu, o Reino Unido e a Suíça. A API bloqueia esses países, e a página avisa antes de a pessoa colar a vaga."
+      },
+      "en": {
+        "title": "Vaga x portfólio · A free model, with its rules in plain sight",
+        "text": "The free Gemini plan cannot serve the European Economic Area, the United Kingdom and Switzerland. The API blocks those countries, and the page says so before anyone pastes a job."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.decisions.2.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Modelo gratuito, com as regras dele à vista",
+        "text": "Recrutadores desses lugares ficam sem a análise. Um modelo pago resolveria, com custo a cada uso."
+      },
+      "en": {
+        "title": "Vaga x portfólio · A free model, with its rules in plain sight",
+        "text": "Recruiters in those places go without the analysis. A paid model would fix it, at a cost per use."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.decisions.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Uma falha na proteção não derruba a análise",
+        "text": "Se o contador ou o serviço de captcha sair do ar, a análise continua e o log registra um aviso."
+      },
+      "en": {
+        "title": "Vaga x portfólio · A failure in the protection does not stop the analysis",
+        "text": "If the counter or the captcha service goes down, the analysis goes on and the log records a warning."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.decisions.3.tradeoff",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Uma falha na proteção não derruba a análise",
+        "text": "Com o contador fora do ar, os limites por dia param de valer. Resta o limite de pedidos do firewall."
+      },
+      "en": {
+        "title": "Vaga x portfólio · A failure in the protection does not stop the analysis",
+        "text": "With the counter down, the daily limits stop working. The request limit in the firewall is what remains."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.evaluation",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Como medi a IA",
+        "text": "Escrevi as metas antes da primeira chamada e montei 12 vagas de teste, com 72 requisitos e a resposta certa de cada um. Oito serviram para ajustar. As outras quatro rodaram uma única vez, no fim, com três análises de cada."
+      },
+      "en": {
+        "title": "Vaga x portfólio · How I measured the AI",
+        "text": "I wrote the goals before the first call and put together 12 test jobs, with 72 requirements and the right answer for each. Eight were used for tuning. The other four ran only once, at the end, with three analyses each."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.facts.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · 66 de 72",
+        "text": "respostas certas na prova final, com vagas que ficaram fora do ajuste"
+      },
+      "en": {
+        "title": "Vaga x portfólio · 66 of 72",
+        "text": "correct answers in the final test, on jobs kept out of the tuning"
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.facts.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · 0 de 30",
+        "text": "requisitos sem prova marcados como \"Atende\" na prova final"
+      },
+      "en": {
+        "title": "Vaga x portfólio · 0 of 30",
+        "text": "requirements without proof marked as met in the final test"
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.facts.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · 1.064",
+        "text": "testes automáticos, que rodam sem gastar uma chamada de IA"
+      },
+      "en": {
+        "title": "Vaga x portfólio · 1,064",
+        "text": "automated tests, which run without spending a single AI call"
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.flow",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Como funciona",
+        "text": "A IA lê a vaga e sugere as provas. Antes e depois dela, quem decide é o código. A API não grava o texto da vaga, mas o Google pode usá-lo, porque o plano do Gemini é o gratuito. A página avisa isso antes do campo."
+      },
+      "en": {
+        "title": "Vaga x portfólio · How it works",
+        "text": "The AI reads the job and suggests proof. Before and after it, code decides. The API does not store the job description, but Google may use it, because Gemini runs on the free plan. The page says so before the text field."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.models",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio",
+        "text": "O modelo é o Gemini, pronto. O que eu construí fica em volta dele: a conferência das respostas, a avaliação e a proteção. Fiz com o SuperOrion: os agentes escreveram o código, e eu aprovei o plano, as decisões e cada merge."
+      },
+      "en": {
+        "title": "Vaga x portfólio",
+        "text": "The model is Gemini, off the shelf. What I built is what surrounds it: the answer checks, the evaluation and the protection. I made it with SuperOrion: the agents wrote the code, and I approved the plan, the decisions and every merge."
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.stack.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · API",
+        "text": "Python, FastAPI e Pydantic"
+      },
+      "en": {
+        "title": "Vaga x portfólio · API",
+        "text": "Python, FastAPI and Pydantic"
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.stack.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · IA",
+        "text": "Gemini 3.5 Flash-Lite, com resposta em JSON de formato fechado"
+      },
+      "en": {
+        "title": "Vaga x portfólio · AI",
+        "text": "Gemini 3.5 Flash-Lite, answering in JSON with a fixed format"
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.stack.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Proteção",
+        "text": "Cloudflare Turnstile, Redis (Upstash) e firewall da Vercel"
+      },
+      "en": {
+        "title": "Vaga x portfólio · Protection",
+        "text": "Cloudflare Turnstile, Redis (Upstash) and the Vercel firewall"
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.stack.3",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Qualidade",
+        "text": "pytest, mypy no modo estrito, Ruff e GitHub Actions"
+      },
+      "en": {
+        "title": "Vaga x portfólio · Quality",
+        "text": "pytest, mypy in strict mode, Ruff and GitHub Actions"
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.stack.4",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Página",
+        "text": "React e TypeScript, em português e inglês"
+      },
+      "en": {
+        "title": "Vaga x portfólio · Page",
+        "text": "React and TypeScript, in Portuguese and English"
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.stack.5",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio · Publicação",
+        "text": "Vercel"
+      },
+      "en": {
+        "title": "Vaga x portfólio · Hosting",
+        "text": "Vercel"
+      }
+    },
+    {
+      "id": "vaga-x-portfolio.tagline",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/apps/vaga-x-portfolio",
+      "pt": {
+        "title": "Vaga x portfólio",
+        "text": "Uma API que compara o texto de uma vaga com o meu portfólio. Para cada requisito, ela mostra a prova, copiada do site ou do currículo, ou diz que não encontrou."
+      },
+      "en": {
+        "title": "Vaga x portfólio",
+        "text": "An API that compares a job description with my portfolio (\"vaga\" is Portuguese for job opening). For each requirement, it shows proof copied from the site or the resume, or says it found none."
+      }
     }
   ]
 }
