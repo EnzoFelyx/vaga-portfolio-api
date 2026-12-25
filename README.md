@@ -37,6 +37,14 @@ uv run uvicorn app.main:create_app --factory --reload
 
 Teste: `GET http://127.0.0.1:8000/health` responde `{"status": "ok"}`.
 
+## Publicar (Vercel)
+
+A API roda num projeto próprio da Vercel. O ponto de entrada é `app/asgi.py` (`tool.vercel.entrypoint` no `pyproject.toml`), e a configuração fica no `vercel.json`. Só a branch `main` publica; PR não gera prévia.
+
+Antes do primeiro deploy, cadastre na Vercel, no ambiente *Production*, todas as variáveis marcadas como "sim" na tabela acima. Sem uma delas, a API não liga, e o log diz qual falta. Não cadastre `ENVIRONMENT` nem `ALLOW_ANY_COUNTRY`.
+
+Depois que a API estiver no ar, crie a variável `API_URL` no repositório do GitHub (*Settings > Secrets and variables > Actions > Variables*), com o endereço sem barra no fim: ela liga a chamada semanal que impede a Upstash de apagar o banco por falta de uso.
+
 ## Erros
 
 Todo erro sai em JSON no formato único `{"code": "...", "message": "..."}`, com a mensagem em pt-BR. O site traduz pelo `code`. O 422 nunca devolve o texto enviado.

@@ -57,6 +57,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Erro `captcha_failed` (403), com a mensagem em pt-BR para recarregar a página (`52b6500`).
 - Falha da Cloudflare (rede, tempo limite, 5xx, 429 ou resposta fora do formato) não derruba a análise: fica um aviso no log só com o tipo do problema, e os limites por dia seguem valendo (`52b6500`).
 - Testes do captcha com a Cloudflare falsa por HTTP (`tests/fake_turnstile.py`), unitários e de integração com o uvicorn (`52b6500`).
+- Ponto de entrada da Vercel em `app/asgi.py` e `vercel.json`: região na Virgínia, até 70 s por pedido, pacote sem testes nem documentos e publicação só pela `main` (`b6efa40`).
+- Tarefa semanal que lê a contagem pela API no ar, para a Upstash não apagar o banco grátis; desligada até existir a variável `API_URL` no repositório (`b6efa40`).
+- Testes do ponto de entrada em produção: liga com todas as variáveis e recusa ligar sem cada uma delas (`b6efa40`).
 
 ### Alterado
 
