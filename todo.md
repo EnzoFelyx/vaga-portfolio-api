@@ -12,8 +12,8 @@
 | 8. Avaliação: rodada com o Gemini | concluída |
 | 9. Publicação: proteção e testes de integração | concluída |
 | 10. Captcha na API | concluída |
-| 11. Publicação: preparação | pendente |
-| 12. Publicação: API no ar | pendente |
+| 11. Publicação: preparação | concluída |
+| 12. Publicação: API no ar | em andamento |
 
 ## Etapa 1 — Projeto e rota de saúde
 Branch: `chore/project-setup`
@@ -222,6 +222,6 @@ Branch: `chore/deploy`
 - [x] Rodar o teste de fumaça sem gastar crédito: `GET /health` e a rota de análise com texto curto (422 em pt-BR).
 - [x] Fazer uma análise de verdade pela página do site, com captcha, contagem e Gemini.
 - [x] Registrar a URL da API e como publicar de novo no README.
-- [ ] Decidir com o autor quando o repositório fica público.
+- [x] Decidir com o autor quando o repositório fica público: aberto em 2026-12-24.
 - [x] Atualizar o `CHANGELOG.md`, o `todo.md` e o `CLAUDE.md`; as quatro verificações rodam no CI do PR.
 Pronto quando: a API responde no ar, o teste de fumaça passa sem gastar crédito e as quatro verificações passam.

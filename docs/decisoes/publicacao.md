@@ -35,3 +35,7 @@
 - Sem gastar a IA: `/health` 200; texto curto 422 `text_too_short`; sem captcha e com captcha inventado 403 `captcha_failed`; rota inexistente 404. Um `x-vercel-ip-country: DE` enviado pelo cliente foi ignorado: a Vercel sobrescreve o cabeçalho.
 - Primeira análise de verdade, feita pelo autor na página: 5 requisitos com prova e 2 "Não encontrei". No log, captcha, contagem no Redis e Gemini responderam sem aviso nem erro (6,4 s na IA).
 - Ainda não conferido no ar: `x-vercel-forwarded-for` e `x-real-ip` forjados, o cabeçalho do CORS (a página funciona, mas não foi medido à parte), o 429 da regra do firewall e o bloqueio a partir de um país real da lista.
+
+## Repositório público
+
+- 2026-12-24 — Repositório aberto, com licença MIT e README em português e inglês (decisão do autor). Antes, os arquivos, os 51 commits e os textos dos PRs foram conferidos: nenhum segredo, e o `.env` nunca entrou no git. O briefing diz "privado por enquanto"; esta decisão o substitui.
