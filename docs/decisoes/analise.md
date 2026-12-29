@@ -164,3 +164,9 @@
 - Nada foi testado com o Gemini de verdade: nem o schema, nem a qualidade das respostas, nem o corpo do 429, que a documentação não descreve para o `generateContent`. Se o formato for outro, a API só insiste até 3 vezes.
 - Os termos pedem para não enviar dados pessoais no plano grátis, e uma vaga colada pode ter nome ou e-mail do recrutador. Hoje a proteção é só o aviso.
 - O país vem do IP: VPN engana, e a localização pode errar. A documentação da Vercel não diz se ela sobrescreve um `x-vercel-ip-country` enviado pelo cliente. Conferir na etapa 12, com a API no ar.
+
+## 2026-12-29 — Sobrecarga do Gemini (decisão do autor)
+
+- Às 15h33, o `gemini-3.5-flash-lite` recusou as 3 tentativas de uma análise com 503, em 18,5 s. Passa a até 5 tentativas, com esperas de 2, 4, 8 e 16 s, dentro dos mesmos 60 s. Diminui o erro, mas uma sobrecarga longa ainda derruba a análise.
+- No pior caso, 150 análises com 5 tentativas passam da cota de 500. Aceitável: só acontece com sobrecarga o dia todo, e a pessoa vê o aviso de teto do dia.
+- Modelo reserva `gemini-3.1-flash-lite`: medido nas 8 vagas de ajuste e reprovado, com 118 de 144 certas (meta: 85%) e 11 de 51 `meets` indevidos (meta: 3%). O gabarito está velho em Python e React para web, mas, mesmo descontando os dois, sobram 2 de 42 (4,8%): ele disse que o autor publicou apps nas lojas, sem prova.
