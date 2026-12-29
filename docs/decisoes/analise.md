@@ -170,3 +170,9 @@
 - Às 15h33, o `gemini-3.5-flash-lite` recusou as 3 tentativas de uma análise com 503, em 18,5 s. Passa a até 5 tentativas, com esperas de 2, 4, 8 e 16 s, dentro dos mesmos 60 s. Diminui o erro, mas uma sobrecarga longa ainda derruba a análise.
 - No pior caso, 150 análises com 5 tentativas passam da cota de 500. Aceitável: só acontece com sobrecarga o dia todo, e a pessoa vê o aviso de teto do dia.
 - Modelo reserva `gemini-3.1-flash-lite`: medido nas 8 vagas de ajuste e reprovado, com 118 de 144 certas (meta: 85%) e 11 de 51 `meets` indevidos (meta: 3%). O gabarito está velho em Python e React para web, mas, mesmo descontando os dois, sobram 2 de 42 (4,8%): ele disse que o autor publicou apps nas lojas, sem prova.
+
+## 2026-12-29 — Passos da candidatura fora dos requisitos (decisão do autor)
+
+- Uma vaga real trazia "Submit a resume with your application" na lista de requisitos, e a análise respondeu "Não encontrei". A regra 3 das instruções só mandava pular benefícios e textos padrão; agora cita também os passos da candidatura.
+- Medida antes de publicar, com o catálogo de 24/12, que é o do gabarito: 130 de 144 certas (eram 129), 0 de 51 `meets` indevidos, 0 trecho inventado e pegadinha sem mudança. Uma ligação foi feita à mão: "React Native e Expo" com "Experiência com React Native e Expo". Sem ela, 129.
+- Na vaga real, com o catálogo atual, o item sumiu nas 3 rodadas. Os status de outros requisitos variaram entre as rodadas: tempo em startup saiu como `partial`, `meets` e `not_found`. As vagas reservadas não rodaram de novo.
