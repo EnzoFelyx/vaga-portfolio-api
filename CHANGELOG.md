@@ -66,6 +66,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Alterado
 
+- Provas do SuperOrion no catálogo com o funcionamento atual: um agente principal, e os outros só quando a etapa pede (`69be4e6`).
 - Provas do SuperOrion no catálogo com a medição em etapas grandes: 9 de 9 execuções certas, contra 7 de 9 do Claude Code sozinho (`99f42f1`).
 - Provas do SuperOrion no catálogo com os currículos novos (11 de 11 tarefas) e a busca só em projetos da mesma área (`f481c7b`).
 - Prova da avaliação do SuperOrion no catálogo passa de "7 de 7" para "11 de 11", como no site (`da744dd`).
