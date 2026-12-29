@@ -1177,11 +1177,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
       "pt": {
         "title": "Orion Match · O portfólio inteiro no pedido, sem banco vetorial",
-        "text": "Os textos cabem no pedido: a primeira análise no ar usou cerca de 11,6 mil tokens de entrada. Assim, a IA vê todas as provas, e não há uma busca que possa deixar alguma de fora."
+        "text": "Os textos do site e do currículo cabem no pedido. Assim, a IA vê todas as provas de uma vez, e não há uma busca que possa deixar alguma de fora."
       },
       "en": {
         "title": "Orion Match · The whole portfolio in the request, no vector database",
-        "text": "The texts fit in the request: the first live analysis used about 11,600 input tokens. The AI sees all the proof, and there is no search that could leave some of it out."
+        "text": "The site and resume texts fit in the request. The AI sees all the proof at once, and there is no search that could leave some of it out."
       }
     },
     {
@@ -1202,12 +1202,12 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
       "pt": {
-        "title": "Orion Match · Modelo gratuito, com as regras dele à vista",
-        "text": "O plano gratuito do Gemini não pode atender o Espaço Econômico Europeu, o Reino Unido e a Suíça. A API bloqueia esses países, e a página avisa antes de a pessoa colar a vaga."
+        "title": "Orion Match · Mudança só entra se a medição melhorar",
+        "text": "Testei instruções novas para a IA e repeti a avaliação. O total de acertos ficou igual, mas um texto malicioso na vaga passou a mudar o resultado. Descartei a mudança."
       },
       "en": {
-        "title": "Orion Match · A free model, with its rules in plain sight",
-        "text": "The free Gemini plan cannot serve the European Economic Area, the United Kingdom and Switzerland. The API blocks those countries, and the page says so before anyone pastes a job."
+        "title": "Orion Match · A change only ships if the numbers improve",
+        "text": "I tried new instructions for the AI and ran the evaluation again. The total of correct answers stayed the same, but malicious text in a job started to change the result. I dropped the change."
       }
     },
     {
@@ -1215,12 +1215,12 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
       "pt": {
-        "title": "Orion Match · Modelo gratuito, com as regras dele à vista",
-        "text": "Recrutadores desses lugares ficam sem a análise. Um modelo pago resolveria, com custo a cada uso."
+        "title": "Orion Match · Mudança só entra se a medição melhorar",
+        "text": "As instruções descartadas acertavam mais nos requisitos que atendo só em parte, o tipo dos 6 erros da prova final. Preferi manter a proteção e os acertos em \"Atende\"."
       },
       "en": {
-        "title": "Orion Match · A free model, with its rules in plain sight",
-        "text": "Recruiters in those places go without the analysis. A paid model would fix it, at a cost per use."
+        "title": "Orion Match · A change only ships if the numbers improve",
+        "text": "The dropped instructions did better on requirements I only partly meet, the kind behind the 6 misses in the final test. I chose to keep the protection and the accuracy on full matches."
       }
     },
     {
@@ -1228,12 +1228,12 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
       "pt": {
-        "title": "Orion Match · Como medi a IA",
-        "text": "Escrevi as metas antes da primeira chamada e montei 12 vagas de teste, com 72 requisitos e a resposta certa de cada um. Oito serviram para ajustar. As outras quatro rodaram uma única vez, no fim, com três análises de cada."
+        "title": "Orion Match · Resultados medidos",
+        "text": "Escrevi as metas antes da primeira chamada à IA. A prova final usou 4 vagas que ficaram fora do ajuste, com 24 requisitos e três análises de cada: 72 respostas, comparadas com um gabarito. Todas as metas abaixo foram cumpridas."
       },
       "en": {
-        "title": "Orion Match · How I measured the AI",
-        "text": "I wrote the goals before the first call and put together 12 test jobs, with 72 requirements and the right answer for each. Eight were used for tuning. The other four ran only once, at the end, with three analyses each."
+        "title": "Orion Match · Measured results",
+        "text": "I wrote the goals before the first AI call. The final test used 4 jobs kept out of the tuning, with 24 requirements and three analyses of each: 72 answers, compared with an answer key. Every goal below was met."
       }
     },
     {
@@ -1241,12 +1241,12 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
       "pt": {
-        "title": "Orion Match · 66 de 72",
-        "text": "respostas certas na prova final, com vagas que ficaram fora do ajuste"
+        "title": "Orion Match · 91,7%",
+        "text": "de acerto na prova final: 66 de 72 respostas, com vagas que ficaram fora do ajuste"
       },
       "en": {
-        "title": "Orion Match · 66 of 72",
-        "text": "correct answers in the final test, on jobs kept out of the tuning"
+        "title": "Orion Match · 91.7%",
+        "text": "correct in the final test: 66 of 72 answers, on jobs kept out of the tuning"
       }
     },
     {
@@ -1254,12 +1254,12 @@
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
       "pt": {
-        "title": "Orion Match · 0 de 30",
-        "text": "requisitos sem prova marcados como \"Atende\" na prova final"
+        "title": "Orion Match · Zero",
+        "text": "provas inventadas: todo trecho mostrado é igual ao do meu site ou currículo"
       },
       "en": {
-        "title": "Orion Match · 0 of 30",
-        "text": "requirements without proof marked as met in the final test"
+        "title": "Orion Match · Zero",
+        "text": "made-up proof: every excerpt shown is identical to my site or resume"
       }
     },
     {
@@ -1281,11 +1281,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
       "pt": {
         "title": "Orion Match · Como funciona",
-        "text": "A IA lê a vaga e sugere as provas. Antes e depois dela, quem decide é o código. A API não grava o texto da vaga, mas o Google pode usá-lo, porque o plano do Gemini é o gratuito. A página avisa isso antes do campo."
+        "text": "A IA lê a vaga e sugere as provas. Antes e depois dela, quem decide é o código: ele barra o abuso na entrada e só deixa sair o que tem prova."
       },
       "en": {
         "title": "Orion Match · How it works",
-        "text": "The AI reads the job and suggests proof. Before and after it, code decides. The API does not store the job description, but Google may use it, because Gemini runs on the free plan. The page says so before the text field."
+        "text": "The AI reads the job and suggests proof. Before and after it, code decides: it stops abuse on the way in and only lets out what has proof."
       }
     },
     {
@@ -1294,11 +1294,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/orion-match",
       "pt": {
         "title": "Orion Match",
-        "text": "O modelo é o Gemini, pronto. O que eu construí fica em volta dele: a conferência das respostas, a avaliação e a proteção. Fiz com o SuperOrion: os agentes escreveram o código, e eu aprovei o plano, as decisões e cada merge."
+        "text": "O Gemini lê a vaga. O que eu construí confere cada resposta, mede os acertos e protege a API contra abuso. Fiz com o SuperOrion, meu orquestrador de agentes: eles escreveram o código, e eu aprovei o plano, as decisões e cada merge."
       },
       "en": {
         "title": "Orion Match",
-        "text": "The model is Gemini, off the shelf. What I built is what surrounds it: the answer checks, the evaluation and the protection. I made it with SuperOrion: the agents wrote the code, and I approved the plan, the decisions and every merge."
+        "text": "Gemini reads the job. What I built checks every answer, measures accuracy and protects the API from abuse. I made it with SuperOrion, my agent orchestrator: the agents wrote the code, and I approved the plan, the decisions and every merge."
       }
     },
     {
