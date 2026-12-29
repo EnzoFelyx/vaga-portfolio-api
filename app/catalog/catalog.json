@@ -2213,11 +2213,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
         "title": "SuperOrion · Como medi",
-        "text": "Dei as mesmas tarefas, com o mesmo modelo, ao SuperOrion e ao Claude Code sozinho. São mudanças reais dos meus projetos, corrigidas por testes que os agentes nunca viram, e o código também precisa passar no lint e nos tipos. O SuperOrion tem um modo completo, com o time todo, e um modo leve, com um agente só nas etapas pequenas."
+        "text": "Dei as mesmas tarefas, com o mesmo modelo, ao SuperOrion e ao Claude Code sozinho. São mudanças reais dos meus projetos, corrigidas por testes que os agentes nunca viram, e o código também precisa passar no lint e nos tipos. O SuperOrion tem um modo completo, com o time todo, e um modo leve, em que um agente faz quase tudo e chama os outros só com um motivo. O leve é o padrão em etapas de até 7 tarefas."
       },
       "en": {
         "title": "SuperOrion · How I measured it",
-        "text": "I gave the same tasks, with the same model, to SuperOrion and to Claude Code alone. They are real changes from my projects, graded by tests the agents never saw, and the code also has to pass lint and type checks. SuperOrion has a full mode, with the whole team, and a light mode, with a single agent for small steps."
+        "text": "I gave the same tasks, with the same model, to SuperOrion and to Claude Code alone. They are real changes from my projects, graded by tests the agents never saw, and the code also has to pass lint and type checks. SuperOrion has a full mode, with the whole team, and a light mode, where one agent does almost everything and calls the others only for a reason. Light is the default on steps of up to 7 tasks."
       }
     },
     {
@@ -2265,11 +2265,11 @@
       "url": "https://enzofelyx-dev.vercel.app/apps/superorion",
       "pt": {
         "title": "SuperOrion · Como funciona",
-        "text": "Eu descrevo a ideia, e ele devolve um briefing e um plano em etapas. Em cada etapa, os agentes pesquisam, escrevem o código, testam e revisam."
+        "text": "Eu descrevo a ideia, e ele devolve um briefing e um plano em etapas. Em cada etapa, um agente principal escreve o código e os testes, e chama os outros só quando a etapa pede."
       },
       "en": {
         "title": "SuperOrion · How it works",
-        "text": "I describe the idea, and it returns a brief and a plan split into steps. In each step, the agents research, write the code, test and review."
+        "text": "I describe the idea, and it returns a brief and a plan split into steps. In each step, a main agent writes the code and the tests, and calls the others only when the step needs them."
       }
     },
     {
