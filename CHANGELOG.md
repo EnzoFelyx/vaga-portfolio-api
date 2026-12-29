@@ -64,6 +64,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - 24 provas do próprio projeto no catálogo, da página `/apps/vaga-x-portfolio` do site: agora a análise encontra Python e FastAPI (`db96455`).
 - README novo, com o link para usar, o diagrama e o resultado da avaliação, versão em inglês e licença MIT, para abrir o repositório.
 
+### Corrigido
+
+- A análise insiste mais quando o Gemini está sobrecarregado: até 5 tentativas (eram 3), com esperas que dobram de 2 a 16 s, dentro dos mesmos 60 s (`d7dbe02`).
+
 ### Alterado
 
 - Provas do SuperOrion no catálogo com o funcionamento atual: um agente principal, e os outros só quando a etapa pede (`69be4e6`).

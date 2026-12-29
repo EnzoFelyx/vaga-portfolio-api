@@ -27,8 +27,9 @@ logger = logging.getLogger(__name__)
 
 # Tempo limite no total da chamada, contando as novas tentativas (feitas aqui, não no SDK).
 MODEL_TIMEOUT_SECONDS = 60.0
-MAX_ATTEMPTS = 3
-# Espera padrão entre tentativas quando o provedor não sugere uma; acima do teto não vale esperar.
+MAX_ATTEMPTS = 5
+# Primeira espera quando o provedor não sugere uma; dobra a cada tentativa (2, 4, 8 e 16 s), porque
+# a sobrecarga do Gemini costuma durar mais que alguns segundos. Acima do teto não vale esperar.
 DEFAULT_RETRY_DELAY_SECONDS = 2.0
 MAX_RETRY_DELAY_SECONDS = 20.0
 # Saída esperada: até ~40 requisitos de ~100 tokens (~4 mil). O raciocínio também conta no
@@ -64,15 +65,16 @@ def _retry_delay(error: errors.APIError, attempt: int) -> float | None:
     """Espera antes da próxima tentativa, ou `None` se não vale tentar de novo."""
     if attempt >= MAX_ATTEMPTS:
         return None
+    default_delay = DEFAULT_RETRY_DELAY_SECONDS * 2.0 ** (attempt - 1)
     if error.code == HTTP_TOO_MANY_REQUESTS:
         # Cota do dia esgotada: tentar de novo hoje não adianta.
         if is_daily_quota_exhausted(error.details):
             return None
         delay = retry_delay_seconds(error.details)
         if delay is None:
-            return DEFAULT_RETRY_DELAY_SECONDS
+            return default_delay
         return delay if delay <= MAX_RETRY_DELAY_SECONDS else None
-    return DEFAULT_RETRY_DELAY_SECONDS if error.code in _RETRYABLE_STATUS_CODES else None
+    return default_delay if error.code in _RETRYABLE_STATUS_CODES else None
 
 
 class GeminiModelClient:

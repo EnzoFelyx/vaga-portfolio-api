@@ -93,7 +93,7 @@ Para não estourar a cota do plano grátis do Gemini, a API conta as análises p
 | No total | 150 análises por dia (`DAILY_LIMIT`) | 503 `daily_limit_reached` |
 | Corpo do pedido | 128 KB (`MAX_BODY_BYTES`) | 413 `body_too_large` |
 
-O teto de 150 vem de até 3 tentativas ao Gemini por análise: 150 x 3 = 450, abaixo das 500 chamadas por dia do modelo (conferido no AI Studio em 2026-12-24). Os limites estão em `app/limits.py`.
+O modelo aceita 500 chamadas por dia (conferido no AI Studio em 2026-12-29). Cada análise faz 1 chamada, ou até 5 se o Gemini estiver sobrecarregado; o teto de 150 cobre uma média de 3 (450). Se um dia ruim passar disso, a cota acaba e a resposta é `daily_limit_reached`. Os limites estão em `app/limits.py`.
 
 - **Visitante:** o IP de `x-vercel-forwarded-for` (depois `x-real-ip`), com IPv6 agrupado em /64; sem IP válido, um balde comum. No Redis só entra o HMAC-SHA256 de dia + IP com `USAGE_HMAC_SECRET`; o IP nunca vai para log, erro nem chave.
 - **O que conta:** a análise que chega à IA, mesmo que o Gemini falhe. Texto inválido (422), país bloqueado (403) e corpo grande (413) não contam.
