@@ -66,6 +66,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ### Corrigido
 
+- Passos da candidatura, como enviar o currículo ou checar o e-mail, não saem mais como requisito da vaga (`aa3b943`).
 - A análise insiste mais quando o Gemini está sobrecarregado: até 5 tentativas (eram 3), com esperas que dobram de 2 a 16 s, dentro dos mesmos 60 s (`d7dbe02`).
 
 ### Alterado
