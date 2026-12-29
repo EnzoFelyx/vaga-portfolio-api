@@ -106,7 +106,7 @@ def test_erro_5xx_tenta_de_novo_e_aproveita_a_segunda_resposta(status: int) -> N
 
 
 @pytest.mark.parametrize("status", [500, 502, 503])
-def test_erro_5xx_esgotado_vira_indisponivel_apos_tres_tentativas(
+def test_erro_5xx_esgotado_vira_indisponivel_apos_cinco_tentativas(
     status: int, caplog: pytest.LogCaptureFixture
 ) -> None:
     caplog.set_level(logging.DEBUG)
@@ -119,7 +119,7 @@ def test_erro_5xx_esgotado_vira_indisponivel_apos_tres_tentativas(
     with pytest.raises(ModelUnavailableError) as info:
         call(handler)
 
-    assert len(calls) == 3
+    assert len(calls) == 5
     _assert_nothing_leaked(info.value, caplog)
 
 
@@ -150,7 +150,7 @@ def test_429_sem_detalhes_tenta_de_novo_com_a_espera_padrao() -> None:
     assert len(calls) == 2
 
 
-def test_429_por_minuto_esgotado_vira_indisponivel_apos_tres_tentativas(
+def test_429_por_minuto_esgotado_vira_indisponivel_apos_cinco_tentativas(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     caplog.set_level(logging.DEBUG)
@@ -163,7 +163,7 @@ def test_429_por_minuto_esgotado_vira_indisponivel_apos_tres_tentativas(
     with pytest.raises(ModelUnavailableError) as info:
         call(handler)
 
-    assert len(calls) == 3
+    assert len(calls) == 5
     _assert_nothing_leaked(info.value, caplog)
 
 
@@ -252,6 +252,24 @@ def test_transporte_mais_lento_que_o_limite_vira_tempo_esgotado(
         call(handler, timeout_seconds=0.2)
 
     _assert_nothing_leaked(info.value, caplog)
+
+
+def test_espera_padrao_dobra_a_cada_tentativa(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("app.analysis.gemini_client.DEFAULT_RETRY_DELAY_SECONDS", 2.0)
+    waits: list[float] = []
+
+    async def fake_sleep(delay: float) -> None:
+        waits.append(delay)
+
+    monkeypatch.setattr("app.analysis.gemini_client.asyncio.sleep", fake_sleep)
+
+    async def handler(request: httpx2.Request) -> httpx2.Response:
+        return error_response(503)
+
+    with pytest.raises(ModelUnavailableError):
+        call(handler)
+
+    assert waits == [2.0, 4.0, 8.0, 16.0]
 
 
 def test_limite_total_conta_a_espera_entre_tentativas(

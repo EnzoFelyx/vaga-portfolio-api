@@ -18,7 +18,7 @@ MAX_CAPTCHA_TOKEN_LENGTH = 2048
 
 # Análises por visitante e por dia. O visitante é o IP (IPv6 agrupado em /64).
 VISITOR_DAILY_LIMIT = 10
-# Análises no total, por dia. Cada análise faz até 3 tentativas no Gemini (a chamada tenta de novo
-# em falha passageira): 150 x 3 = 450, abaixo de 500 chamadas por dia, o limite do plano grátis
-# conferido no AI Studio em 2026-12-24.
+# Análises no total, por dia. O plano grátis dá 500 chamadas por dia (AI Studio, 2026-12-29), e
+# cada análise faz 1 chamada, ou até 5 se o Gemini estiver sobrecarregado. O teto cobre a média de
+# 3 por análise (450); se um dia ruim passar disso, a cota acaba e a API responde o teto do dia.
 DAILY_LIMIT = 150
