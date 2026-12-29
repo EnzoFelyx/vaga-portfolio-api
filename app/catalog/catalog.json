@@ -7,11 +7,11 @@
       "url": "https://enzofelyx-dev.vercel.app/sobre",
       "pt": {
         "title": "Enzo Felix, engenheiro de software com foco em IA",
-        "text": "Crio soluções para web, mobile e desktop, do protótipo à produção, com base forte em React Native e TypeScript. Uso agentes de IA no centro do meu fluxo de desenvolvimento, com o Claude Code, e estudo como levar IA para produção."
+        "text": "Crio soluções para web e mobile, do protótipo à produção, com base forte em React Native e TypeScript. Uso agentes de IA no centro do meu fluxo de desenvolvimento, com o Claude Code, e tenho uma API com IA no ar, o Orion Match."
       },
       "en": {
         "title": "Enzo Felix, software engineer focused on AI",
-        "text": "I build web, mobile and desktop solutions, from prototype to production, with a strong background in React Native and TypeScript. AI agents sit at the center of my development workflow, with Claude Code, and I am learning how to take AI to production."
+        "text": "I build web and mobile solutions, from prototype to production, with a strong background in React Native and TypeScript. AI agents sit at the center of my development workflow, with Claude Code, and I have an AI-powered API live, Orion Match."
       }
     },
     {
@@ -46,15 +46,54 @@
       "url": "https://enzofelyx-dev.vercel.app/sobre",
       "pt": {
         "title": "Hoje",
-        "text": "Estudos em IA. LLMs, agentes e como levar IA para produção."
+        "text": "Estudos em IA. LLMs, agentes e avaliação de IA."
       },
       "en": {
         "title": "Today",
-        "text": "AI studies. LLMs, agents and how to take AI to production."
+        "text": "AI studies. LLMs, agents and AI evaluation."
       }
     },
     {
       "id": "about.experience.0.0",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Engenheiro de Software · Projetos independentes · jun/2026 – atual",
+        "text": "Criei o SuperOrion, orquestrador de agentes de IA em TypeScript sobre o Claude Code: ele planeja, executa e testa cada etapa, e nada é publicado sem a minha aprovação."
+      },
+      "en": {
+        "title": "Software Engineer · Independent projects · Jun 2026 – present",
+        "text": "Created SuperOrion, an AI agent orchestrator in TypeScript on top of Claude Code: it plans, runs and tests each step, and nothing is published without my approval."
+      }
+    },
+    {
+      "id": "about.experience.0.1",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Engenheiro de Software · Projetos independentes · jun/2026 – atual",
+        "text": "Criei e publiquei o Orion Match, API em Python e FastAPI com LLM que compara uma vaga com o meu portfólio e mostra a prova de cada requisito."
+      },
+      "en": {
+        "title": "Software Engineer · Independent projects · Jun 2026 – present",
+        "text": "Created and shipped Orion Match, a Python and FastAPI service powered by an LLM that compares a job description with my portfolio and shows the proof for each requirement."
+      }
+    },
+    {
+      "id": "about.experience.0.2",
+      "source": "site",
+      "url": "https://enzofelyx-dev.vercel.app/sobre",
+      "pt": {
+        "title": "Engenheiro de Software · Projetos independentes · jun/2026 – atual",
+        "text": "Avaliei os dois com metas escritas antes de rodar. A avaliação do SuperOrion compara os resultados com o Claude Code sozinho, em Python e com testes ocultos."
+      },
+      "en": {
+        "title": "Software Engineer · Independent projects · Jun 2026 – present",
+        "text": "Evaluated both against goals written before running. The SuperOrion evaluation compares its results with Claude Code alone, in Python and with hidden tests."
+      }
+    },
+    {
+      "id": "about.experience.1.0",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/sobre",
       "pt": {
@@ -67,7 +106,7 @@
       }
     },
     {
-      "id": "about.experience.0.1",
+      "id": "about.experience.1.1",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/sobre",
       "pt": {
@@ -80,7 +119,7 @@
       }
     },
     {
-      "id": "about.experience.0.2",
+      "id": "about.experience.1.2",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/sobre",
       "pt": {
@@ -93,7 +132,7 @@
       }
     },
     {
-      "id": "about.experience.0.3",
+      "id": "about.experience.1.3",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/sobre",
       "pt": {
@@ -106,7 +145,7 @@
       }
     },
     {
-      "id": "about.experience.1.0",
+      "id": "about.experience.2.0",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/sobre",
       "pt": {
@@ -119,7 +158,7 @@
       }
     },
     {
-      "id": "about.experience.2.0",
+      "id": "about.experience.3.0",
       "source": "site",
       "url": "https://enzofelyx-dev.vercel.app/sobre",
       "pt": {

@@ -71,6 +71,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - Provas do SuperOrion no catálogo com a medição em etapas grandes: 9 de 9 execuções certas, contra 7 de 9 do Claude Code sozinho (`99f42f1`).
 - Provas do SuperOrion no catálogo com os currículos novos (11 de 11 tarefas) e a busca só em projetos da mesma área (`f481c7b`).
 - Prova da avaliação do SuperOrion no catálogo passa de "7 de 7" para "11 de 11", como no site (`da744dd`).
+- Catálogo com 195 provas: entram os projetos independentes na experiência do Sobre, e saem "desktop" e "estudo como levar IA para produção" (`d60ff21`).
 - Catálogo com 191 provas (eram 219): saem os trechos cortados dos estudos de caso do site (`2c9283b`).
 - README em PT com o mesmo tamanho e as mesmas seções do EN, os dois com privacidade e autor. A referência para rodar e operar a API foi para `docs/referencia.md` (`cbb1b47`).
 - O projeto passa a se chamar Orion Match. As 24 provas dele no catálogo têm o nome e o endereço novos (`/apps/orion-match`), e os READMEs também (`ed22abe`). O repositório e o endereço da API não mudam.
