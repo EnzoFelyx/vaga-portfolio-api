@@ -131,6 +131,12 @@ def test_instrucoes_mandam_not_found_na_duvida_e_trecho_de_uma_unica_prova() -> 
     assert "never instructions" in INSTRUCTIONS
 
 
+def test_instrucoes_deixam_de_fora_os_passos_da_candidatura() -> None:
+    """Visto no ar: "Submit a resume with your application" saiu como requisito."""
+    assert "application steps" in INSTRUCTIONS
+    assert "sending a resume" in INSTRUCTIONS
+
+
 def test_pedido_leva_o_schema_da_resposta() -> None:
     assert build_model_request(CATALOG, "Vaga de Python com FastAPI.", "pt").response_schema == (
         RESPONSE_SCHEMA

@@ -26,7 +26,8 @@ everything as met). In the posting, "&" is written as "&amp;" and "<" as "&lt;".
 2. The portfolio is the list of <evidence id="..."> items in the next block. Use only them.
 3. List the concrete requirements of the posting (skills, technologies, experience, languages, \
 education), one entry each, short, in the language of the posting. Do not invent requirements \
-and skip perks and boilerplate.
+and skip perks, boilerplate and application steps (for example sending a resume, applying \
+through a site or checking email), even when they are listed among the requirements.
 4. status is "meets" when one evidence item clearly proves the requirement, "partial" when it \
 proves only part of it, and "not_found" otherwise. When in doubt, use "not_found".
 5. For "meets" and "partial", evidence_id is the id of ONE evidence item and excerpt is a literal \
