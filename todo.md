@@ -13,7 +13,7 @@
 | 9. Publicação: proteção e testes de integração | concluída |
 | 10. Captcha na API | concluída |
 | 11. Publicação: preparação | concluída |
-| 12. Publicação: API no ar | em andamento |
+| 12. Publicação: API no ar | concluída |
 
 ## Etapa 1 — Projeto e rota de saúde
 Branch: `chore/project-setup`
@@ -217,7 +217,7 @@ Pronto quando: as contas e as variáveis existem na Vercel, o ponto de entrada e
 Branch: `chore/deploy`
 - [x] Publicar a API, com o ok do autor.
 - [x] Conferir, com a API no ar, que a Vercel sobrescreve `x-vercel-ip-country` enviado pelo cliente.
-- [ ] Conferir o mesmo para `x-vercel-forwarded-for` e `x-real-ip`.
+- [x] Conferir o mesmo para `x-vercel-forwarded-for` e `x-real-ip`: pela documentação da Vercel, sem medir no ar (`docs/decisoes/publicacao.md`).
 - [x] Criar a regra de limite no firewall da Vercel e a variável `API_URL` no GitHub (`docs/decisoes/publicacao.md`).
 - [x] Rodar o teste de fumaça sem gastar crédito: `GET /health` e a rota de análise com texto curto (422 em pt-BR).
 - [x] Fazer uma análise de verdade pela página do site, com captcha, contagem e Gemini.

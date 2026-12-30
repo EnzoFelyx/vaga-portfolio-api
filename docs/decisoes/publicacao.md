@@ -34,7 +34,8 @@
 - Limite do `gemini-3.5-flash-lite` no AI Studio: 500 chamadas por dia, acima das 450 do pior caso (150 análises com 3 tentativas). O teto de 150 continua.
 - Sem gastar a IA: `/health` 200; texto curto 422 `text_too_short`; sem captcha e com captcha inventado 403 `captcha_failed`; rota inexistente 404. Um `x-vercel-ip-country: DE` enviado pelo cliente foi ignorado: a Vercel sobrescreve o cabeçalho.
 - Primeira análise de verdade, feita pelo autor na página: 5 requisitos com prova e 2 "Não encontrei". No log, captcha, contagem no Redis e Gemini responderam sem aviso nem erro (6,4 s na IA).
-- Ainda não conferido no ar: `x-vercel-forwarded-for` e `x-real-ip` forjados, o cabeçalho do CORS (a página funciona, mas não foi medido à parte), o 429 da regra do firewall e o bloqueio a partir de um país real da lista.
+- 2026-12-30 — `x-vercel-forwarded-for` e `x-real-ip`: a [documentação da Vercel](https://vercel.com/docs/headers/request-headers) diz que os dois são idênticos ao `x-forwarded-for`, que ela sobrescreve para impedir IP forjado. A API responde direto pela Vercel, sem proxy na frente, então o código fica como está. Não foi medido no ar: nenhuma rota mostra o IP lido, e forjar o cabeçalho só teria efeito visível numa análise com captcha.
+- Ainda não conferido no ar: o cabeçalho do CORS (a página funciona, mas não foi medido à parte), o 429 da regra do firewall e o bloqueio a partir de um país real da lista.
 
 ## Repositório público
 
